@@ -37,7 +37,7 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode(false)
             ->brandName('Jannayaks')
             ->brandLogo(asset('branding/jannayaks-logo-lives-that-inspire.png'))
-            ->brandLogoHeight('2.25rem')
+            ->brandLogoHeight('3rem')
             ->renderHook(
                 PanelsRenderHook::STYLES_BEFORE,
                 fn (): string => Blade::render(<<<'CSS'
