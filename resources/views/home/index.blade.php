@@ -407,7 +407,6 @@ document.addEventListener('click',function(e){
       <li><a href="{{ route('gallery.index') }}" onclick="closeNavMenu()">Gallery</a></li>
       <li><a href="#hiw" onclick="closeNavMenu()">How It Works</a></li>
       <li><a href="{{ route('faq-charges') }}" onclick="closeNavMenu()">Pricing &amp; FAQs</a></li>
-      <li><a href="{{ route('faq-charges') }}" onclick="closeNavMenu()">FAQ &amp; Charges</a></li>
       <li><a class="nav-login-mobile" href="{{ route('login') }}" onclick="closeNavMenu()">Sign In</a></li>
     </ul>
     <div class="nav-right">
