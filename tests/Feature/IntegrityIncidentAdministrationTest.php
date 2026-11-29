@@ -151,6 +151,49 @@ class IntegrityIncidentAdministrationTest extends TestCase
         $this->actingAs($editor)->get('/admin/integrity-incidents')->assertForbidden();
     }
 
+    /**
+     * The DETAIL page denial is also audit-recorded, with the operation
+     * identifying the incident-view path (integrity.incident_view).
+     */
+    public function test_detail_page_denial_is_recorded_in_audit_log(): void
+    {
+        $editor = User::factory()->editor()->create();
+        ['profile' => $profile] = $this->seedPublishedProfile();
+        $incident = $this->makeIncident($profile->id);
+
+        $this->actingAs($editor)
+            ->get('/admin/integrity-incidents/'.$incident->id)
+            ->assertForbidden();
+
+        $log = StaffActionLog::query()
+            ->where('actor_user_id', $editor->id)
+            ->where('action', 'security.incident_access_denied')
+            ->orderByDesc('id')
+            ->firstOrFail();
+
+        $this->assertSame('integrity.incident_view', $log->after['operation']);
+    }
+
+    /** The LIST page denial records the list operation specifically. */
+    public function test_list_page_denial_is_recorded_in_audit_log(): void
+    {
+        $editor = User::factory()->editor()->create();
+        ['profile' => $profile] = $this->seedPublishedProfile();
+        $this->makeIncident($profile->id);
+
+        $this->actingAs($editor)
+            ->get('/admin/integrity-incidents')
+            ->assertForbidden();
+
+        $log = StaffActionLog::query()
+            ->where('actor_user_id', $editor->id)
+            ->where('action', 'security.incident_access_denied')
+            ->orderByDesc('id')
+            ->firstOrFail();
+
+        $this->assertSame('integrity.incident_list', $log->after['operation']);
+    }
+
     public function test_finance_admin_does_not_receive_incident_management_access(): void
     {
         // The legacy admin retains finance/operations rights, but incident
