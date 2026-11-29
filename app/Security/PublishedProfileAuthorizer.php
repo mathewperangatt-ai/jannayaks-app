@@ -55,4 +55,53 @@ class PublishedProfileAuthorizer
     {
         return $actor->isSecurityAdmin();
     }
+
+    /**
+     * Integrity incident management: review and resolution of integrity
+     * incidents. Deliberately STRICTER than the published-profile boundary —
+     * only the Security Administrator qualifies; the transitional legacy-admin
+     * override does NOT apply (finance/operations administrators never gain
+     * security authority through it).
+     */
+    public function authorizeIncidentManagement(User $actor, string $operation): void
+    {
+        if ($this->authorizesIncidentManagement($actor)) {
+            return;
+        }
+
+        $this->recordIncidentAccessDenied($actor, $operation);
+
+        throw new InvalidArgumentException(
+            'Only the Jannayaks Security Administrator may manage integrity incidents ('.$operation.'). This attempt has been recorded.',
+        );
+    }
+
+    /**
+     * Silent (non-logging) boolean used by Filament navigation/visibility
+     * checks, which evaluate on every panel request.
+     */
+    public function authorizesIncidentManagement(User $actor): bool
+    {
+        return $actor->isSecurityAdmin() && $actor->isActiveAccount();
+    }
+
+    /**
+     * Records an unauthorised attempt to access the integrity-incident
+     * facility. Called from the Filament pages' mount (an actual access
+     * attempt) — never from navigation evaluation.
+     */
+    public function recordIncidentAccessDenied(User $actor, string $operation): void
+    {
+        StaffActionLog::query()->create([
+            'actor_user_id' => $actor->id,
+            'action' => 'security.incident_access_denied',
+            'subject_type' => User::class,
+            'subject_id' => $actor->id,
+            'before' => null,
+            'after' => [
+                'operation' => $operation,
+                'role' => $actor->role,
+            ],
+        ]);
+    }
 }

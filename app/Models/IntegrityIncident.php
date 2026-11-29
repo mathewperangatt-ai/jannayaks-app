@@ -31,10 +31,14 @@ class IntegrityIncident extends Model
 
     public const STATUS_OPEN = 'open';
 
+    /** Reviewer-approved resolution (evidence preserved; never deleted). */
+    public const STATUS_RESOLVED = 'resolved';
+
     protected $fillable = [
         'profile_id',
         'run_id',
         'type',
+        'status',
         'mode',
         'detection_reason',
         'expected_state',
@@ -42,9 +46,18 @@ class IntegrityIncident extends Model
         'detection_fingerprint',
         'signature',
         'enforced_at',
+        'resolution_note',
+        'resolved_by_user_id',
+        'resolved_at',
         'correlated_event_ids',
         'detected_at',
     ];
+
+    /** @return BelongsTo<User> */
+    public function resolver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'resolved_by_user_id');
+    }
 
     protected function casts(): array
     {
@@ -54,6 +67,7 @@ class IntegrityIncident extends Model
             'correlated_event_ids' => 'array',
             'detected_at' => 'datetime',
             'resolved_at' => 'datetime',
+            'enforced_at' => 'datetime',
         ];
     }
 
