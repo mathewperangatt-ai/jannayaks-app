@@ -198,7 +198,7 @@ return [
     */
     'seo' => [
         'site_name' => 'Jannayaks',
-        'share_image' => 'branding/jannayaks-logo.png',
+        'share_image' => 'branding/jannayaks-logo-lives-that-inspire.png',
         'twitter_card' => 'summary',
     ],
 

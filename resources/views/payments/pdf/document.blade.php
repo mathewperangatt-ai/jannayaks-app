@@ -53,7 +53,7 @@
                 @if(!empty($document['seller_state']))State: {{ $document['seller_state'] }}@endif
             @else
                 <span class="lbl">Issued by</span>
-                Aurex Network — Jannayaks
+                Vintara Digiventures LLP — Jannayaks
             @endif
         </td>
     </tr>
@@ -110,7 +110,7 @@
 </table>
 
 <div class="footer">
-    Jannayaks™ is used as a trademark of Aurex Network. A trademark application has been filed and is pending.<br>
+    Jannayaks™ is used as a trademark of Vintara Digiventures LLP. A trademark application has been filed and is pending.<br>
     This document is generated from a payment confirmed through the payment gateway's server-side verification. It is not an independently verified statement about any profile subject.<br>
     Questions? <span class="tagline">{{ $document['seller_support_email'] ?? 'founder@jannayaks.in' }}</span>
 </div>

@@ -4,7 +4,7 @@
 @section('seoDescription', 'The refund stages for profile preparation services purchased through Jannayaks: full refund before submission for approval, 60% for up to seven days after, and how to request one.')
 @section('seoCanonical', route('legal.refund'))
 @section('legal_heading', 'Refund and Cancellation Policy')
-@section('legal_intro', 'This Policy applies to payments made to Aurex Network for profile preparation services purchased through Jannayaks™.')
+@section('legal_intro', 'This Policy applies to payments made to Vintara Digiventures LLP for profile preparation services purchased through Jannayaks™.')
 
 @section('legal_body')
 <h2>1. Scope and purchase disclosures</h2>
@@ -49,5 +49,6 @@
 <p>Nothing in this Policy limits any refund, replacement, correction or other remedy that you are entitled to under mandatory Indian law, including consumer protection law.</p>
 
 <h2>8. How to contact us</h2>
-<p>Email <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a> with your registered email address, application or order reference, payment date, transaction identifier and a short explanation. Do not email full card numbers, PINs, passwords or OTPs. Postal address: Aurex Network, a sole proprietorship operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
+{{-- FLAG(owner-review): confirm the registered office and entity-form descriptor below for Vintara Digiventures LLP (LLP details not yet supplied). --}}
+<p>Email <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a> with your registered email address, application or order reference, payment date, transaction identifier and a short explanation. Do not email full card numbers, PINs, passwords or OTPs. Postal address: Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
 @endsection

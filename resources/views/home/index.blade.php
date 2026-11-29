@@ -399,14 +399,14 @@ document.addEventListener('click',function(e){
 <nav id="site-nav">
   <div class="nav-inner">
     <a class="nav-logo" href="{{ route('home') }}">
-      <img src="{{ asset('branding/jannayaks-logo.png') . '?v=2' }}" alt="Jannayaks">
+      <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=3' }}" alt="Jannayaks — Lives That Inspire">
     </a>
     <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" onclick="toggleNavMenu()">☰</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="{{ route('home') }}" onclick="closeNavMenu()">Home</a></li>
       <li><a href="{{ route('gallery.index') }}" onclick="closeNavMenu()">Gallery</a></li>
       <li><a href="#hiw" onclick="closeNavMenu()">How It Works</a></li>
-      <li><a href="{{ route('faq-charges') }}" onclick="closeNavMenu()">Pricing &amp; FAQs</a></li>
+      <li><a href="{{ route('faq-charges') }}" onclick="closeNavMenu()">Charges &amp; FAQs</a></li>
       <li><a class="nav-login-mobile" href="{{ route('login') }}" onclick="closeNavMenu()">Sign In</a></li>
     </ul>
     <div class="nav-right">

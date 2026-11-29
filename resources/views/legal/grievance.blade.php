@@ -25,9 +25,10 @@
 <p>We will acknowledge your complaint promptly and respond within the time limits prescribed by applicable law. For grievances about personal data, that means the period prescribed by the Digital Personal Data Protection Rules, 2025. Where another statutory rule applies to the complaint type, its timeline prevails. We will tell you the outcome and any further information we need.</p>
 
 <h2>6. Grievance Officer and contact for privacy questions</h2>
-<p><strong>Designated Grievance Officer:</strong> Grievance Officer, Aurex Network (Proprietor).</p>
+<p><strong>Designated Grievance Officer:</strong> Grievance Officer, Vintara Digiventures LLP (Proprietor).</p>
 <p><strong>Email:</strong> <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>.</p>
-<p><strong>Postal address:</strong> Aurex Network, a sole proprietorship operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
+{{-- FLAG(owner-review): confirm the registered office and entity-form descriptor below for Vintara Digiventures LLP (LLP details not yet supplied). --}}
+<p><strong>Postal address:</strong> Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
 <p>This is also the contact for questions about how we process your personal data.</p>
 
 <h2>7. If you are not satisfied</h2>

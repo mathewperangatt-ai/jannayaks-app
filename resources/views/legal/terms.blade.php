@@ -8,7 +8,8 @@
 
 @section('legal_body')
 <h2>1. Operator, eligibility and acceptance</h2>
-<p>jannayaks.in is owned and operated by Aurex Network, a sole proprietorship operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. By creating an account, submitting an application, using the platform, approving a profile, making a payment or accessing a published profile, you agree to these Terms and the policies linked from the website.</p>
+{{-- FLAG(owner-review): confirm the registered office and entity-form descriptor below for Vintara Digiventures LLP (LLP details not yet supplied). --}}
+<p>jannayaks.in is owned and operated by Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. By creating an account, submitting an application, using the platform, approving a profile, making a payment or accessing a published profile, you agree to these Terms and the policies linked from the website.</p>
 <p>You must be at least 18 years old and able to enter into a binding contract under Indian law. We do not knowingly accept applications from, or publish profiles of, persons under 18. If you act for an organisation or another person, you confirm that you are authorised to do so. If you do not agree, do not use the service.</p>
 
 <h2>2. Nature of the service</h2>
@@ -27,7 +28,7 @@
 <p>Publication is not an endorsement, certification, award or verification of a person’s achievements, position or affiliations unless a specific verification is expressly described.</p>
 
 <h2>5. User content and permissions</h2>
-<p>You keep the rights you own in material you submit. You give Aurex Network a non-exclusive, worldwide, royalty-free licence to receive, store, reproduce, edit, format, translate, transmit and display that material, and to process it through the tools described in Section 2, only as reasonably necessary to provide the requested services, run the platform, keep it secure, comply with law and publish to the destinations you select and approve.</p>
+<p>You keep the rights you own in material you submit. You give Vintara Digiventures LLP a non-exclusive, worldwide, royalty-free licence to receive, store, reproduce, edit, format, translate, transmit and display that material, and to process it through the tools described in Section 2, only as reasonably necessary to provide the requested services, run the platform, keep it secure, comply with law and publish to the destinations you select and approve.</p>
 <p>You confirm that this licence does not infringe another person’s copyright, trademark, privacy, publicity or other rights. You must not submit unlawful, defamatory, deceptive, infringing, confidential or harmful material.</p>
 
 <h2>6. Fees, taxes and payments</h2>
@@ -62,15 +63,15 @@
 </ul>
 
 <h2>10. Intellectual property</h2>
-<p>The platform software, interface, code, layout, design, logos, editorial templates and other materials created or owned by Aurex Network remain its property or are used under licence. No ownership passes to you except the limited rights stated in these Terms.</p>
-<p>Jannayaks™ is used as a trademark of Aurex Network. A trademark application has been filed and is pending. Registration has not been granted.</p>
+<p>The platform software, interface, code, layout, design, logos, editorial templates and other materials created or owned by Vintara Digiventures LLP remain its property or are used under licence. No ownership passes to you except the limited rights stated in these Terms.</p>
+<p>Jannayaks™ is used as a trademark of Vintara Digiventures LLP. A trademark application has been filed and is pending. Registration has not been granted.</p>
 
 <h2>11. Third-party services and availability</h2>
 <p>The platform depends on third-party hosting, storage, network, email, payment and software services, including artificial intelligence services. Their availability and terms are outside our complete control. We take reasonable operational measures but do not promise uninterrupted or error-free service. Maintenance, security incidents, network failures or third-party outages may temporarily affect access.</p>
 
 <h2>12. Disclaimers and limitation of liability</h2>
 <p>We do not guarantee career advancement, business opportunities, election or political outcomes, public recognition, search-engine ranking, media coverage or any other result.</p>
-<p>To the extent the law permits, Aurex Network is not liable for indirect or consequential loss arising from use of the platform. Nothing in these Terms excludes liability that cannot lawfully be excluded, including liability for fraud, wilful misconduct or statutory consumer rights.</p>
+<p>To the extent the law permits, Vintara Digiventures LLP is not liable for indirect or consequential loss arising from use of the platform. Nothing in these Terms excludes liability that cannot lawfully be excluded, including liability for fraud, wilful misconduct or statutory consumer rights.</p>
 
 <h2>13. Force majeure</h2>
 <p>We are not responsible for delay or failure caused by events beyond our reasonable control, such as severe natural events, fire, flood, war, civil emergency, government action, widespread power, telecommunications or internet failure, data-centre disruption or large-scale cyberattack. We will take reasonable steps to limit the impact and restore affected services.</p>
@@ -86,5 +87,5 @@
 
 <h2>17. Changes and contact</h2>
 <p>We may update these Terms by publishing a revised version with an updated effective date, and will communicate material changes through the platform where reasonably practicable.</p>
-<p>For questions or notices, write to <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a> or to Aurex Network, a sole proprietorship operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
+<p>For questions or notices, write to <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a> or to Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
 @endsection

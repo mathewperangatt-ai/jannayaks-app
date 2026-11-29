@@ -95,14 +95,13 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
 <nav>
   <div class="nav-inner">
     <a class="nav-logo" href="{{ route('home') }}">
-      <img src="{{ asset('branding/jannayaks-logo.png') . '?v=2' }}" alt="Jannayaks">
+      <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=3' }}" alt="Jannayaks — Lives That Inspire">
     </a>
     <ul class="nav-links">
       <li><a href="{{ route('home') }}">Home</a></li>
       <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
       <li><a href="{{ route('home') }}#hiw">How It Works</a></li>
-      <li><a href="{{ route('home') }}#pricing">Pricing</a></li>
-      <li><a href="{{ route('faq-charges') }}" aria-current="page">FAQ &amp; Charges</a></li>
+      <li><a href="{{ route('faq-charges') }}" aria-current="page">Charges &amp; FAQs</a></li>
     </ul>
     <div class="nav-right">
       @include('partials.translate-control')
@@ -173,62 +172,99 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   <div class="faq">
     <strong>Who can apply?</strong>
     <p>Jannayaks accepts profile submissions directly from individuals. You must be at least 18 years old and able to enter into a binding contract under Indian law.</p>
+    <p lang="ml"><strong>ആർക്കാണ് അപേക്ഷിക്കാൻ കഴിയുക?</strong></p>
+    <p lang="ml">വ്യക്തികളിൽ നിന്ന് നേരിട്ടാണ് Jannayaks-ൽ പ്രൊഫൈൽ സമർപ്പണങ്ങൾ സ്വീകരിക്കുന്നത്. നിങ്ങൾക്ക് 18 വയസ്സിന് മുകളിലായിരിക്കണം, ഇന്ത്യൻ നിയമപ്രകാരം നിയമപരമായി നിർബന്ധിതമായ ഒരു കരാർ ചെയ്യാൻ കഴിഞ്ഞിരിക്കണം.</p>
   </div>
   <div class="faq">
     <strong>What kinds of achievements can be featured?</strong>
     <p>Achievements and contributions from any field of work or public life can be featured. Profiles are prepared from the information and material you submit about yourself.</p>
+    <p lang="ml"><strong>ഏതുതരം നേട്ടങ്ങളാണ് ഉൾപ്പെടുത്താവുന്നത്?</strong></p>
+    <p lang="ml">ഏത് മേഖലയിലെയും പൊതുജീവിതത്തിലെയും നേട്ടങ്ങളും സംഭാവനകളും ഉൾപ്പെടുത്താവുന്നതാണ്. നിങ്ങൾ സ്വയം സമർപ്പിക്കുന്ന വിവരങ്ങളുടെയും രേഖകളുടെയും അടിസ്ഥാനത്തിലാണ് പ്രൊഫൈൽ തയ്യാറാക്കുന്നത്.</p>
+  </div>
+
+  <div class="faq">
+    <strong>Do you publish profiles of people who have passed away?</strong>
+    <p>Yes. Jannayaks can publish profiles of people who have passed away, subject to verification and editorial review. However, applications for such profiles will not be accepted through our online submission process. Please contact us directly by email to discuss such requests.</p>
+    <p lang="ml"><strong>മരിച്ചുപോയ വ്യക്തികളുടെ പ്രൊഫൈലുകൾ പ്രസിദ്ധീകരിക്കാറുണ്ടോ?</strong></p>
+    <p lang="ml">അതെ. മരിച്ചുപോയ വ്യക്തികളുടെ പ്രൊഫൈലുകൾ ആവശ്യമായ പരിശോധനയ്ക്കും എഡിറ്റോറിയൽ അവലോകനത്തിനും വിധേയമായി Jannayaks പ്രസിദ്ധീകരിക്കാവുന്നതാണ്. എന്നാൽ, ഇത്തരം പ്രൊഫൈലുകൾക്കായുള്ള അപേക്ഷകൾ ഞങ്ങളുടെ ഓൺലൈൻ സമർപ്പണ സംവിധാനത്തിലൂടെ സ്വീകരിക്കുന്നതല്ല. ഇത്തരം അഭ്യർത്ഥനകൾ ചർച്ച ചെയ്യുന്നതിനായി ദയവായി ഞങ്ങളെ നേരിട്ട് ഇമെയിൽ വഴി ബന്ധപ്പെടുക.</p>
   </div>
   <div class="faq">
     <strong>What does the Profile include?</strong>
     <p>The Profile includes profile preparation and the first year of publication, with up to three photographs.</p>
+    <p lang="ml"><strong>പ്രൊഫൈലിൽ എന്താണ് ഉൾപ്പെടുന്നത്?</strong></p>
+    <p lang="ml">പ്രൊഫൈൽ തയ്യാറാക്കലും ആദ്യ വർഷത്തെ പ്രസിദ്ധീകരണവും, മൂന്ന് ഫോട്ടോഗ്രാഫുകൾ വരെ ഉൾപ്പെടുന്നു.</p>
   </div>
   <div class="faq">
     <strong>How does the Online Interview work?</strong>
     <p>After your application, you complete the Online Interview at your own pace, telling us about yourself, your work and your achievements, and upload source material.</p>
+    <p lang="ml"><strong>ഓൺലൈൻ ഇന്റർവ്യൂ എങ്ങനെ പ്രവർത്തിക്കുന്നു?</strong></p>
+    <p lang="ml">അപേക്ഷയ്ക്കുശേഷം, നിങ്ങളുടെ വേഗതയിൽ ഓൺലൈൻ ഇന്റർവ്യൂ പൂർത്തിയാക്കാം — സ്വയം, ജോലി, നേട്ടങ്ങൾ എന്നിവ പറയുകയും ഉറവിട രേഖകൾ അപ്‌ലോഡ് ചെയ്യുകയും ചെയ്യാം.</p>
   </div>
   <div class="faq">
     <strong>How is my profile prepared and approved?</strong>
     <p>Profiles are prepared first using artificial intelligence tools and are then checked by human editors before they are shown to you for approval. You review the prepared profile and approve it before publication.</p>
+    <p lang="ml"><strong>എങ്ങനെയാണ് എന്റെ പ്രൊഫൈൽ തയ്യാറാക്കി അംഗീകരിക്കുന്നത്?</strong></p>
+    <p lang="ml">ആദ്യം ആർട്ടിഫിഷ്യൽ ഇന്റലിജൻസ് ഉപകരണങ്ങൾ ഉപയോഗിച്ച് പ്രൊഫൈൽ തയ്യാറാക്കുകയും, തുടർന്ന് മനുഷ്യ എഡിറ്റർമാർ പരിശോധിച്ച് അംഗീകാരത്തിനായി നിങ്ങൾക്ക് കാണിച്ചുതരികയും ചെയ്യുന്നു. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് തയ്യാറാക്കിയ പ്രൊഫൈൽ നിങ്ങൾ അംഗീകരിക്കുന്നു.</p>
   </div>
   <div class="faq">
     <strong>How is my profile published?</strong>
     <p>Your approved profile is published on Jannayaks with its own shareable link. Publication is subject to editorial acceptance.</p>
+    <p lang="ml"><strong>എങ്ങനെയാണ് എന്റെ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കുന്നത്?</strong></p>
+    <p lang="ml">അംഗീകരിച്ച പ്രൊഫൈൽ, സ്വന്തം പങ്കിടാവുന്ന ലിങ്കോടെ Jannayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നു. പ്രസിദ്ധീകരണം എഡിറ്റോറിയൽ സ്വീകാര്യതയ്ക്ക് വിധേയമാണ്.</p>
   </div>
   <div class="faq">
     <strong>What does the Profile cost?</strong>
     <p>Jannayaks Profile: ₹5,000 in India (GST-inclusive) or US$50 international. It includes profile preparation, editorial presentation, publication and first-year hosting. Annual renewal from the second year is ₹1,500 in India (GST-inclusive) or US$15 international. Typographical and factual corrections are free.</p>
+    <p lang="ml"><strong>പ്രൊഫൈലിന്റെ നിരക്ക് എത്രയാണ്?</strong></p>
+    <p lang="ml">Jannayaks Profile: ഇന്ത്യയിൽ ₹5,000 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$50. പ്രൊഫൈൽ തയ്യാറാക്കൽ, എഡിറ്റോറിയൽ അവതരണം, പ്രസിദ്ധീകരണം, ആദ്യ വർഷ ഹോസ്റ്റിംഗ് എന്നിവ ഉൾപ്പെടുന്നു. രണ്ടാം വർഷം മുതൽ വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,500 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ US$15 അന്തർദേശീയമാണ്. അക്ഷരത്തെറ്റും വസ്തുതാപരമായ തിരുത്തലുകൾക്കും നിരക്കില്ല.</p>
   </div>
   <div class="faq">
     <strong>What if Jannayaks declines my application?</strong>
     <p>All applications are subject to editorial acceptance. If Jannayaks rejects an application before publication, the full amount paid, including applicable taxes, will be refunded.</p>
+    <p lang="ml"><strong>Jannayaks അപേക്ഷ നിരസിച്ചാൽ?</strong></p>
+    <p lang="ml">എല്ലാ അപേക്ഷകളും എഡിറ്റോറിയൽ സ്വീകാര്യതയ്ക്ക് വിധേയമാണ്. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് ഒരു അപേക്ഷ നിരസിച്ചാൽ, ബാധകമായ നികുതികൾ ഉൾപ്പെടെ നൽകിയ മുഴുവൻ തുകയും തിരികെ നൽകും.</p>
   </div>
   <div class="faq">
     <strong>When am I eligible for a refund?</strong>
     <p>Before your profile is submitted for approval, a full refund applies. From submission for approval until seven days after submission, a 60% refund applies. After you approve the profile, or after the seven-day period ends, no refund applies. Full details are on the <a href="{{ route('legal.refund') }}">Refund and Cancellation Policy</a> page.</p>
+    <p lang="ml"><strong>എപ്പോഴാണ് റീഫണ്ടിന് അർഹതയുള്ളത്?</strong></p>
+    <p lang="ml">പ്രൊഫൈൽ അംഗീകാരത്തിനായി സമർപ്പിക്കുന്നതിന് മുമ്പാണ് മുഴുവൻ റീഫണ്ടും. അംഗീകാരത്തിനായി സമർപ്പണം മുതൽ സമർപ്പണത്തിനുശേഷമുള്ള ഏഴു ദിവസം വരെ 60% റീഫണ്ട് ബാധകമാണ്. നിങ്ങൾ പ്രൊഫൈൽ അംഗീകരിച്ചതിനുശേഷമോ ഏഴു ദിവസത്തെ കാലയളവ് കഴിഞ്ഞുമോ റീഫണ്ട് ബാധകമല്ല. വിശദവിവരങ്ങൾ റീഫണ്ട് & റദ്ദാക്കൽ നയ പേജിൽ ലഭ്യമാണ്.</p>
   </div>
   <div class="faq">
     <strong>Can I recommend someone else?</strong>
     <p>Know someone whose achievements deserve recognition? Recommend them for Jannayaks through the Recommend Someone form. A recommendation is not an application submitted by the recommended person; a profile is created only if they themselves apply and consent.</p>
+    <p lang="ml"><strong>മറ്റൊരാളെ ശുപാർശ ചെയ്യാമോ?</strong></p>
+    <p lang="ml">അംഗീകാരം അർഹിക്കുന്ന നേട്ടങ്ങളുള്ള ഒരാളെ അറിയാമോ? Recommend Someone ഫോം വഴി അവരെ Jannayaks-നായി ശുപാർശ ചെയ്യുക. ശുപാർശ ഒരു അപേക്ഷയല്ല; അവർ സ്വയം സമ്മതിച്ച് അപേക്ഷിക്കുമ്പോൾ മാത്രമേ പ്രൊഫൈൽ സൃഷ്ടിക്കൂ.</p>
   </div>
   <div class="faq">
     <strong>How do I create a profile?</strong>
     <p>Use Create Profile, sign in with your username and password, or sign in with Google, and begin your profile application. Payment is based on the Profile price shown above.</p>
+    <p lang="ml"><strong>എങ്ങനെ പ്രൊഫൈൽ സൃഷ്ടിക്കാം?</strong></p>
+    <p lang="ml">Create Profile ഉപയോഗിച്ച്, username/password അല്ലെങ്കിൽ Google വഴി സൈൻ ഇൻ ചെയ്ത് പ്രൊഫൈൽ അപേക്ഷ ആരംഭിക്കുക. മുകളിൽ കാണിച്ച പ്രൊഫൈൽ നിരക്കിന് അനുസരണമാണ് പണമടയ്ക്കേണ്ടത്.</p>
   </div>
   <div class="faq">
     <strong>When is payment taken?</strong>
     <p>The Profile fee is collected in the application before the interview and uploads. The amount is calculated on the server.</p>
+    <p lang="ml"><strong>എപ്പോഴാണ് പണമടയ്ക്കുന്നത്?</strong></p>
+    <p lang="ml">ഇന്റർവ്യൂക്കും അപ്‌ലോഡുകൾക്കും മുമ്പായി അപേക്ഷയിൽ തന്നെ പ്രൊഫൈൽ ഫീസ് ഈടാക്കുന്നു. തുക സെർവറിൽ കണക്കാക്കുന്നു.</p>
   </div>
   <div class="faq">
     <strong>Is a direct personal interview available?</strong>
     <p>Jannayaks primarily creates profiles from information submitted through its Online Interview and other approved source material. If a direct personal interview is specifically required, we may be able to arrange this through an external professional service provider at an additional cost.</p>
+    <p lang="ml"><strong>നേരിട്ടുള്ള വ്യക്തിഗത ഇന്റർവ്യൂ ലഭ്യമാണോ?</strong></p>
+    <p lang="ml">ഓൺലൈൻ ഇന്റർവ്യൂയിലൂടെയും മറ്റ് അംഗീകൃത ഉറവിട രേഖകളിലൂടെയും നൽകുന്ന വിവരങ്ങളിൽ നിന്നാണ് Jannayaks പ്രധാനമായും പ്രൊഫൈലുകൾ തയ്യാറാക്കുന്നത്. പ്രത്യേകമായി നേരിട്ടുള്ള വ്യക്തിഗത ഇന്റർവ്യൂ ആവശ്യമെങ്കിൽ, അധിക നിരക്കിൽ ഒരു ബാഹ്യ പ്രൊഫഷണൽ സേവനദാതാവിലൂടെ ഏർപ്പാടാക്കാനായേക്കും.</p>
   </div>
   <div class="faq">
     <strong>What is annual hosting renewal?</strong>
     <p>After the first publication period, annual renewal is ₹1,500 in India (GST-inclusive) or US$15 international for every profile. This renewal keeps the profile and its permanent URL published and is separate from the initial Profile fee.</p>
+    <p lang="ml"><strong>വാർഷിക ഹോസ്റ്റിംഗ് പുതുക്കൽ എന്താണ്?</strong></p>
+    <p lang="ml">ആദ്യ പ്രസിദ്ധീകരണ കാലയളവിനുശേഷം, ഓരോ പ്രൊഫൈലിനും വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,500 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$15 ആണ്. ഈ പുതുക്കൽ പ്രൊഫൈലും അതിന്റെ സ്ഥിരം URL-ഉം പ്രസിദ്ധീകരിച്ച് നിൽക്കാൻ സഹായിക്കുന്നു; ഇത് ആദ്യ പ്രൊഫൈൽ ഫീസിൽ നിന്ന് വേറിട്ടതാണ്.</p>
   </div>
   <div class="faq">
     <strong>What about profile revisions after publication?</strong>
     <p>Typographical and factual corrections are free — submit them through your customer panel and the editorial team reviews them. Substantial rewriting is assessed individually: Jannayaks quotes the work before it begins, and the published profile stays unchanged until you approve a reviewed update.</p>
+    <p lang="ml"><strong>പ്രസിദ്ധീകരണത്തിനുശേഷമുള്ള പ്രൊഫൈൽ തിരുത്തലുകൾ എങ്ങനെ?</strong></p>
+    <p lang="ml">അക്ഷരത്തെറ്റും വസ്തുതാപരമായ തിരുത്തലുകളും സൗജന്യമാണ് — ഉപഭോകതൃ പാനലിലൂടെ സമർപ്പിക്കുക, എഡിറ്റോറിയൽ ടീം പരിശോധിക്കുന്നു. വലിയ തിരുത്തലുകൾ വ്യക്തിഗതമായി വിലയിരുത്തുന്നു: ജോലി ആരംഭിക്കുംമുമ്പ് Jannayaks നിരക്ക് റിപ്പോർട്ട് ചെയ്യുന്നു, നിങ്ങൾ പരിശോധിച്ച് അംഗീകരിക്കുന്ന അപ്ഡേറ്റ് വരെ പ്രസിദ്ധീകരിച്ച പ്രൊഫൈൽ മാറ്റമില്ലാതെ തുടരുന്നു.</p>
   </div>
   <div class="faq">
     <strong>Where can I see example profiles?</strong>

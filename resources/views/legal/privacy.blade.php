@@ -8,7 +8,8 @@
 
 @section('legal_body')
 <h2>1. Who is responsible</h2>
-<p>jannayaks.in is operated by Aurex Network, a sole proprietorship operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. For the DPDP Act, Aurex Network decides why and how your personal data is processed and is the Data Fiduciary. In this Policy, “you” is the person whose personal data is processed (the Data Principal).</p>
+{{-- FLAG(owner-review): confirm the registered office and entity-form descriptor below for Vintara Digiventures LLP (LLP details not yet supplied). --}}
+<p>jannayaks.in is operated by Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. For the DPDP Act, Vintara Digiventures LLP decides why and how your personal data is processed and is the Data Fiduciary. In this Policy, “you” is the person whose personal data is processed (the Data Principal).</p>
 
 <h2>2. Personal data we process</h2>
 <p><strong>Account and contact data:</strong> name, email address, optional phone number, login details and account preferences.</p>
@@ -53,7 +54,7 @@
 <h2>9. Your rights</h2>
 <p>Under the DPDP Act you may ask us for: a summary of the personal data we process and the processing we carry out; correction, completion or updating of your data; erasure of your data; withdrawal of consent; redress of a grievance; and the nomination of another person to exercise your rights if you die or become incapable. Write to <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>, preferably from your registered email address so that we can verify the request.</p>
 <p>If you submit data about another person, you must have that person’s permission and must have given them any notice the law requires. We may contact that person to confirm.</p>
-<p>Contact for questions about this Policy: Grievance Officer, Aurex Network (Proprietor), <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>. Our full complaint process is on the <a href="{{ route('legal.grievance') }}">/grievance</a> page. If you are not satisfied with our response to a personal data grievance, you may complain to the Data Protection Board of India once its complaint mechanism is in operation.</p>
+<p>Contact for questions about this Policy: Grievance Officer, Vintara Digiventures LLP (Proprietor), <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>. Our full complaint process is on the <a href="{{ route('legal.grievance') }}">/grievance</a> page. If you are not satisfied with our response to a personal data grievance, you may complain to the Data Protection Board of India once its complaint mechanism is in operation.</p>
 
 <h2>10. Age restriction</h2>
 <p>jannayaks.in is for people aged 18 and over. We do not knowingly collect personal data of anyone under 18, do not accept profiles of persons under 18, and do not track or monitor the behaviour of children or direct advertising at them. If we learn that data of a person under 18 has been submitted, we will remove it.</p>
@@ -65,5 +66,5 @@
 <p>This Policy is available in English. You may ask for a Malayalam version by writing to <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>.</p>
 
 <h2>13. Changes and contact</h2>
-<p>We may update this Policy by publishing a revised version with a new effective date, and will tell you of material changes where the law requires. For privacy requests write to <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>. Postal address: Aurex Network, a sole proprietorship operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. Related processing for IconsHerald is described in that site’s own Privacy Policy.</p>
+<p>We may update this Policy by publishing a revised version with a new effective date, and will tell you of material changes where the law requires. For privacy requests write to <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>. Postal address: Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. Related processing for IconsHerald is described in that site’s own Privacy Policy.</p>
 @endsection

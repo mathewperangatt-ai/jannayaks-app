@@ -113,15 +113,14 @@
     <header class="site-nav">
         <div class="nav-inner">
             <a class="nav-logo" href="{{ route('home') }}">
-                <img src="{{ asset('branding/jannayaks-logo.png') . '?v=2' }}" alt="Jannayaks.in">
+                <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=3' }}" alt="Jannayaks — Lives That Inspire">
             </a>
             <button type="button" class="nav-menu-btn" id="publicNavBtn" aria-expanded="false" aria-controls="publicNavLinks" aria-label="Open menu">☰</button>
             <ul class="nav-links" id="publicNavLinks">
                 <li><a href="{{ route('home') }}" data-nav-close>Home</a></li>
                 <li><a href="{{ route('gallery.index') }}" @if(($nav ?? '') === 'gallery') aria-current="page" @endif data-nav-close>Gallery</a></li>
                 <li><a href="{{ route('home') }}#hiw" data-nav-close>How It Works</a></li>
-                <li><a href="{{ route('home') }}#pricing" data-nav-close>Pricing</a></li>
-                <li><a href="{{ route('faq-charges') }}" @if(($nav ?? '') === 'faq') aria-current="page" @endif data-nav-close>FAQ &amp; Charges</a></li>
+                <li><a href="{{ route('faq-charges') }}" @if(($nav ?? '') === 'faq') aria-current="page" @endif data-nav-close>Charges &amp; FAQs</a></li>
                 <li class="nav-signin-mobile"><a href="{{ route('login') }}" data-nav-close>Sign In</a></li>
             </ul>
             <div class="nav-right">

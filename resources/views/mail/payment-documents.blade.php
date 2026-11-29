@@ -15,4 +15,4 @@ You can also download your documents any time from your Jannayaks dashboard.
 
 For questions, write to founder@jannayaks.in.
 
-Jannayaks™ is used as a trademark of Aurex Network.
+Jannayaks™ is used as a trademark of Vintara Digiventures LLP.

@@ -54,7 +54,7 @@ class HomepageIntegrationTest extends TestCase
         $response->assertSee('href="'.route('faq-charges').'"', false);
         $response->assertSee('nav-menu-btn', false);
         $response->assertSee('Open menu', false);
-        $response->assertSee('branding/jannayaks-logo.png', false);
+        $response->assertSee('branding/jannayaks-logo-lives-that-inspire.png', false);
         $html = $response->getContent();
         // Anchor to hero markup, not the headline text — the approved wording
         // also appears in <head> meta and structured data.
