@@ -8,8 +8,8 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class IntegrityIncidentsTable
 {
@@ -48,7 +48,19 @@ class IntegrityIncidentsTable
                         'missing_snapshot' => 'Missing snapshot',
                         'snapshot_signature' => 'Snapshot signature',
                     ]),
-                TernaryFilter::make('enforced_at')->label('Enforced (suspended)'),
+                SelectFilter::make('enforcement')
+                    ->label('Enforcement')
+                    ->options([
+                        'enforced' => 'Enforced (profile suspended)',
+                        'not_enforced' => 'Not enforced',
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return match ($data['value'] ?? null) {
+                            'enforced' => $query->whereNotNull('enforced_at'),
+                            'not_enforced' => $query->whereNull('enforced_at'),
+                            default => $query,
+                        };
+                    }),
             ])
             ->recordActions([
                 \Filament\Actions\ViewAction::make(),

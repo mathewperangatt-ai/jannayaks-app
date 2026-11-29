@@ -8,6 +8,7 @@ use App\Filament\Resources\IntegrityIncidents\Schemas\IntegrityIncidentInfolist;
 use App\Filament\Resources\IntegrityIncidents\Tables\IntegrityIncidentsTable;
 use App\Models\IntegrityIncident;
 use App\Models\User;
+use App\Security\PublishedProfileAuthorizer;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -68,13 +69,15 @@ class IntegrityIncidentResource extends Resource
         $user = auth()->user();
 
         return $user instanceof User
-            && $user->isSecurityAdmin()
-            && $user->isActiveAccount();
+            && app(PublishedProfileAuthorizer::class)->authorizesIncidentManagement($user);
     }
 
     public static function canView(Model $record): bool
     {
-        return static::canViewAny();
+        $user = auth()->user();
+
+        return $user instanceof User
+            && app(PublishedProfileAuthorizer::class)->authorizesIncidentManagement($user);
     }
 
     public static function canCreate(): bool

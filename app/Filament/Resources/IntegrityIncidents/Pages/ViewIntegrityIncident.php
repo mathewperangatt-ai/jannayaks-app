@@ -4,6 +4,8 @@ namespace App\Filament\Resources\IntegrityIncidents\Pages;
 
 use App\Filament\Resources\IntegrityIncidents\IntegrityIncidentResource;
 use App\Models\IntegrityIncident;
+use App\Models\User;
+use App\Security\PublishedProfileAuthorizer;
 use App\Services\IntegrityIncidentResolutionService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
@@ -20,6 +22,18 @@ class ViewIntegrityIncident extends ViewRecord
         return [
             $this->incidentResolveAction(),
         ];
+    }
+
+    public function mount(int|string $record): void
+    {
+        // Record authenticated denial attempts on the actual detail page.
+        $user = auth()->user();
+        if ($user instanceof User
+            && ! app(PublishedProfileAuthorizer::class)->authorizesIncidentManagement($user)) {
+            app(PublishedProfileAuthorizer::class)->recordIncidentAccessDenied($user, 'integrity.incident_view');
+        }
+
+        parent::mount($record);
     }
 
     /**

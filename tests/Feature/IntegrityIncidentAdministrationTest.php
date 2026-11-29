@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\IntegrityIncidents\Pages\ManageIntegrityIncidents;
+use App\Filament\Resources\IntegrityIncidents\Pages\ViewIntegrityIncident;
 use App\Models\IntegrityIncident;
 use App\Models\Profile;
 use App\Models\StaffActionLog;
@@ -9,6 +11,7 @@ use App\Models\User;
 use App\Services\IntegrityIncidentResolutionService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
@@ -265,16 +268,7 @@ class IntegrityIncidentAdministrationTest extends TestCase
         $securityAdmin = $this->makeSecurityAdmin();
 
         DB::table('profiles')->where('id', $profile->id)->update(['display_name' => 'Tampered While Enforcing']);
-        echo "
-PRE-TAMPER SNAPSHOT ROWS: ".\App\Models\ProfileIntegritySnapshot::query()->where('profile_id', $profile->id)->count()." | visible: ".var_export(app(\App\Services\ProfileUrlService::class)->isPubliclyVisible($profile->fresh()), true)."
-";
-        $exit = \Illuminate\Support\Facades\Artisan::call('jannayaks:integrity-cycle', ['--scope' => 'content']);
-        echo "
-CYCLE EXIT: $exit OUTPUT: ".\Illuminate\Support\Facades\Artisan::output()."
-";
-        echo "SNAPSHOT ROWS: ".\App\Models\ProfileIntegritySnapshot::query()->where('profile_id', $profile->id)->count()." | profile status: ".$profile->refresh()->status."
-";
-        $this->assertSame(0, $exit);
+        $this->artisan('jannayaks:integrity-cycle', ['--scope' => 'content'])->assertSuccessful();
         $this->assertNotNull($profile->refresh()->suspended_at, 'Precondition: enforcement suspended the profile.');
 
         $incident = IntegrityIncident::query()
@@ -354,5 +348,101 @@ CYCLE EXIT: $exit OUTPUT: ".\Illuminate\Support\Facades\Artisan::output()."
             ->get('/admin/integrity-incidents/'.$incident->id)
             ->assertOk()
             ->assertSee('Resolve incident', false);
+    }
+
+    /* ---- Filament resolve action (actually invoked and submitted) ---- */
+
+    public function test_filament_resolve_action_submits_and_resolves(): void
+    {
+        ['profile' => $profile] = $this->seedPublishedProfile();
+        $incident = $this->makeIncident($profile->id);
+        $securityAdmin = $this->makeSecurityAdmin();
+
+        $this->actingAs($securityAdmin);
+
+        \Livewire\Livewire::test(ViewIntegrityIncident::class, ['record' => $incident->id])
+            ->callAction('resolveIncident', [
+                'resolution_note' => 'Examined the before/after evidence; drift was authorised and reviewed.',
+                'confirm_reviewed' => true,
+            ])
+            ->assertHasNoActionErrors();
+
+        $incident->refresh();
+        $this->assertSame(IntegrityIncident::STATUS_RESOLVED, $incident->status);
+        $this->assertSame($securityAdmin->id, (int) $incident->resolved_by_user_id);
+        $this->assertNotNull($incident->resolved_at);
+        $this->assertTrue(StaffActionLog::query()
+            ->where('action', 'integrity.incident_resolved')
+            ->where('actor_user_id', $securityAdmin->id)->exists());
+    }
+
+    public function test_filament_resolve_action_requires_confirmation_and_note(): void
+    {
+        ['profile' => $profile] = $this->seedPublishedProfile();
+        $incident = $this->makeIncident($profile->id);
+        $securityAdmin = $this->makeSecurityAdmin();
+
+        $this->actingAs($securityAdmin);
+
+        \Livewire\Livewire::test(ViewIntegrityIncident::class, ['record' => $incident->id])
+            ->callAction('resolveIncident', [
+                'resolution_note' => 'short',
+                'confirm_reviewed' => true,
+            ])
+            ->assertHasActionErrors(['resolution_note']);
+
+        $this->assertSame(IntegrityIncident::STATUS_OPEN, $incident->fresh()->status);
+    }
+
+    /* ---- Enforcement filter (PostgreSQL whereNotNull / whereNull) ---- */
+
+    public function test_enforcement_filter_separates_enforced_and_not_enforced(): void
+    {
+        ['profile' => $profile] = $this->seedPublishedProfile();
+        ['profile' => $otherProfile] = $this->seedPublishedProfile();
+
+        $enforced = $this->makeIncident($profile->id);
+        $enforced->forceFill(['enforced_at' => now()])->save();
+        $notEnforced = $this->makeIncident($otherProfile->id);
+
+        $this->actingSecurityAdmin();
+
+        // Explicit whereNotNull / whereNull against PostgreSQL, exercised
+        // through the Filament table's URL-synced filter state.
+        Livewire::withQueryParams(['filters' => ['enforcement' => ['value' => 'enforced']]])
+            ->test(ManageIntegrityIncidents::class)
+            ->assertCanSeeTableRecords([$enforced])
+            ->assertCanNotSeeTableRecords([$notEnforced]);
+
+        Livewire::withQueryParams(['filters' => ['enforcement' => ['value' => 'not_enforced']]])
+            ->test(ManageIntegrityIncidents::class)
+            ->assertCanSeeTableRecords([$notEnforced])
+            ->assertCanNotSeeTableRecords([$enforced]);
+    }
+
+    /* ---- Inactive Security Administrator ---- */
+
+    public function test_inactive_security_admin_cannot_access_or_resolve(): void
+    {
+        ['profile' => $profile] = $this->seedPublishedProfile();
+        $incident = $this->makeIncident($profile->id);
+        $inactive = User::factory()->create([
+            'role' => User::ROLE_SECURITY_ADMIN,
+            'account_status' => 'suspended',
+        ]);
+
+        // Panel access: inactive accounts fail canAccessPanel -> 403 on the pages.
+        $this->actingAs($inactive)->get('/admin/integrity-incidents')->assertForbidden();
+
+        // Service-level resolution also refused and recorded.
+        $this->expectException(\InvalidArgumentException::class);
+        try {
+            app(IntegrityIncidentResolutionService::class)->resolve($incident, $inactive, 'Reviewed while suspended.', true);
+        } finally {
+            $this->assertSame(IntegrityIncident::STATUS_OPEN, $incident->fresh()->status);
+            $this->assertTrue(StaffActionLog::query()
+                ->where('actor_user_id', $inactive->id)
+                ->where('action', 'security.incident_access_denied')->exists());
+        }
     }
 }

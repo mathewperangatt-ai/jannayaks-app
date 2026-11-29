@@ -65,10 +65,33 @@ class PublishedProfileAuthorizer
      */
     public function authorizeIncidentManagement(User $actor, string $operation): void
     {
-        if ($actor->isSecurityAdmin() && $actor->isActiveAccount()) {
+        if ($this->authorizesIncidentManagement($actor)) {
             return;
         }
 
+        $this->recordIncidentAccessDenied($actor, $operation);
+
+        throw new InvalidArgumentException(
+            'Only the Jannayaks Security Administrator may manage integrity incidents ('.$operation.'). This attempt has been recorded.',
+        );
+    }
+
+    /**
+     * Silent (non-logging) boolean used by Filament navigation/visibility
+     * checks, which evaluate on every panel request.
+     */
+    public function authorizesIncidentManagement(User $actor): bool
+    {
+        return $actor->isSecurityAdmin() && $actor->isActiveAccount();
+    }
+
+    /**
+     * Records an unauthorised attempt to access the integrity-incident
+     * facility. Called from the Filament pages' mount (an actual access
+     * attempt) — never from navigation evaluation.
+     */
+    public function recordIncidentAccessDenied(User $actor, string $operation): void
+    {
         StaffActionLog::query()->create([
             'actor_user_id' => $actor->id,
             'action' => 'security.incident_access_denied',
@@ -80,9 +103,5 @@ class PublishedProfileAuthorizer
                 'role' => $actor->role,
             ],
         ]);
-
-        throw new InvalidArgumentException(
-            'Only the Jannayaks Security Administrator may manage integrity incidents ('.$operation.'). This attempt has been recorded.',
-        );
     }
 }
