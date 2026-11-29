@@ -220,9 +220,16 @@ class HomepageIntegrationTest extends TestCase
     {
         $html = $this->get(route('home'))->assertOk()->getContent();
 
-        // The pricing section links to FAQ & Charges; the sample-profiles
-        // section links to the demo collection (Pre-Launch Refinement Part 4).
-        $this->assertSame(1, substr_count($html, 'href="'.route('faq-charges').'">See FAQ &amp; Charges →</a>'));
+        // Navigation points to the dedicated Charges & FAQs page; the detailed
+        // pricing section is intentionally absent from the homepage (PR #40),
+        // and the navigation wording was corrected to match (PR #43). The
+        // sample-profiles section links to the demo collection
+        // (Pre-Launch Refinement Part 4).
+        $this->assertSame(
+            1,
+            substr_count($html, 'href="'.route('faq-charges').'" onclick="closeNavMenu()">Charges &amp; FAQs</a>'),
+            'Homepage navigation links to the Charges & FAQs page.'
+        );
         $this->assertSame(1, substr_count($html, 'href="'.route('demo-profiles.index').'">View the complete Demo Profiles collection →</a>'));
         $this->get(route('faq-charges'))->assertOk();
         $this->get(route('demo-profiles.index'))->assertOk();
