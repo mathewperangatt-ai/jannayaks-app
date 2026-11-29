@@ -37,16 +37,16 @@
         .wrap{max-width:720px;margin:0 auto;padding:20px 18px 80px}
         /* Customer header — white bar + saffron rule, matching the public nav */
         .topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid #C0762E;box-shadow:0 1px 8px rgba(31,41,36,.05)}
-        .topbar-inner{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .topbar-inner{max-width:720px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
         .logo{display:flex;align-items:center;text-decoration:none}
-        .logo img{height:52px;width:auto;display:block}
+        .logo img{height:68px;width:auto;display:block}
         .topbar-user{display:flex;align-items:center;gap:10px;min-width:0}
         .user-chip{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--paper-alt);border:1px solid var(--line);border-radius:999px;padding:7px 14px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .signout{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
         .signout:hover{border-color:#cbc9c0;background:#fbfaf7}
         .topbar-link{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;min-height:36px;display:inline-flex;align-items:center}
         .topbar-link:hover{border-color:#cbc9c0;background:#fbfaf7}
-        @media(max-width:560px){.logo img{height:38px}.user-chip{max-width:150px}}
+        @media(max-width:560px){.logo img{height:48px}.user-chip{max-width:150px}}
         .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgba(18,18,18,.03), 0 1px 2px rgba(18,18,18,.04);padding:22px 20px;margin-bottom:18px}
         .card h1,.card h2,.card h3{margin:0 0 10px;color:var(--ink)}
         .card h1{font-size:22px;line-height:1.25}
