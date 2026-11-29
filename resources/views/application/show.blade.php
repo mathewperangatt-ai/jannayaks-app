@@ -56,6 +56,11 @@
         @endif
         @php
             $publishedFlag = $application->status === 'published' || ($application->profile !== null && $application->profile->status === 'published');
+            // Always computed before any conditional use: a profile-less
+            // application (theoretically possible pre-publication) must not
+            // leave this undefined and break the dashboard render.
+            $isLivingProfile = \App\Support\PricingAmounts::isLivingTier((string) $application->package_tier);
+            $standardQuote = $isLivingProfile ? \App\Support\PricingAmounts::forStandardProfile() : null;
         @endphp
         <div class="dash-identity-main">
             <p class="dash-eyebrow">Profile dashboard
@@ -70,10 +75,6 @@
             </p>
             <h1 class="dash-name">{{ $application->full_name }}</h1>
             <div class="dash-meta">
-                @php
-                    $isLivingProfile = \App\Support\PricingAmounts::isLivingTier((string) $application->package_tier);
-                    $standardQuote = $isLivingProfile ? \App\Support\PricingAmounts::forStandardProfile() : null;
-                @endphp
                 @if($application->profile?->reference_code)
                     <span class="dash-pill dash-ref">Ref&nbsp;<b>{{ $application->profile->reference_code }}</b></span>
                 @endif
