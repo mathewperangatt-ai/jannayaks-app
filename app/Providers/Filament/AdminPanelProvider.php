@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->font('DM Sans')
             ->darkMode(false)
             ->brandName('Jannayaks')
-            ->brandLogo(asset('branding/jannayaks-logo.png'))
+            ->brandLogo(asset('branding/jannayaks-logo.jpg'))
             ->brandLogoHeight('2.25rem')
             ->renderHook(
                 PanelsRenderHook::STYLES_BEFORE,
