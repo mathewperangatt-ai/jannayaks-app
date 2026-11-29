@@ -406,8 +406,7 @@ document.addEventListener('click',function(e){
       <li><a href="{{ route('home') }}" onclick="closeNavMenu()">Home</a></li>
       <li><a href="{{ route('gallery.index') }}" onclick="closeNavMenu()">Gallery</a></li>
       <li><a href="#hiw" onclick="closeNavMenu()">How It Works</a></li>
-      <li><a href="#pricing" onclick="closeNavMenu()">Pricing</a></li>
-      <li><a href="{{ route('faq-charges') }}" onclick="closeNavMenu()">FAQ &amp; Charges</a></li>
+      <li><a href="{{ route('faq-charges') }}" onclick="closeNavMenu()">Pricing &amp; FAQs</a></li>
       <li><a class="nav-login-mobile" href="{{ route('login') }}" onclick="closeNavMenu()">Sign In</a></li>
     </ul>
     <div class="nav-right">
@@ -647,28 +646,6 @@ document.addEventListener('click',function(e){
         </div>
       </div>
     </div>
-  </div>
-</section>
-<!-- PRICING -->
-<section class="price-section" id="pricing">
-  <div class="section-hd">
-    <span class="section-eyebrow">Pricing / നിരക്ക്</span>
-    <h2 class="section-title">Pricing
-      <span class="section-title-ml">നിരക്ക്</span>
-    </h2>
-  </div>
-  <div class="price-text">
-    <p class="price-line"><strong>Jannayaks Profile: ₹5,000 (India, GST-inclusive) · US$50 (international)</strong>
-      <span class="price-line-ml" lang="ml">Jannayaks Profile: ₹5,000 (ഇന്ത്യ, GST ഉൾപ്പെടെ) · US$50 (അന്തർദേശീയം)</span>
-    </p>
-    <p class="price-breakup-compact">India breakup — profile preparation &amp; editorial creation ₹2,966.10<span class="bk-sep">·</span>first-year hosting &amp; publication ₹1,271.19<span class="bk-sep">·</span>GST @ 18% ₹762.71<span class="bk-sep">·</span><strong>total ₹5,000</strong></p>
-    <p class="price-detail">Includes profile preparation, editorial presentation, publication and first-year hosting. Typographical and factual corrections are free.
-      <span class="price-detail-ml" lang="ml">പ്രൊഫൈൽ തയ്യാറാക്കൽ, Editorial Presentation, പ്രസിദ്ധീകരണം, ആദ്യ വർഷത്തെ ഹോസ്റ്റിംഗ് എന്നിവ ഉൾപ്പെടുന്നു. അക്ഷരത്തെറ്റും വസ്തുതാപരമായ തിരുത്തലുകളും സൗജന്യമാണ്.</span>
-    </p>
-    <p class="price-detail">Annual renewal from the second year: ₹1,500 (India, GST-inclusive) · US$15 (international).
-      <span class="price-detail-ml" lang="ml">രണ്ടാം വർഷം മുതൽ വാർഷിക പുതുക്കൽ: ₹1,500 (ഇന്ത്യ, GST ഉൾപ്പെടെ) · US$15 (അന്തർദേശീയം).</span>
-    </p>
-    <a class="price-faq" href="{{ route('faq-charges') }}">See FAQ &amp; Charges →</a>
   </div>
 </section>
 <!-- EDITORIAL CONFIDENCE -->

@@ -40,16 +40,15 @@ class HomepageIntegrationTest extends TestCase
         // transparently (Pre-Launch Refinement Parts 4 and 6).
         $response->assertSee('Editorial Preparation');
         $response->assertSee('Prepared With Editorial Care', false);
-        // Standard pricing in plain editorial text — no founding-member offer,
-        // no crossed-out comparison price, no premium tiers.
-        $response->assertSee('Jannayaks Profile: ₹5,000 (India, GST-inclusive) · US$50 (international)', false);
-        $response->assertSee('Annual renewal from the second year: ₹1,500 (India, GST-inclusive) · US$15 (international).', false);
-        $response->assertSee('Typographical and factual corrections are free.', false);
-        $response->assertDontSee('Founding', false);
-        $response->assertDontSee('₹4,000', false);
-        $response->assertDontSee('₹4,800', false);
-        $response->assertDontSee('₹1,800', false);
-        $response->assertDontSee('compare at', false);
+        // Homepage directs visitors to the dedicated Pricing & FAQs page;
+        // detailed transactional pricing is intentionally not repeated here.
+        $response->assertSee('Pricing &amp; FAQs', false);
+        $response->assertDontSee('id="pricing"', false);
+        $response->assertDontSee('Jannayaks Profile: ₹5,000', false);
+        $response->assertDontSee('US$50', false);
+        $response->assertDontSee('₹1,500', false);
+        $response->assertDontSee('GST @ 18%', false);
+        $response->assertSee('href="'.route('faq-charges').'"', false);
         // Emotional message within Why Jannayaks.
         $response->assertSee('Your achievements deserve to be remembered — not just by the world, but by you.', false);
         $response->assertSee('href="'.route('faq-charges').'"', false);
@@ -81,20 +80,18 @@ class HomepageIntegrationTest extends TestCase
         $why = strpos($html, 'id="why"');
         $recommend = strpos($html, 'id="recommend"');
         $howItWorks = strpos($html, 'id="hiw"');
-        $pricing = strpos($html, 'id="pricing"');
         $care = strpos($html, 'id="editorial-care"');
         $finalCta = strpos($html, 'id="create"');
         $this->assertNotFalse($demoSection);
         $this->assertNotFalse($why);
         $this->assertNotFalse($recommend);
         $this->assertNotFalse($howItWorks);
-        $this->assertNotFalse($pricing);
         $this->assertNotFalse($care);
         $this->assertNotFalse($finalCta);
         // In Memoriam section removed from the public homepage.
         $this->assertFalse(strpos($html, 'id="memoriam') !== false);
         $urlSection = strpos($html, '<section class="url-section">');
-        $this->assertTrue($banner < $intro && $intro < $demoSection && $demoSection < $why && $why < $search && $search < $howItWorks && $howItWorks < $pricing && $pricing < $care && $care < $recommend && $recommend < $finalCta, 'hero → intro statement → Demo Profiles → Why → … in order');
+        $this->assertTrue($banner < $intro && $intro < $demoSection && $demoSection < $why && $why < $search && $search < $howItWorks && $howItWorks < $care && $care < $recommend && $recommend < $finalCta, 'hero → intro statement → Demo Profiles → Why → … in order');
         $this->assertTrue($search < $urlSection && $urlSection < $howItWorks, 'search and the URL explanation are separate sections, in order');
         // The intro is fully bilingual: English first, Malayalam immediately
         // below, with no language toggle.
