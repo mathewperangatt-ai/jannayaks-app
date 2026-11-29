@@ -8,8 +8,8 @@
 .jf-footer{background:#214d68;color:rgba(255,255,255,.82);padding:52px 22px 26px;margin-top:24px;font-family:'DM Sans',system-ui,sans-serif}
 .jf-inner{max-width:1180px;margin:0 auto}
 .jf-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:36px}
-.jf-brand .jf-word{font:600 17px 'Fraunces','Cormorant Garamond',Georgia,serif;letter-spacing:.14em;color:#fff;margin:0 0 4px}
-.jf-brand .jf-word small{display:block;font:500 8.5px 'DM Sans',sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.5);margin-top:4px}
+.jf-brand .jf-logo{display:block;width:260px;max-width:100%;height:auto;background:#FAF6EE;padding:7px 10px;margin:0 0 4px;border-radius:2px}
+
 .jf-contact{list-style:none;margin:18px 0 0;padding:0}
 .jf-contact li{margin:0 0 7px;font-size:13px;color:rgba(255,255,255,.72)}
 .jf-contact a{color:rgba(255,255,255,.85);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.35)}
@@ -26,7 +26,7 @@
 <div class="jf-inner">
     <div class="jf-grid">
         <div class="jf-brand">
-            <p class="jf-word">JANNAYAKS<small>PEOPLE · PUBLIC LIFE · INDIA</small></p>
+            <img class="jf-logo" src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=4' }}" alt="Jannayaks — Lives That Inspire">
             <ul class="jf-contact">
                 <li><a href="mailto:{{ config('jannayaks.contact.public_email') }}">{{ config('jannayaks.contact.public_email') }}</a></li>
                 <li>Founder: <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a></li>
