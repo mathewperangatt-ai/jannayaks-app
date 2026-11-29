@@ -55,4 +55,34 @@ class PublishedProfileAuthorizer
     {
         return $actor->isSecurityAdmin();
     }
+
+    /**
+     * Integrity incident management: review and resolution of integrity
+     * incidents. Deliberately STRICTER than the published-profile boundary —
+     * only the Security Administrator qualifies; the transitional legacy-admin
+     * override does NOT apply (finance/operations administrators never gain
+     * security authority through it).
+     */
+    public function authorizeIncidentManagement(User $actor, string $operation): void
+    {
+        if ($actor->isSecurityAdmin() && $actor->isActiveAccount()) {
+            return;
+        }
+
+        StaffActionLog::query()->create([
+            'actor_user_id' => $actor->id,
+            'action' => 'security.incident_access_denied',
+            'subject_type' => User::class,
+            'subject_id' => $actor->id,
+            'before' => null,
+            'after' => [
+                'operation' => $operation,
+                'role' => $actor->role,
+            ],
+        ]);
+
+        throw new InvalidArgumentException(
+            'Only the Jannayaks Security Administrator may manage integrity incidents ('.$operation.'). This attempt has been recorded.',
+        );
+    }
 }
