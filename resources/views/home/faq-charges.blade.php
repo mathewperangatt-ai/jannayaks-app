@@ -102,7 +102,6 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
       <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
       <li><a href="{{ route('home') }}#hiw">How It Works</a></li>
       <li><a href="{{ route('faq-charges') }}" aria-current="page">Charges &amp; FAQs</a></li>
-      <li><a href="{{ route('faq-charges') }}" aria-current="page">FAQ &amp; Charges</a></li>
     </ul>
     <div class="nav-right">
       @include('partials.translate-control')
@@ -174,7 +173,7 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
     <strong>Who can apply?</strong>
     <p>Jannayaks accepts profile submissions directly from individuals. You must be at least 18 years old and able to enter into a binding contract under Indian law.</p>
     <p lang="ml"><strong>ആർക്കാണ് അപേക്ഷിക്കാൻ കഴിയുക?</strong></p>
-    <p lang="ml">വ്യക്തികളിൽ നിന്ന് നേരിട്ടാണ് Jannayaks-ൽ പ്രൊഫൈൽ സമർപ്പണങ്ങൾ സ്വീകരിക്കുന്നത്. നിങ്ങൾക്ക് 18 വയസ്സിന് മുകളിലായിരിക്കണം, ഇന്ത്യൻ നിയമപ്രകാരം നിയമപരമായി ബന്ധിപ്പിക്കുന്ന ഒരു കരാർ ചെയ്യാൻ കഴിഞ്ഞിരിക്കണം.</p>
+    <p lang="ml">വ്യക്തികളിൽ നിന്ന് നേരിട്ടാണ് Jannayaks-ൽ പ്രൊഫൈൽ സമർപ്പണങ്ങൾ സ്വീകരിക്കുന്നത്. നിങ്ങൾക്ക് 18 വയസ്സിന് മുകളിലായിരിക്കണം, ഇന്ത്യൻ നിയമപ്രകാരം നിയമപരമായി നിർബന്ധിതമായ ഒരു കരാർ ചെയ്യാൻ കഴിഞ്ഞിരിക്കണം.</p>
   </div>
   <div class="faq">
     <strong>What kinds of achievements can be featured?</strong>
@@ -185,9 +184,9 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
 
   <div class="faq">
     <strong>Do you publish profiles of people who have passed away?</strong>
-    <p>Yes. Jannayaks accepts profiles of people who have passed away. Such profiles are published with the prefix “Late” before the person’s name. However, requests for these profiles cannot currently be submitted through the online application. Please contact us by email for assistance.</p>
+    <p>Yes. Jannayaks can publish profiles of people who have passed away, subject to verification and editorial review. However, applications for such profiles will not be accepted through our online submission process. Please contact us directly by email to discuss such requests.</p>
     <p lang="ml"><strong>മരിച്ചുപോയ വ്യക്തികളുടെ പ്രൊഫൈലുകൾ പ്രസിദ്ധീകരിക്കാറുണ്ടോ?</strong></p>
-    <p lang="ml">അതെ. മരിച്ചുപോയ വ്യക്തികളുടെ പ്രൊഫൈലുകൾ Jannayaks സ്വീകരിക്കുന്നു. ഇത്തരം പ്രൊഫൈലുകൾ പ്രസിദ്ധീകരിക്കുമ്പോൾ പേരിന് മുമ്പായി “Late” എന്ന പ്രിഫിക്സ് ചേർക്കുന്നു. എന്നിരുന്നാലും, ഇത്തരം അപേക്ഷകൾ ഓൺലൈൻ അപേക്ഷയിലൂടെ നിലവിൽ സമർപ്പിക്കാൻ കഴിയില്ല. സഹായത്തിനായി ദയവായി ഞങ്ങളെ ഇമെയിൽ വഴി ബന്ധപ്പെടുക.</p>
+    <p lang="ml">അതെ. മരിച്ചുപോയ വ്യക്തികളുടെ പ്രൊഫൈലുകൾ ആവശ്യമായ പരിശോധനയ്ക്കും എഡിറ്റോറിയൽ അവലോകനത്തിനും വിധേയമായി Jannayaks പ്രസിദ്ധീകരിക്കാവുന്നതാണ്. എന്നാൽ, ഇത്തരം പ്രൊഫൈലുകൾക്കായുള്ള അപേക്ഷകൾ ഞങ്ങളുടെ ഓൺലൈൻ സമർപ്പണ സംവിധാനത്തിലൂടെ സ്വീകരിക്കുന്നതല്ല. ഇത്തരം അഭ്യർത്ഥനകൾ ചർച്ച ചെയ്യുന്നതിനായി ദയവായി ഞങ്ങളെ നേരിട്ട് ഇമെയിൽ വഴി ബന്ധപ്പെടുക.</p>
   </div>
   <div class="faq">
     <strong>What does the Profile include?</strong>
@@ -217,7 +216,7 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
     <strong>What does the Profile cost?</strong>
     <p>Jannayaks Profile: ₹5,000 in India (GST-inclusive) or US$50 international. It includes profile preparation, editorial presentation, publication and first-year hosting. Annual renewal from the second year is ₹1,500 in India (GST-inclusive) or US$15 international. Typographical and factual corrections are free.</p>
     <p lang="ml"><strong>പ്രൊഫൈലിന്റെ നിരക്ക് എത്രയാണ്?</strong></p>
-    <p lang="ml">Jannayaks Profile: ഇന്ത്യയിൽ ₹5,000 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$50. പ്രൊഫൈൽ തയ്യാറാക്കൽ, എഡിറ്റോറിയൽ അവതരണം, പ്രസിദ്ധീകരണം, ആദ്യ വർഷ ഹോസ്റ്റിംഗ് എന്നിവ ഉൾപ്പെടുന്നു. രണ്ടാം വർഷം മുതൽ വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,500 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ US$15 അന്തർദേശീയമാണ്. അക്ഷരപ്പിശകും വസ്തുതാ തിരുത്തലുകൾക്കും നിരക്കില്ല.</p>
+    <p lang="ml">Jannayaks Profile: ഇന്ത്യയിൽ ₹5,000 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$50. പ്രൊഫൈൽ തയ്യാറാക്കൽ, എഡിറ്റോറിയൽ അവതരണം, പ്രസിദ്ധീകരണം, ആദ്യ വർഷ ഹോസ്റ്റിംഗ് എന്നിവ ഉൾപ്പെടുന്നു. രണ്ടാം വർഷം മുതൽ വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,500 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ US$15 അന്തർദേശീയമാണ്. അക്ഷരത്തെറ്റും വസ്തുതാപരമായ തിരുത്തലുകൾക്കും നിരക്കില്ല.</p>
   </div>
   <div class="faq">
     <strong>What if Jannayaks declines my application?</strong>
@@ -265,7 +264,7 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
     <strong>What about profile revisions after publication?</strong>
     <p>Typographical and factual corrections are free — submit them through your customer panel and the editorial team reviews them. Substantial rewriting is assessed individually: Jannayaks quotes the work before it begins, and the published profile stays unchanged until you approve a reviewed update.</p>
     <p lang="ml"><strong>പ്രസിദ്ധീകരണത്തിനുശേഷമുള്ള പ്രൊഫൈൽ തിരുത്തലുകൾ എങ്ങനെ?</strong></p>
-    <p lang="ml">അക്ഷരപ്പിശകും വസ്തുതാപരമായ തിരുത്തലുകളും സൗജന്യമാണ് — ഉപഭോകതൃ പാനലിലൂടെ സമർപ്പിക്കുക, എഡിറ്റോറിയൽ ടീം പരിശോധിക്കുന്നു. വലിയ തിരുത്തലുകൾ വ്യക്തിഗതമായി വിലയിരുത്തുന്നു: ജോലി തുടങ്ങുംമുമ്പ് Jannayaks നിരക്ക് റിപ്പോർട്ട് ചെയ്യുന്നു, നിങ്ങൾ പരിശോധിച്ച അപ്ഡേറ്റ് അംഗീകരിക്കുന്നതുവരെ പ്രസിദ്ധീകരിച്ച പ്രൊഫൈൽ മാറ്റമില്ലാതെ തുടരുന്നു.</p>
+    <p lang="ml">അക്ഷരത്തെറ്റും വസ്തുതാപരമായ തിരുത്തലുകളും സൗജന്യമാണ് — ഉപഭോകതൃ പാനലിലൂടെ സമർപ്പിക്കുക, എഡിറ്റോറിയൽ ടീം പരിശോധിക്കുന്നു. വലിയ തിരുത്തലുകൾ വ്യക്തിഗതമായി വിലയിരുത്തുന്നു: ജോലി ആരംഭിക്കുംമുമ്പ് Jannayaks നിരക്ക് റിപ്പോർട്ട് ചെയ്യുന്നു, നിങ്ങൾ പരിശോധിച്ച് അംഗീകരിക്കുന്ന അപ്ഡേറ്റ് വരെ പ്രസിദ്ധീകരിച്ച പ്രൊഫൈൽ മാറ്റമില്ലാതെ തുടരുന്നു.</p>
   </div>
   <div class="faq">
     <strong>Where can I see example profiles?</strong>
