@@ -372,6 +372,33 @@ class ApplicationContinueResumeTest extends TestCase
         $this->assertStringContainsString('Pay to unlock interview', $response->getContent());
     }
 
+    /**
+     * WP-A hardening: a payment-pending application with NO associated
+     * profile record must still render the dashboard (the blade previously
+     * left $isLivingProfile undefined in this state under certain compiled
+     * view conditions).
+     */
+    public function test_payment_pending_application_without_profile_renders_dashboard_safely(): void
+    {
+        $member = User::factory()->create(['email' => 'noprofile.person@example.com', 'role' => User::ROLE_MEMBER]);
+        $application = Application::factory()->create([
+            'user_id' => $member->id,
+            'applicant_email_normalized' => 'noprofile.person@example.com',
+            'source_method' => 'online_interview',
+            'status' => Application::STATUS_PAYMENT_PENDING,
+            'full_name' => 'No Profile Person',
+            'profile_id' => null,
+        ]);
+
+        $response = $this->actingAs($member)->get(route('applications.show', ['application' => $application->id]));
+
+        $response->assertOk();
+        $html = $response->getContent();
+        $this->assertStringContainsString('IN PROGRESS', $html);
+        $this->assertStringContainsString('Pay to unlock interview', $html);
+        $this->assertStringNotContainsString('PUBLISHED', $html);
+    }
+
     /** Registration rejection for an existing email creates no user and no session. */
     public function test_registration_rejection_creates_no_user(): void
     {
