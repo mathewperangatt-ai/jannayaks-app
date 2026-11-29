@@ -43,9 +43,9 @@
         a:hover{color:var(--saffron)}
         :focus-visible{outline:3px solid rgba(192,118,46,.35);outline-offset:2px;border-radius:6px}
                 .site-nav{background:#fff;border-bottom:2px solid var(--saffron);position:sticky;top:0;z-index:100;box-shadow:0 1px 12px rgba(0,0,0,.06)}
-        .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 22px;max-width:1400px;margin:0 auto}
+        .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:88px;padding:0 22px;max-width:1400px;margin:0 auto}
         .nav-logo{display:flex;align-items:center;text-decoration:none}
-        .nav-logo img{height:58px;width:auto;display:block}
+        .nav-logo img{height:74px;width:auto;display:block}
         .nav-links{display:none;list-style:none;gap:22px;margin:0;padding:0}
         .nav-links a{font-size:13px;color:var(--gray);text-decoration:none;font-weight:500}
         .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--navy)}
@@ -98,11 +98,11 @@
         }
         @media (max-width:640px){
             .site{padding:18px 14px 48px}
-            .nav-inner{height:64px}
-            .nav-logo img{height:40px}
+            .nav-inner{height:76px}
+            .nav-logo img{height:50px}
         }
         @media (max-width:479px){
-            .nav-logo img{height:34px}
+            .nav-logo img{height:44px}
             .nav-login{display:none}
         }
     </style>
