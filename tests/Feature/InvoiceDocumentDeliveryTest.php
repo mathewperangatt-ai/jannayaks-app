@@ -57,7 +57,7 @@ class InvoiceDocumentDeliveryTest extends TestCase
     public function test_tax_invoice_pdf_is_issued_when_seller_details_are_configured(): void
     {
         config([
-            'jannayaks.tier_pricing.billing.legal_name' => 'Aurex Network',
+            'jannayaks.tier_pricing.billing.legal_name' => 'Vintara Digiventures LLP',
             'jannayaks.tier_pricing.billing.gstin' => '32ABCDE1234F1Z5',
             'jannayaks.tier_pricing.billing.address' => '3-532A, Manchadi Jn, Thiruvananthapuram, Kerala 695573',
             'jannayaks.tier_pricing.billing.state' => 'Kerala',
@@ -95,7 +95,7 @@ class InvoiceDocumentDeliveryTest extends TestCase
 
     public function test_settlement_documents_email_exactly_once_and_repeats_are_idempotent(): void
     {
-        config(['jannayaks.tier_pricing.billing.legal_name' => 'Aurex Network', 'jannayaks.tier_pricing.billing.gstin' => '32ABCDE1234F1Z5']);
+        config(['jannayaks.tier_pricing.billing.legal_name' => 'Vintara Digiventures LLP', 'jannayaks.tier_pricing.billing.gstin' => '32ABCDE1234F1Z5']);
         Mail::fake();
 
         [$user, $payment] = $this->seedSettledApplicationPayment();
@@ -137,7 +137,7 @@ class InvoiceDocumentDeliveryTest extends TestCase
 
     public function test_credit_note_pdf_builds_after_recorded_refund(): void
     {
-        config(['jannayaks.tier_pricing.billing.legal_name' => 'Aurex Network', 'jannayaks.tier_pricing.billing.gstin' => '32ABCDE1234F1Z5']);
+        config(['jannayaks.tier_pricing.billing.legal_name' => 'Vintara Digiventures LLP', 'jannayaks.tier_pricing.billing.gstin' => '32ABCDE1234F1Z5']);
         [$user, $payment] = $this->seedSettledApplicationPayment();
         app(InvoiceService::class)->assignSettlementDocuments($payment);
         $payment->forceFill([

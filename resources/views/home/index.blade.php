@@ -399,7 +399,7 @@ document.addEventListener('click',function(e){
 <nav id="site-nav">
   <div class="nav-inner">
     <a class="nav-logo" href="{{ route('home') }}">
-      <img src="{{ asset('branding/jannayaks-logo.png') . '?v=2' }}" alt="Jannayaks">
+      <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=3' }}" alt="Jannayaks — Lives That Inspire">
     </a>
     <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" onclick="toggleNavMenu()">☰</button>
     <ul class="nav-links" id="nav-links">

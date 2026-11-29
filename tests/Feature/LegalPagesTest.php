@@ -35,7 +35,7 @@ class LegalPagesTest extends TestCase
         $response = $this->get($path)
             ->assertOk()
             ->assertSee('<h1>'.$heading.'</h1>', false)
-            ->assertSee('Aurex Network', false)
+            ->assertSee('Vintara Digiventures LLP', false)
             ->assertSee('Effective date: 10 November 2026', false)
             ->assertSee('mailto:founder@jannayaks.in', false)
             ->assertSee('<link rel="canonical" href="'.route($routeName).'">', false)
@@ -85,7 +85,7 @@ class LegalPagesTest extends TestCase
             ->assertSee('Google Translate', false)
             ->assertSee('Jannayaks does not currently offer applicants an option to have profiles cross-published on IconsHerald.', false)
             ->assertSee('kept for at least six months after publication', false)
-            ->assertSee('Grievance Officer, Aurex Network (Proprietor)', false)
+            ->assertSee('Grievance Officer, Vintara Digiventures LLP (Proprietor)', false)
             ->assertDontSee('Voter ID', false);
     }
 
@@ -105,7 +105,7 @@ class LegalPagesTest extends TestCase
     {
         $this->get('/grievance')
             ->assertOk()
-            ->assertSee('<strong>Designated Grievance Officer:</strong> Grievance Officer, Aurex Network (Proprietor).', false)
+            ->assertSee('<strong>Designated Grievance Officer:</strong> Grievance Officer, Vintara Digiventures LLP (Proprietor).', false)
             ->assertSee('Grievance / Profile Complaint', false);
     }
 

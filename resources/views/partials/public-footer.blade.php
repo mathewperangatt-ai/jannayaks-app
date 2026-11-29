@@ -61,7 +61,7 @@
         </div>
     </div>
     <div class="jf-bottom">
-        <span>© {{ date('Y') }} Jannayaks™ · Aurex Network</span>
+        <span>© {{ date('Y') }} Jannayaks™ · Vintara Digiventures LLP</span>
     </div>
 </div>
 </footer>
