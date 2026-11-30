@@ -31,7 +31,7 @@ class RequireSecurityTotp
         }
 
         if ($this->totp->needsEnrollment($user)) {
-            if (! $request->routeIs('security.totp.enroll') && ! $request->routeIs('security.totp.confirm')) {
+            if (! $request->routeIs('security.totp.enroll', 'security.totp.begin', 'security.totp.confirm')) {
                 return redirect()->route('security.totp.enroll');
             }
 

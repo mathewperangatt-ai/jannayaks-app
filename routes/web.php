@@ -105,6 +105,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 */
 Route::middleware(['auth'])->prefix('security')->name('security.totp.')->group(function () {
     Route::get('/totp/enroll', [\App\Http\Controllers\Security\SecurityTotpController::class, 'enroll'])->name('enroll');
+    Route::post('/totp/enroll/begin', [\App\Http\Controllers\Security\SecurityTotpController::class, 'begin'])->name('begin');
     Route::post('/totp/enroll', [\App\Http\Controllers\Security\SecurityTotpController::class, 'confirm'])->name('confirm');
     Route::get('/totp/challenge', [\App\Http\Controllers\Security\SecurityTotpController::class, 'challenge'])->name('challenge');
     Route::post('/totp/challenge', [\App\Http\Controllers\Security\SecurityTotpController::class, 'verify'])->name('verify');

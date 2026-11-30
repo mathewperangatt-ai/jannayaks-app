@@ -19,8 +19,8 @@
 </head>
 <body>
   <div class="card">
-    <h1>Two-factor enrollment required</h1>
-    <p>Set up your authenticator app for the <strong>Jannayaks Security Administrator</strong> account. This is mandatory before you can access the administration panel.</p>
+    <h1>{{ ($replacing ?? false) ? 'Two-factor replacement' : 'Two-factor enrollment required' }}</h1>
+    <p>Set up your authenticator app for the <strong>Jannayaks Security Administrator</strong> account. @if ($replacing ?? false) Your existing authenticator keeps working until this new one is confirmed. @else This is mandatory before you can access the administration panel. @endif</p>
     <ol>
       <li>Open your authenticator app (Aegis, 1Password, Google Authenticator, Proton Authenticator…).</li>
       <li>Choose <em>Enter a setup key</em> and paste this secret:</li>
