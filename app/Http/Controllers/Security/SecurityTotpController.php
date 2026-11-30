@@ -8,6 +8,7 @@ use App\Security\SecurityTotpService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -26,15 +27,71 @@ class SecurityTotpController extends Controller
         $user = $request->user();
         abort_unless($user instanceof User && $user->isSecurityAdmin(), 403);
 
-        // Re-enroll (or first enroll): generates fresh secret + recovery codes.
-        // Codes are displayed exactly once on this screen.
-        $enrollment = $this->totp->enroll($user);
+        // READ-ONLY: rendering this page never generates, replaces or
+        // disables credentials. The only mutation is the explicit POST
+        // begin route, which is CSRF-protected and — for replacement —
+        // gated on the current password.
+        if ($this->totp->needsEnrollment($user)) {
+            return view('security.totp-enroll-start', [
+                'mode' => 'enroll',
+                'pendingSecret' => $this->totp->pendingEnrollment()?->secret,
+            ]);
+        }
+
+        return view('security.totp-enroll-start', [
+            'mode' => 'replace',
+            'pendingSecret' => $this->totp->pendingEnrollment()?->secret,
+        ]);
+    }
+
+    /**
+     * Explicitly begin enrollment or replacement. First-time enrollment
+     * needs nothing but the session; replacing a working authenticator
+     * requires the current password, so a hijacked session alone cannot
+     * rotate the account's second factor.
+     */
+    public function begin(Request $request): View
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User && $user->isSecurityAdmin(), 403);
+
+        $alreadyEnrolled = ! $this->totp->needsEnrollment($user);
+
+        if ($alreadyEnrolled) {
+            // Brute-force guard: 5 attempts per minute per account.
+            if (RateLimiter::tooManyAttempts($this->beginThrottleKey($request), 5)) {
+                throw ValidationException::withMessages([
+                    'password' => 'Too many attempts. Wait a minute and try again.',
+                ]);
+            }
+
+            $password = (string) $request->input('password', '');
+            if ($password === '' || ! Hash::check($password, (string) $user->password)) {
+                RateLimiter::hit($this->beginThrottleKey($request), 60);
+
+                throw ValidationException::withMessages([
+                    'password' => 'The provided password is incorrect.',
+                ]);
+            }
+
+            RateLimiter::clear($this->beginThrottleKey($request));
+        }
+
+        $enrollment = $this->totp->beginEnrollment($user);
 
         return view('security.totp-enroll', [
             'secret' => $enrollment['secret'],
             'uri' => $enrollment['uri'],
             'recoveryCodes' => $enrollment['recovery_codes'],
+            'replacing' => $alreadyEnrolled,
         ]);
+    }
+
+    private function beginThrottleKey(Request $request): string
+    {
+        // Bound to the ACCOUNT, not the session, mirroring the challenge
+        // verification throttle.
+        return 'security-totp-begin:'.($request->user()?->id ?? $request->ip());
     }
 
     public function confirm(Request $request): RedirectResponse

@@ -22,6 +22,8 @@ class SecurityTotpService
 
     private const SESSION_KEY = 'security.totp_verified_at';
 
+    private const SESSION_PENDING = 'security.totp_pending_enrollment';
+
     public function enroll(User $user): array
     {
         $secret = (new TwoFactorAuth(self::ISSUER, 6, 30))->createSecret();
@@ -46,8 +48,81 @@ class SecurityTotpService
         ];
     }
 
+    /**
+     * Explicitly begin an enrollment or replacement: a fresh secret and
+     * recovery codes are held as a PENDING enrollment in the session and are
+     * only promoted to the account by confirmEnrollment(). The active
+     * authenticator and the stored recovery codes remain untouched here, and
+     * no database write happens until confirmation succeeds.
+     */
+    public function beginEnrollment(User $user): array
+    {
+        $secret = (new TwoFactorAuth(self::ISSUER, 6, 30))->createSecret();
+
+        $codes = collect(range(1, 8))
+            ->map(fn (): string => strtoupper(Str::random(10)))
+            ->all();
+
+        session([self::SESSION_PENDING => [
+            'secret' => $secret,
+            'codes' => array_map(fn (string $code): string => bcrypt($code), $codes),
+            'created_at' => now()->timestamp,
+        ]]);
+
+        return [
+            'secret' => $secret,
+            // otpauth URI (v1.8 exposes getQRText(label, secret) rather than
+            // getProvisioningUri); authenticator apps accept the setup key
+            // directly, which is what the enrollment page presents.
+            'uri' => (new TwoFactorAuth(self::ISSUER, 6, 30))->getQRText(self::ISSUER.' Security Admin: '.$user->email, $secret),
+            'recovery_codes' => $codes, // Shown exactly once.
+        ];
+    }
+
+    /**
+     * Read-only peek at a pending enrollment for status pages. The pending
+     * secret may be re-displayed (it remains decryptable in the session),
+     * but recovery codes are held hashed and can never be rendered again.
+     */
+    public function pendingEnrollment(): ?array
+    {
+        $pending = session(self::SESSION_PENDING);
+
+        if (! is_array($pending) || blank($pending['secret'] ?? null)) {
+            return null;
+        }
+
+        return [
+            'secret' => (string) $pending['secret'],
+            'created_at' => $pending['created_at'] ?? null,
+        ];
+    }
+
+    /**
+     * Confirm a pending enrollment (from beginEnrollment) or, when no
+     * pending enrollment exists — e.g. right after the emergency
+     * reset-totp command — the secret already stored on the account. Stored
+     * credentials are only replaced when the pending secret confirms, so an
+     * abandoned replacement never disables the working authenticator.
+     */
     public function confirmEnrollment(User $user, string $code): bool
     {
+        $pending = session(self::SESSION_PENDING);
+
+        if (is_array($pending) && $this->verifyCode((string) ($pending['secret'] ?? ''), $code)) {
+            $user->forceFill([
+                'totp_secret' => (string) ($pending['secret'] ?? ''),
+                'totp_recovery_codes' => array_values((array) ($pending['codes'] ?? [])),
+                'totp_enabled_at' => now(),
+            ])->save();
+            session()->forget(self::SESSION_PENDING);
+            $this->markSessionVerified();
+
+            return true;
+        }
+
+        // No pending enrollment (e.g. after the emergency reset-totp
+        // command): confirm against the stored secret.
         $secret = (string) $user->totp_secret;
         if ($secret === '') {
             return false;
@@ -58,6 +133,7 @@ class SecurityTotpService
         }
 
         $user->forceFill(['totp_enabled_at' => now()])->save();
+        session()->forget(self::SESSION_PENDING);
         $this->markSessionVerified();
 
         return true;
