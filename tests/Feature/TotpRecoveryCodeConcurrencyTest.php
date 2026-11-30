@@ -48,6 +48,10 @@ class TotpRecoveryCodeConcurrencyTest extends TestCase
             $this->adminId = null;
         }
 
+        // Close the alternate PostgreSQL session so no test failure can
+        // leave an idle-in-transaction connection holding schema locks.
+        DB::purge('pgsql_second');
+
         parent::tearDown();
     }
 
@@ -164,20 +168,30 @@ class TotpRecoveryCodeConcurrencyTest extends TestCase
             }
 
             // Request B, serialized behind A's row lock: a short lock_timeout
-            // bounds the wait. Whatever the outcome, B must not accept.
+            // bounds the wait. The expected contention signal is PostgreSQL
+            // lock timeout (SQLSTATE 55P03); any other database failure is
+            // rethrown so it cannot masquerade as the expected timeout.
             DB::statement('SET lock_timeout = 200');
             $accepted = false;
-            $timedOut = false;
+            $lockTimedOut = false;
             try {
                 $accepted = $this->totp->verifyChallenge($admin, $codes[0]);
             } catch (QueryException $e) {
-                $timedOut = str_contains($e->getMessage(), 'lock timeout');
+                $errorInfo = is_array($e->errorInfo) ? $e->errorInfo : [];
+                $sqlState = is_string($errorInfo[0] ?? null) && $errorInfo[0] !== '' ? $errorInfo[0] : (string) $e->getCode();
+                if ($sqlState !== '55P03' && ! str_contains($e->getMessage(), '55P03')) {
+                    throw $e;
+                }
+                $lockTimedOut = true;
             } finally {
                 DB::statement('SET lock_timeout = 0');
             }
 
             $this->assertFalse($accepted, 'The same code cannot be accepted while another consumption holds the row.');
-            $this->assertTrue($timedOut || ! $accepted);
+            $this->assertTrue(
+                $lockTimedOut,
+                'Request B must fail on the PostgreSQL lock timeout (SQLSTATE 55P03) while A holds the row lock.'
+            );
 
             // A's legitimate consumption is committed after B's attempt.
             $second->commit();
