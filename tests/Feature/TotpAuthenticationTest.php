@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\StaffActionLog;
 use App\Models\User;
 use App\Security\SecurityTotpService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 /**
@@ -102,6 +104,51 @@ class TotpAuthenticationTest extends TestCase
         $this->assertFalse($this->totp()->isSessionVerified(), 'Each login must re-challenge.');
 
         // …and emails a new-sign-in notice to the account itself.
+        Mail::assertQueued(\App\Mail\SecurityAdminLoginMail::class, 1);
+    }
+
+    /**
+     * Regression: the login-time TOTP reset must run inside the login
+     * request itself, never on a queue worker. With Queue::fake() the queue
+     * never executes anything, so ONLY in-request work can clear the flag —
+     * this holds no matter which QUEUE_CONNECTION is configured.
+     */
+    public function test_a_new_login_clears_totp_verification_synchronously_regardless_of_queue(): void
+    {
+        Queue::fake();
+
+        $admin = $this->makeSecurityAdmin();
+        $enrolled = $this->totp()->enroll($admin);
+        $admin->refresh();
+        $this->totp()->confirmEnrollment($admin, (new \RobThree\Auth\TwoFactorAuth('Jannayaks'))->getCode($enrolled['secret']));
+
+        // The verified session reaches the panel.
+        $this->actingAs($admin)->get('/admin')->assertOk();
+
+        // A new sign-in occurs through the real auth guard, dispatching the
+        // real Login event to the registered listener (not a direct listener
+        // invocation).
+        auth()->login($admin);
+        $this->actingAs($admin);
+
+        $this->assertFalse(
+            $this->totp()->isSessionVerified(),
+            'TOTP verification must be cleared synchronously during login, independent of the queue.'
+        );
+
+        // A real HTTP request must now be re-challenged by the panel gate.
+        $this->get('/admin')->assertRedirect(route('security.totp.challenge'));
+
+        // The audit entry is recorded synchronously with the login…
+        $this->assertTrue(
+            StaffActionLog::query()
+                ->where('action', 'security.security_admin_login')
+                ->where('actor_user_id', $admin->id)
+                ->exists(),
+            'Login audit entry must be recorded synchronously.'
+        );
+
+        // …and the notification is dispatched through the queued-mail path.
         Mail::assertQueued(\App\Mail\SecurityAdminLoginMail::class, 1);
     }
 
