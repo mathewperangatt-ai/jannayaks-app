@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use App\Security\SecurityTotpService;
 use App\Services\StaffAuditLogger;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -147,15 +148,12 @@ class ProvisionSecurityAdminCommand extends Command
     private function resetTotp(string $email, StaffAuditLogger $audit): User
     {
         $account = $this->requireAccount($email);
-        $tfa = new \RobThree\Auth\TwoFactorAuth('Jannayaks');
-        $secret = $tfa->createSecret();
-        $codes = collect(range(1, 8))->map(fn () => Str::upper(Str::random(10)))->all();
 
-        $account->forceFill([
-            'totp_secret' => $secret,
-            'totp_enabled_at' => null, // Re-enrollment required before panel access.
-            'totp_recovery_codes' => $codes,
-        ])->save();
+        // Delegate to the same service the enrollment page uses so the new
+        // recovery codes are stored bcrypt-hashed exactly as
+        // SecurityTotpService::verifyChallenge() expects them. Codes are
+        // returned here once and printed only to this terminal.
+        $enrollment = app(SecurityTotpService::class)->enroll($account);
 
         $audit->log(
             action: 'security.security_admin_totp_reset',
@@ -165,10 +163,10 @@ class ProvisionSecurityAdminCommand extends Command
 
         $this->info('TOTP secret rotated. Enrollment is required before panel access.');
         $this->line('TOTP secret (enter in your authenticator NOW — printed only here):');
-        $this->line('  '.$secret);
+        $this->line('  '.$enrollment['secret']);
         $this->line('Setup key (issuer: Jannayaks / account: '.$email.'). Enrollment page will accept a fresh code.');
         $this->line('Recovery codes (store NOW — printed only here):');
-        foreach ($codes as $code) {
+        foreach ($enrollment['recovery_codes'] as $code) {
             $this->line('  '.$code);
         }
 

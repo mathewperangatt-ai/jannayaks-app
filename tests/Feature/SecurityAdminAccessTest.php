@@ -8,6 +8,7 @@ use App\Models\Profile;
 use App\Models\StaffActionLog;
 use App\Models\User;
 use App\Security\PublishedProfileAuthorizer;
+use App\Security\SecurityTotpService;
 use App\Services\PostPublicationUpdateService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -233,5 +234,114 @@ class SecurityAdminAccessTest extends TestCase
         $this->artisan('jannayaks:security-admin', ['--action' => 'reset-password'])
             ->expectsQuestion('Enter JANNAYAKS_SECURITY_RECOVERY_KEY', $key)->assertExitCode(0);
         $this->assertNotSame($oldHash, $account->refresh()->password, 'reset-password rotates the password.');
+    }
+
+    /**
+     * Regression: recovery codes printed by the emergency `reset-totp` must
+     * be stored bcrypt-hashed and must verify through the real
+     * SecurityTotpService::verifyChallenge() path — the old implementation
+     * stored them as plaintext strings the verifier skips unconditionally.
+     */
+    public function test_emergency_totp_reset_recovery_codes_verify_through_the_real_challenge_path(): void
+    {
+        config([
+            'jannayaks.security.integrity.published_profile_admin.email' => 'jannayaks@protonmail.com',
+            'jannayaks.security.integrity.recovery_key' => str_repeat('k', 32),
+        ]);
+        $key = str_repeat('k', 32);
+
+        $this->artisan('jannayaks:security-admin')
+            ->expectsQuestion('Enter JANNAYAKS_SECURITY_RECOVERY_KEY', $key)->assertExitCode(0);
+
+        $totp = app(SecurityTotpService::class);
+
+        // First emergency reset — capture the operator output (secret and
+        // codes are printed once, to this terminal only).
+        $firstOutput = $this->runSecurityAdminCommand('reset-totp', $key);
+        [$secret, $codes] = $this->parseTotpResetOutput($firstOutput);
+        $this->assertNotSame('', $secret, 'The reset must print the new TOTP secret.');
+        $this->assertCount(8, $codes, 'The reset must print eight recovery codes.');
+
+        $account = User::query()->where('role', User::ROLE_SECURITY_ADMIN)->first()->refresh();
+
+        // Stored values are bcrypt hashes inside the encrypted-array cast,
+        // never the plaintext codes.
+        $stored = $account->totp_recovery_codes;
+        $this->assertIsArray($stored);
+        $this->assertCount(8, $stored);
+        foreach ($stored as $index => $hash) {
+            $this->assertStringStartsWith('$2', $hash, 'Recovery codes must be stored bcrypt-hashed.');
+            $this->assertNotSame($codes[$index], $hash, 'The plaintext recovery code must not be stored.');
+        }
+
+        // The reset rotated the TOTP secret: the real confirmation path
+        // accepts a code for the printed secret and completes enrollment
+        // (confirmEnrollment does not regenerate the recovery codes).
+        $this->assertTrue(
+            $totp->confirmEnrollment($account, (new \RobThree\Auth\TwoFactorAuth('Jannayaks'))->getCode($secret)),
+            'The reset procedure must store a working new TOTP secret.'
+        );
+
+        // A printed code verifies through the actual challenge path…
+        $this->assertTrue($totp->verifyChallenge($account, $codes[3]), 'Emergency-reset recovery code must verify.');
+        // …exactly once…
+        $this->assertFalse($totp->verifyChallenge($account, $codes[3]), 'A recovery code must be single use.');
+        // …leaving the remaining codes usable.
+        $this->assertTrue($totp->verifyChallenge($account, $codes[0]));
+
+        // A fresh reset replaces the codes and invalidates the previous ones.
+        [$newSecret, $newCodes] = $this->parseTotpResetOutput($this->runSecurityAdminCommand('reset-totp', $key));
+        $this->assertCount(8, $newCodes);
+        $account->refresh();
+        $this->assertTrue(
+            $totp->confirmEnrollment($account, (new \RobThree\Auth\TwoFactorAuth('Jannayaks'))->getCode($newSecret))
+        );
+        $this->assertFalse($totp->verifyChallenge($account, $codes[0]), 'Codes from the previous reset must be invalidated.');
+        $this->assertTrue($totp->verifyChallenge($account, $newCodes[1]), 'Codes from the fresh reset must verify.');
+        $this->assertStringStartsWith('$2', $account->refresh()->totp_recovery_codes[1], 'Fresh codes are stored hashed too.');
+    }
+
+    /**
+     * Run jannayaks:security-admin with the recovery-key prompt answered,
+     * returning everything the command printed to its operator terminal.
+     */
+    private function runSecurityAdminCommand(string $action, string $recoveryKey): string
+    {
+        $buffer = new \Symfony\Component\Console\Output\BufferedOutput();
+
+        $output = new class(new \Symfony\Component\Console\Input\ArrayInput([]), $buffer, $recoveryKey) extends \Illuminate\Console\OutputStyle {
+            public function __construct($input, $output, private string $recoveryKey)
+            {
+                parent::__construct($input, $output);
+            }
+
+            public function askQuestion(\Symfony\Component\Console\Question\Question $question): mixed
+            {
+                return $this->recoveryKey;
+            }
+        };
+
+        // The OutputStyle instance is passed to the kernel exactly as
+        // PendingCommand does: Command::run() uses it verbatim, so this
+        // instance answers the secret() prompt and buffers the operator
+        // output the command prints.
+        $exitCode = $this->app->make(\Illuminate\Contracts\Console\Kernel::class)
+            ->call('jannayaks:security-admin', ['--action' => $action], $output);
+
+        $operatorOutput = $buffer->fetch();
+        $this->assertSame(0, $exitCode, "jannayaks:security-admin --action={$action} must succeed. Output: ".$operatorOutput);
+
+        return str_replace("\r\n", "\n", $operatorOutput);
+    }
+
+    /**
+     * @return array{0: string, 1: array<int, string>} [totp secret, recovery codes]
+     */
+    private function parseTotpResetOutput(string $output): array
+    {
+        preg_match_all('/^  ([A-Z2-7]{16,})$/m', $output, $secretMatches);
+        preg_match_all('/^  ([A-Z0-9]{10})$/m', $output, $codeMatches);
+
+        return [$secretMatches[1][0] ?? '', $codeMatches[1]];
     }
 }
