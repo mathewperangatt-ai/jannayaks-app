@@ -99,17 +99,28 @@ class SecurityTotpService
     }
 
     /**
-     * Confirm a pending enrollment (from beginEnrollment) or, when no
+     * Confirm a pending enrollment (from beginEnrollment) or, when NO
      * pending enrollment exists — e.g. right after the emergency
-     * reset-totp command — the secret already stored on the account. Stored
-     * credentials are only replaced when the pending secret confirms, so an
-     * abandoned replacement never disables the working authenticator.
+     * reset-totp command — the secret already stored on the account.
+     *
+     * When a pending enrollment exists, the submitted code is verified
+     * ONLY against the pending secret: an invalid code returns false with
+     * the pending enrollment retained, and the previously stored secret is
+     * never consulted. Stored credentials are only replaced when the
+     * pending secret confirms, so an abandoned replacement never disables
+     * the working authenticator.
      */
     public function confirmEnrollment(User $user, string $code): bool
     {
         $pending = session(self::SESSION_PENDING);
 
-        if (is_array($pending) && $this->verifyCode((string) ($pending['secret'] ?? ''), $code)) {
+        if (is_array($pending)) {
+            if (! $this->verifyCode((string) ($pending['secret'] ?? ''), $code)) {
+                // The pending enrollment is retained: the administrator may
+                // retry the new authenticator code or begin again.
+                return false;
+            }
+
             $user->forceFill([
                 'totp_secret' => (string) ($pending['secret'] ?? ''),
                 'totp_recovery_codes' => array_values((array) ($pending['codes'] ?? [])),
@@ -133,7 +144,6 @@ class SecurityTotpService
         }
 
         $user->forceFill(['totp_enabled_at' => now()])->save();
-        session()->forget(self::SESSION_PENDING);
         $this->markSessionVerified();
 
         return true;

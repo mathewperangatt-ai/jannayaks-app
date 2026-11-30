@@ -28,19 +28,15 @@ class SecurityTotpController extends Controller
         abort_unless($user instanceof User && $user->isSecurityAdmin(), 403);
 
         // READ-ONLY: rendering this page never generates, replaces or
-        // disables credentials. The only mutation is the explicit POST
-        // begin route, which is CSRF-protected and — for replacement —
-        // gated on the current password.
-        if ($this->totp->needsEnrollment($user)) {
-            return view('security.totp-enroll-start', [
-                'mode' => 'enroll',
-                'pendingSecret' => $this->totp->pendingEnrollment()?->secret,
-            ]);
-        }
-
+        // disables credentials, and never displays an active or pending
+        // secret or recovery codes — not even when a replacement or
+        // enrollment has already been initiated. Status only: the next
+        // action is always an explicit, CSRF-protected POST (begin is
+        // password-gated for replacement; confirm completes a pending
+        // enrollment). An administrator who lost a pending setup key or
+        // recovery codes must begin again to generate fresh ones.
         return view('security.totp-enroll-start', [
-            'mode' => 'replace',
-            'pendingSecret' => $this->totp->pendingEnrollment()?->secret,
+            'mode' => $this->totp->needsEnrollment($user) ? 'enroll' : 'replace',
         ]);
     }
 

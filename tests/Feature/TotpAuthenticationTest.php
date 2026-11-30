@@ -318,6 +318,129 @@ class TotpAuthenticationTest extends TestCase
         $this->assertContains('auth', $middleware, 'The begin route must require authentication.');
     }
 
+    /**
+     * Stage 4 amendment: even while a replacement is pending, the GET page
+     * must not reveal the pending secret, the active secret, or any recovery
+     * code — repeated visits included — and must not change credentials. A
+     * lost pending setup key requires an explicit new begin.
+     */
+    public function test_enrollment_get_with_a_pending_replacement_reveals_no_secrets_or_codes(): void
+    {
+        [$admin, $enrolled] = $this->makeConfirmedEnrollment();
+        $before = $this->credentialState($admin);
+
+        $beginResponse = $this->actingAs($admin)
+            ->post(route('security.totp.begin'), ['password' => 'password'])
+            ->assertOk();
+        $pendingSecret = $this->parseEnrollmentSecret($beginResponse->getContent());
+        preg_match('/class="codes">([^<]+)</', $beginResponse->getContent(), $codeMatches);
+        $pendingCodes = preg_split('/\s+/', trim($codeMatches[1]));
+
+        foreach ([1, 2] as $visit) {
+            $response = $this->actingAs($admin)->get(route('security.totp.enroll'))->assertOk();
+            $content = $response->getContent();
+
+            $this->assertStringNotContainsString($pendingSecret, $content, "Visit {$visit} must not reveal the pending secret.");
+            $this->assertStringNotContainsString($before['secret'], $content, "Visit {$visit} must not reveal the active secret.");
+            foreach ($pendingCodes as $plain) {
+                $this->assertStringNotContainsString($plain, $content, "Visit {$visit} must not reveal pending recovery codes.");
+            }
+            foreach ($enrolled['recovery_codes'] as $oldPlain) {
+                $this->assertStringNotContainsString($oldPlain, $content, "Visit {$visit} must not reveal old recovery codes.");
+            }
+
+            $admin->refresh();
+            $this->assertSame($before, $this->credentialState($admin), "Visit {$visit} must not change credentials.");
+
+            // Status and actions remain available: the pending confirm form
+            // and the password-gated re-begin.
+            $this->assertStringContainsString('name="code"', $content);
+            $this->assertStringContainsString('name="password"', $content);
+        }
+
+        // The pending enrollment is retained for confirmation.
+        $pending = $this->totp()->pendingEnrollment();
+        $this->assertNotNull($pending);
+        $this->assertSame($pendingSecret, $pending['secret']);
+    }
+
+    /**
+     * Stage 4 amendment: while a replacement is pending, the old
+     * authenticator's code must NOT confirm it (no fallback to the stored
+     * secret). The pending enrollment is retained, the active credentials
+     * are untouched, and the old authenticator remains usable.
+     */
+    public function test_an_old_authenticator_code_cannot_confirm_a_pending_replacement(): void
+    {
+        [$admin, $enrolled] = $this->makeConfirmedEnrollment();
+        $before = $this->credentialState($admin);
+
+        $beginResponse = $this->actingAs($admin)
+            ->post(route('security.totp.begin'), ['password' => 'password'])
+            ->assertOk();
+        $pendingSecret = $this->parseEnrollmentSecret($beginResponse->getContent());
+
+        $oldTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode($before['secret']);
+        $this->post(route('security.totp.confirm'), ['code' => $oldTotpCode])
+            ->assertSessionHasErrors('code');
+
+        // The pending enrollment is retained…
+        $pending = $this->totp()->pendingEnrollment();
+        $this->assertNotNull($pending);
+        $this->assertSame($pendingSecret, $pending['secret']);
+
+        // …the active credentials are untouched…
+        $admin->refresh();
+        $this->assertSame($before, $this->credentialState($admin));
+
+        // …and the old authenticator remains usable.
+        $this->assertTrue($this->totp()->verifyChallenge($admin, $oldTotpCode));
+    }
+
+    /**
+     * Stage 4 amendment: an invalid pending code retains the pending
+     * enrollment and the working old authenticator; the correct pending
+     * code then promotes the new credentials and invalidates the old codes.
+     */
+    public function test_an_invalid_pending_code_retains_the_pending_enrollment_until_a_valid_one_confirms(): void
+    {
+        [$admin, $enrolled] = $this->makeConfirmedEnrollment();
+        $before = $this->credentialState($admin);
+
+        $beginResponse = $this->actingAs($admin)
+            ->post(route('security.totp.begin'), ['password' => 'password'])
+            ->assertOk();
+        $pendingSecret = $this->parseEnrollmentSecret($beginResponse->getContent());
+        preg_match('/class="codes">([^<]+)</', $beginResponse->getContent(), $codeMatches);
+        $newCodes = preg_split('/\s+/', trim($codeMatches[1]));
+
+        // Invalid pending code: rejected, pending retained, nothing changed.
+        $this->post(route('security.totp.confirm'), ['code' => '000000'])
+            ->assertSessionHasErrors('code');
+        $admin->refresh();
+        $this->assertSame($before, $this->credentialState($admin));
+        $this->assertNotNull($this->totp()->pendingEnrollment());
+
+        // The old authenticator still works while the replacement is pending.
+        $this->assertTrue($this->totp()->verifyChallenge(
+            $admin, (new TwoFactorAuth('Jannayaks'))->getCode($before['secret'])
+        ));
+
+        // The correct pending code promotes the new credentials.
+        $newTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode($pendingSecret);
+        $this->post(route('security.totp.confirm'), ['code' => $newTotpCode])->assertRedirect('/admin');
+
+        $admin->refresh();
+        $this->assertSame($pendingSecret, (string) $admin->totp_secret);
+        $this->assertCount(8, $admin->totp_recovery_codes);
+
+        // New codes work; the old recovery codes are invalidated.
+        $this->assertTrue($this->totp()->verifyChallenge($admin, $newTotpCode));
+        foreach ($enrolled['recovery_codes'] as $oldPlain) {
+            $this->assertFalse($this->totp()->verifyChallenge($admin, $oldPlain));
+        }
+    }
+
     private function credentialState(User $admin): array
     {
         return [
