@@ -3,6 +3,7 @@
 namespace App\Security;
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RobThree\Auth\TwoFactorAuth;
 
@@ -81,19 +82,41 @@ class SecurityTotpService
             return true;
         }
 
-        // Recovery codes: single use, hashed, order-independent.
-        $codes = $user->totp_recovery_codes ?? [];
-        foreach ($codes as $index => $hashed) {
-            if (is_string($hashed) && str_starts_with($hashed, '$2') && password_verify($trimmed, $hashed)) {
-                unset($codes[$index]);
-                $user->forceFill(['totp_recovery_codes' => array_values($codes)])->save();
-                $this->markSessionVerified();
+        // Recovery codes: single use, hashed, order-independent. Consumption
+        // is serialized: the user row is locked FOR UPDATE and the list is
+        // re-read inside the transaction, so two concurrent submissions of
+        // the same code cannot both verify against the pre-consumption list —
+        // whichever attempt is serialized second re-reads the list and finds
+        // the code already spent.
+        $accepted = DB::transaction(function () use ($user, $trimmed) {
+            $locked = User::query()
+                ->whereKey($user->getKey())
+                ->lockForUpdate()
+                ->first();
 
-                return true;
+            if ($locked === null || $locked->totp_enabled_at === null) {
+                return false;
             }
+
+            $codes = $locked->totp_recovery_codes ?? [];
+
+            foreach ($codes as $index => $hashed) {
+                if (is_string($hashed) && str_starts_with($hashed, '$2') && password_verify($trimmed, $hashed)) {
+                    unset($codes[$index]);
+                    $locked->forceFill(['totp_recovery_codes' => array_values($codes)])->save();
+
+                    return true;
+                }
+            }
+
+            return false;
+        });
+
+        if ($accepted) {
+            $this->markSessionVerified();
         }
 
-        return false;
+        return $accepted;
     }
 
     public function isSessionVerified(): bool
