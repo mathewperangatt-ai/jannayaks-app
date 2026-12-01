@@ -16,10 +16,6 @@ class HomepageIntegrationTest extends TestCase
 
         $response->assertOk();
         $response->assertDontSee('noindex, nofollow', false);
-        $response->assertSee('If I prepare my own profile and send it to you, will there be a reduction in charges?');
-        $response->assertSee('No reduction in charges applies.');
-        $response->assertSee('ഞാൻ തന്നെ പ്രൊഫൈൽ തയ്യാറാക്കി അയച്ചാൽ നിരക്കിൽ കുറവുണ്ടാകുമോ?');
-        $response->assertSee('നിരക്കിൽ യാതൊരു കുറവും ഉണ്ടായിരിക്കില്ല.');
         // TEMPORARY launch contact block: tel and WhatsApp links render with
         // the configured business number.
         $response->assertSee('tel:+919495949399', false);
@@ -277,6 +273,10 @@ class HomepageIntegrationTest extends TestCase
 
         $response->assertOk();
         $response->assertDontSee('noindex, nofollow', false);
+        $response->assertSee('If I prepare my own profile and send it to you, will there be a reduction in charges?');
+        $response->assertSee('No reduction in charges applies.');
+        $response->assertSee('ഞാൻ തന്നെ പ്രൊഫൈൽ തയ്യാറാക്കി അയച്ചാൽ നിരക്കിൽ കുറവുണ്ടാകുമോ?');
+        $response->assertSee('നിരക്കിൽ യാതൊരു കുറവും ഉണ്ടായിരിക്കില്ല.');
         $response->assertDontSee('Under Construction', false);
         // Advertised amounts are the GST-inclusive totals; no fixed rewrite price.
         $response->assertSee($profile['amount_incl_formatted'], false);
