@@ -122,26 +122,51 @@ class SecurityTotpService
                 return false;
             }
 
-            $user->forceFill([
-                'totp_secret' => (string) ($pending['secret'] ?? ''),
-                'totp_recovery_codes' => array_values((array) ($pending['codes'] ?? [])),
-                'totp_enabled_at' => now(),
-                'totp_last_timestep' => null, // Fresh secret: replay tracking starts over.
-            ])->save();
+            // Promote atomically: the user row is locked FOR UPDATE and both
+            // the secret activation and the replay-tracking reset happen in
+            // this one transaction, so a concurrent verifyChallenge either
+            // serializes behind the completed promotion — finding the new
+            // secret active with clean tracking — or waits for it. The reset
+            // can never erase a consumption that happened mid-promotion,
+            // because no consumption can run while the row is locked.
+            $promoted = DB::transaction(function () use ($user, $pending) {
+                $locked = User::query()
+                    ->whereKey($user->getKey())
+                    ->lockForUpdate()
+                    ->first();
 
-            // The model's dirty check can skip a null reset (its in-memory
-            // original may already be null while the row holds a step
-            // consumed by another request in this session); force the reset
-            // at the query level so replay tracking always restarts.
-            User::query()->whereKey($user->getKey())->update(['totp_last_timestep' => null]);
-            session()->forget(self::SESSION_PENDING);
-            $this->markSessionVerified();
+                if ($locked === null) {
+                    return false;
+                }
 
-            return true;
+                $locked->forceFill([
+                    'totp_secret' => (string) ($pending['secret'] ?? ''),
+                    'totp_recovery_codes' => array_values((array) ($pending['codes'] ?? [])),
+                    'totp_enabled_at' => now(),
+                    'totp_last_timestep' => null, // Fresh secret: replay tracking starts over.
+                ])->save();
+
+                // The model's dirty check can skip a null reset (its in-memory
+                // original may already be null while the row holds a step
+                // consumed by another request in this session); force the reset
+                // at the query level so replay tracking always restarts.
+                User::query()->whereKey($user->getKey())->update(['totp_last_timestep' => null]);
+
+                return true;
+            });
+
+            if ($promoted) {
+                $user->setRelations([])->refresh(); // Sync the caller's instance with the promoted row.
+                session()->forget(self::SESSION_PENDING);
+                $this->markSessionVerified();
+            }
+
+            return $promoted;
         }
 
         // No pending enrollment (e.g. after the emergency reset-totp
-        // command): confirm against the stored secret.
+        // command): confirm against the stored secret, mirroring the
+        // promotion's atomic enable-and-reset guarantees.
         $secret = (string) $user->totp_secret;
         if ($secret === '') {
             return false;
@@ -151,13 +176,31 @@ class SecurityTotpService
             return false;
         }
 
-        $user->forceFill([
-            'totp_enabled_at' => now(),
-            'totp_last_timestep' => null, // Confirmed for the stored secret: replay tracking starts over.
-        ])->save();
-        $this->markSessionVerified();
+        return (bool) DB::transaction(function () use ($user, $code) {
+            $locked = User::query()
+                ->whereKey($user->getKey())
+                ->lockForUpdate()
+                ->first();
 
-        return true;
+            if ($locked === null) {
+                return false;
+            }
+
+            if (! $this->verifyCode((string) $locked->totp_secret, $code)) {
+                return false;
+            }
+
+            $locked->forceFill([
+                'totp_enabled_at' => now(),
+                'totp_last_timestep' => null, // Confirmed for the stored secret: replay tracking starts over.
+            ])->save();
+
+            $this->markSessionVerified();
+
+            $user->setRelations([])->refresh(); // Sync the caller's instance with the enabled row.
+
+            return true;
+        });
     }
 
     /**

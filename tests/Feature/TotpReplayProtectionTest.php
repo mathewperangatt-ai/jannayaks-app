@@ -177,6 +177,45 @@ class TotpReplayProtectionTest extends TestCase
         $this->assertNull($admin->totp_last_timestep, 'Replacement must reset replay tracking for the new secret.');
     }
 
+    /**
+     * Stage 5 review: the promotion's replay-tracking reset must reach the
+     * database even when the confirming request's user model carries a
+     * stale in-memory original (the dirty check would skip the null write).
+     * A challenge consumption happens BEFORE the promotion; the promotion
+     * must still reset the stored step, and the new secret's code must
+     * verify fresh afterwards.
+     */
+    public function test_promotion_resets_tracking_consumed_before_promotion(): void
+    {
+        [$admin, $secret, , $slice] = $this->makeConfirmedAdmin();
+
+        // A challenge consumption occurs first: last = current slice.
+        $code = $this->tfa->getCode($secret, $slice * 30);
+        $this->assertTrue($this->totp->verifyChallenge($admin, $code));
+        $this->assertSame($slice, $admin->refresh()->totp_last_timestep);
+
+        // Begin a replacement (pending secret in the session; DB untouched)
+        // and confirm it with the pending secret's code. The confirming
+        // request's user model carries a stale in-memory original, so the
+        // reset must be forced at the query level.
+        $this->actingAs($admin)->post(route('security.totp.begin'), ['password' => 'password'])->assertOk();
+        $beginContent = $this->post(route('security.totp.begin'), ['password' => 'password'])->getContent();
+        preg_match('/<code>([A-Z2-7]{16,})<\/code>/', $beginContent, $m);
+        $newSecret = $m[1];
+        $this->assertNotSame('', $newSecret);
+
+        $this->assertTrue($this->totp->confirmEnrollment($admin, $this->tfa->getCode($newSecret)));
+
+        $admin->refresh();
+        $this->assertSame($newSecret, (string) $admin->totp_secret);
+        $this->assertNull($admin->totp_last_timestep, 'Promotion must reset the consumed step even with a stale model original.');
+
+        // The new secret verifies fresh: consumption restarts cleanly.
+        $newSlice = intdiv(time(), 30);
+        $this->assertTrue($this->totp->verifyChallenge($admin, $this->tfa->getCode($newSecret, $newSlice * 30)));
+        $this->assertGreaterThanOrEqual($newSlice, $admin->refresh()->totp_last_timestep);
+    }
+
     public function test_emergency_reset_totp_resets_replay_tracking(): void
     {
         config([
@@ -191,7 +230,8 @@ class TotpReplayProtectionTest extends TestCase
         $admin = User::query()->where('email', 'jannayaks@protonmail.com')->firstOrFail();
         $enrolled = $this->totp->enroll($admin);
         $admin->refresh();
-        $this->totp->confirmEnrollment($admin, $this->tfa->getCode($enrolled['secret']));
+        $this->assertTrue($this->totp->confirmEnrollment($admin, $this->tfa->getCode($enrolled['secret'])));
+        $admin->refresh();
 
         $slice = intdiv(time(), 30);
         $code = $this->tfa->getCode($enrolled['secret'], $slice * 30);
