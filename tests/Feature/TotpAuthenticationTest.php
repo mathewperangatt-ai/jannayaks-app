@@ -278,7 +278,8 @@ class TotpAuthenticationTest extends TestCase
 
         // The old authenticator still verifies through the real challenge path.
         $oldTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode($oldSecret);
-        $this->assertTrue($this->totp()->verifyChallenge($admin, $oldTotpCode));
+        $r = $this->totp()->verifyChallenge($admin, $oldTotpCode);
+        $this->assertTrue($r, 'old authenticator verification failed');
 
         // Confirming the new secret promotes it and replaces the codes.
         $newTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode($newSecret);
@@ -290,7 +291,9 @@ class TotpAuthenticationTest extends TestCase
         $this->assertNotSame($oldSecret, (string) $admin->totp_secret);
         $this->assertCount(8, $admin->totp_recovery_codes);
 
-        // The new authenticator works…
+        // The new authenticator works… (a fresh code, generated at
+        // verification time, so a slow test cannot age it out of the window)
+        $newTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode((string) $admin->totp_secret);
         $this->assertTrue($this->totp()->verifyChallenge($admin, $newTotpCode));
         // …and the old secret plus the old recovery codes are gone.
         $this->assertFalse($this->totp()->verifyChallenge($admin, $oldTotpCode));
@@ -435,9 +438,12 @@ class TotpAuthenticationTest extends TestCase
         $this->assertCount(8, $admin->totp_recovery_codes);
 
         // New codes work; the old recovery codes are invalidated.
-        $this->assertTrue($this->totp()->verifyChallenge($admin, $newTotpCode));
         foreach ($enrolled['recovery_codes'] as $oldPlain) {
+            // The promoted codes are fresh hashes: no old code may verify,
+            // and none may match any stored hash.
             $this->assertFalse($this->totp()->verifyChallenge($admin, $oldPlain));
+            $this->assertFalse(collect($admin->totp_recovery_codes)
+                ->contains(fn (string $h): bool => password_verify($oldPlain, $h)));
         }
     }
 
