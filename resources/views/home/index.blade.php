@@ -217,10 +217,10 @@ nav{background:var(--white);border-bottom:2px solid var(--saffron);position:stic
 .demo-card-body h3{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--navy);margin:0 0 2px;}
 .demo-card-body p{font-size:12px;color:var(--gray);margin:0;line-height:1.55;}
 .demo-more{text-align:center;margin:14px auto;}
-.demo-more a{font-size:clamp(16px,2.2vw,18px);font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--navy);padding-bottom:3px;line-height:1.7;}
+.demo-more a{font-size:15px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--navy);padding-bottom:3px;line-height:1.7;}
 .demo-more a:hover{color:var(--saffron);border-color:var(--saffron);}
 .demo-section .section-sub{margin-top:12px;}
-.demo-section .section-sub .section-title-ml{font-size:clamp(16px,2.5vw,19px)!important;line-height:1.9;}
+.demo-section .section-sub .section-title-ml{font-size:14px!important;line-height:1.8;}
 /* WHY JANNAYAKS */
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:26px auto 0;}
 .why-card{background:white;border:1.5px solid var(--border);border-radius:10px;padding:24px 22px;text-align:center;}
