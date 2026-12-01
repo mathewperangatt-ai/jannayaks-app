@@ -246,6 +246,12 @@ class HomepageIntegrationTest extends TestCase
         $this->assertStringContainsString('നിങ്ങളുടെ പ്രൊഫൈൽ എങ്ങനെയായിരിക്കുമെന്ന് കാണൂ', $section);
         $this->assertStringContainsString('വ്യക്തികളുടെ നേട്ടങ്ങളും ജീവിതകഥകളും Jannayaks എങ്ങനെ അവതരിപ്പിക്കുന്നുവെന്ന് അറിയാൻ മാതൃകാ പ്രൊഫൈലുകൾ കാണൂ.', $section);
         $this->assertStringContainsString('href="'.route('demo-profiles.index').'">View the complete Demo Profiles collection →</a>', $section);
+        $this->assertStringContainsString('href="'.route('faq-charges').'">View Charges &amp; FAQs →</a>', $section);
+        $this->assertLessThan(
+            strpos($section, 'href="'.route('faq-charges').'"'),
+            strpos($section, 'href="'.route('demo-profiles.index').'"'),
+            'The demo collection link appears before the final Charges & FAQs link.'
+        );
         $this->assertStringNotContainsString('section-eyebrow', $section, 'The duplicate eyebrow is removed from the Demo Profiles section.');
 
         $this->assertStringNotContainsString('class="demo-card"', $section);
@@ -267,6 +273,10 @@ class HomepageIntegrationTest extends TestCase
 
         $response->assertOk();
         $response->assertDontSee('noindex, nofollow', false);
+        $response->assertSee('If I prepare my own profile and send it to you, will there be a reduction in charges?');
+        $response->assertSee('No reduction in charges applies.');
+        $response->assertSee('ഞാൻ തന്നെ പ്രൊഫൈൽ തയ്യാറാക്കി അയച്ചാൽ നിരക്കിൽ കുറവുണ്ടാകുമോ?');
+        $response->assertSee('നിരക്കിൽ യാതൊരു കുറവും ഉണ്ടായിരിക്കില്ല.');
         $response->assertDontSee('Under Construction', false);
         // Advertised amounts are the GST-inclusive totals; no fixed rewrite price.
         $response->assertSee($profile['amount_incl_formatted'], false);

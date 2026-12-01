@@ -201,9 +201,11 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 .demo-card-body{padding:14px 16px 16px;}
 .demo-card-body h3{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--navy);margin:0 0 2px;}
 .demo-card-body p{font-size:12px;color:var(--gray);margin:0;line-height:1.55;}
-.demo-more{text-align:center;}
-.demo-more a{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--navy);padding-bottom:2px;}
+.demo-more{text-align:center;margin:14px auto;}
+.demo-more a{font-size:15px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--navy);padding-bottom:3px;line-height:1.7;}
 .demo-more a:hover{color:var(--saffron);border-color:var(--saffron);}
+.demo-section .section-sub{margin-top:12px;}
+.demo-section .section-sub .section-title-ml{font-size:14px!important;line-height:1.8;}
 /* WHY JANNAYAKS */
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:26px auto 0;}
 .why-card{background:white;border:1.5px solid var(--border);border-radius:10px;padding:24px 22px;text-align:center;}
@@ -428,11 +430,12 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
     <h2 class="section-title">See What Your Profile Could Look Like
       <span class="section-title-ml">നിങ്ങളുടെ പ്രൊഫൈൽ എങ്ങനെയായിരിക്കുമെന്ന് കാണൂ</span>
     </h2>
+    <p class="demo-more demo-more-top"><a href="{{ route('demo-profiles.index') }}">View the complete Demo Profiles collection →</a></p>
     <p class="section-sub">
-      <span class="section-title-ml" style="font-family:var(--fm);font-size:14.5px">വ്യക്തികളുടെ നേട്ടങ്ങളും ജീവിതകഥകളും Jannayaks എങ്ങനെ അവതരിപ്പിക്കുന്നുവെന്ന് അറിയാൻ മാതൃകാ പ്രൊഫൈലുകൾ കാണൂ.</span>
+      <span class="section-title-ml" lang="ml">വ്യക്തികളുടെ നേട്ടങ്ങളും ജീവിതകഥകളും Jannayaks എങ്ങനെ അവതരിപ്പിക്കുന്നുവെന്ന് അറിയാൻ മാതൃകാ പ്രൊഫൈലുകൾ കാണൂ.</span>
     </p>
   </div>
-  <p class="demo-more"><a href="{{ route('demo-profiles.index') }}">View the complete Demo Profiles collection →</a></p>
+  <p class="demo-more demo-more-bottom"><a href="{{ route('faq-charges') }}">View Charges &amp; FAQs →</a></p>
 </section>
 <!-- WHY JANNAYAKS -->
 <section class="url-section" id="why">

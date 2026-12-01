@@ -36,6 +36,7 @@ class SecurityTotpService
             'totp_secret' => $secret,
             'totp_recovery_codes' => array_map(fn (string $code): string => bcrypt($code), $codes),
             'totp_enabled_at' => null, // Enabled only after a code is confirmed.
+            'totp_last_timestep' => null, // Fresh secret: replay tracking starts over.
         ])->save();
 
         return [
@@ -121,32 +122,86 @@ class SecurityTotpService
                 return false;
             }
 
-            $user->forceFill([
-                'totp_secret' => (string) ($pending['secret'] ?? ''),
-                'totp_recovery_codes' => array_values((array) ($pending['codes'] ?? [])),
-                'totp_enabled_at' => now(),
-            ])->save();
-            session()->forget(self::SESSION_PENDING);
-            $this->markSessionVerified();
+            // Promote atomically: the user row is locked FOR UPDATE and both
+            // the secret activation and the replay-tracking reset happen in
+            // this one transaction, so a concurrent verifyChallenge either
+            // serializes behind the completed promotion — finding the new
+            // secret active with clean tracking — or waits for it. The reset
+            // can never erase a consumption that happened mid-promotion,
+            // because no consumption can run while the row is locked.
+            $promoted = DB::transaction(function () use ($user, $pending) {
+                $locked = User::query()
+                    ->whereKey($user->getKey())
+                    ->lockForUpdate()
+                    ->first();
 
-            return true;
+                if ($locked === null) {
+                    return false;
+                }
+
+                $locked->forceFill([
+                    'totp_secret' => (string) ($pending['secret'] ?? ''),
+                    'totp_recovery_codes' => array_values((array) ($pending['codes'] ?? [])),
+                    'totp_enabled_at' => now(),
+                    'totp_last_timestep' => null, // Fresh secret: replay tracking starts over.
+                ])->save();
+
+                // The model's dirty check can skip a null reset (its in-memory
+                // original may already be null while the row holds a step
+                // consumed by another request in this session); force the reset
+                // at the query level so replay tracking always restarts.
+                User::query()->whereKey($user->getKey())->update(['totp_last_timestep' => null]);
+
+                return true;
+            });
+
+            if ($promoted) {
+                $user->setRelations([])->refresh(); // Sync the caller's instance with the promoted row.
+                session()->forget(self::SESSION_PENDING);
+                $this->markSessionVerified();
+            }
+
+            return $promoted;
         }
 
         // No pending enrollment (e.g. after the emergency reset-totp
-        // command): confirm against the stored secret.
+        // command): confirm against the stored secret, mirroring the
+        // promotion's atomic enable-and-reset guarantees — but ONLY for an
+        // account whose TOTP is not yet enabled. An already-enabled account
+        // must not be able to reset its replay tracking through this
+        // fallback (that would permit replaying a consumed code).
         $secret = (string) $user->totp_secret;
         if ($secret === '') {
             return false;
         }
 
-        if (! $this->verifyCode($secret, $code)) {
-            return false;
-        }
+        return (bool) DB::transaction(function () use ($user, $code) {
+            $locked = User::query()
+                ->whereKey($user->getKey())
+                ->lockForUpdate()
+                ->first();
 
-        $user->forceFill(['totp_enabled_at' => now()])->save();
-        $this->markSessionVerified();
+            if ($locked === null || $locked->totp_enabled_at !== null) {
+                // Already enabled: confirmation runs through the pending
+                // promotion; the fallback cannot reset replay tracking.
+                return false;
+            }
 
-        return true;
+            if (! $this->verifyCode((string) $locked->totp_secret, $code)) {
+                return false;
+            }
+
+            $locked->forceFill([
+                'totp_enabled_at' => now(),
+                'totp_last_timestep' => null, // Confirmed for the stored secret: replay tracking starts over.
+            ])->save();
+
+            $this->markSessionVerified();
+
+            $user->setRelations([])->refresh(); // Sync the caller's instance with the enabled row.
+
+            return true;
+        });
     }
 
     /**
@@ -160,12 +215,26 @@ class SecurityTotpService
 
         $trimmed = trim($code);
 
-        // TOTP code first (window ±1 step for clock drift).
+        // TOTP code first (window ±1 step for clock drift). The matched
+        // time-step is consumed atomically: a code that has already
+        // authenticated this account is rejected as a replay and never
+        // marks the session as verified.
         $secret = (string) $user->totp_secret;
-        if ($secret !== '' && $this->verifyCode($secret, $trimmed)) {
-            $this->markSessionVerified();
+        if ($secret !== '') {
+            $timeslice = $this->matchTotpTimeStep($secret, $trimmed);
 
-            return true;
+            if ($timeslice !== null && $this->consumeTotpTimeStep($user, $trimmed, $timeslice)) {
+                $this->markSessionVerified();
+
+                return true;
+            }
+
+            if ($timeslice !== null) {
+                // The code is valid but its time-step was already consumed:
+                // reject the replay outright instead of falling through to
+                // the recovery-code path.
+                return false;
+            }
         }
 
         // Recovery codes: single use, hashed, order-independent. Consumption
@@ -243,5 +312,70 @@ class SecurityTotpService
         } catch (\Throwable) {
             return false;
         }
+    }
+
+    /**
+     * Identify the exact time-step of a submitted code using the TwoFactorAuth
+     * library's own drift window (±1 step), without consuming anything. The
+     * library reports the matched time-slice through its by-reference
+     * $timeslice parameter (0 when nothing matched).
+     *
+     * @return int|null the matched time-slice, or null when the code is not valid
+     */
+    private function matchTotpTimeStep(string $secret, string $code): ?int
+    {
+        if (! preg_match('/^\d{6}$/', $code)) {
+            return null;
+        }
+
+        $tfa = new TwoFactorAuth(self::ISSUER, 6, 30);
+        $timeslice = 0;
+
+        try {
+            $matched = $tfa->verifyCode($secret, $code, 1, null, $timeslice);
+        } catch (\Throwable) {
+            return null;
+        }
+
+        if (! $matched || $timeslice <= 0) {
+            return null;
+        }
+
+        return (int) $timeslice;
+    }
+
+    /**
+     * Atomically consume a matched TOTP time-step: the user row is locked
+     * FOR UPDATE, the code is re-verified against the row's CURRENT secret
+     * (a replacement that happened mid-flight invalidates the attempt), and
+     * the step is accepted only if it is strictly newer than the last
+     * accepted one. Two simultaneous requests can never both consume the
+     * same time-step.
+     */
+    private function consumeTotpTimeStep(User $user, string $code, int $timeslice): bool
+    {
+        return (bool) DB::transaction(function () use ($user, $code, $timeslice) {
+            $locked = User::query()
+                ->whereKey($user->getKey())
+                ->lockForUpdate()
+                ->first();
+
+            if ($locked === null || $locked->totp_enabled_at === null || (string) $locked->totp_secret === '') {
+                return false;
+            }
+
+            if (! $this->verifyCode((string) $locked->totp_secret, $code)) {
+                return false;
+            }
+
+            $last = $locked->totp_last_timestep;
+            if ($last !== null && (int) $last >= $timeslice) {
+                return false; // Replay: this time-step was already consumed.
+            }
+
+            $locked->forceFill(['totp_last_timestep' => $timeslice])->save();
+
+            return true;
+        });
     }
 }

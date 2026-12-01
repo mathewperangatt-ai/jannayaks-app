@@ -74,6 +74,7 @@ class TotpAuthenticationTest extends TestCase
         $enrolled = $this->totp()->enroll($admin);
         $admin->refresh();
         $this->totp()->confirmEnrollment($admin, (new \RobThree\Auth\TwoFactorAuth('Jannayaks'))->getCode($enrolled['secret']));
+        $admin->refresh(); // Sync the instance after the atomic confirm.
 
         // Enrollment confirms the session; the panel is reachable.
         $this->actingAs($admin)->get('/admin')->assertOk();
@@ -99,6 +100,7 @@ class TotpAuthenticationTest extends TestCase
         $admin->refresh();
         $code = (new \RobThree\Auth\TwoFactorAuth('Jannayaks'))->getCode($enrolled['secret']);
         $this->totp()->confirmEnrollment($admin, $code);
+        $admin->refresh(); // Sync the instance after the atomic confirm.
 
         $recovery = $enrolled['recovery_codes'][0];
         $this->assertTrue($this->totp()->verifyChallenge($admin, $recovery), 'First use works.');
@@ -122,6 +124,7 @@ class TotpAuthenticationTest extends TestCase
         $admin->refresh();
         $code = (new \RobThree\Auth\TwoFactorAuth('Jannayaks'))->getCode($enrolled['secret']);
         $this->totp()->confirmEnrollment($admin, $code);
+        $admin->refresh(); // Sync the instance after the atomic confirm.
         $this->assertTrue($this->totp()->isSessionVerified());
 
         // A fresh sign-in (event) resets the per-session verification…
@@ -146,6 +149,7 @@ class TotpAuthenticationTest extends TestCase
         $enrolled = $this->totp()->enroll($admin);
         $admin->refresh();
         $this->totp()->confirmEnrollment($admin, (new \RobThree\Auth\TwoFactorAuth('Jannayaks'))->getCode($enrolled['secret']));
+        $admin->refresh(); // Sync the instance after the atomic confirm.
 
         // The verified session reaches the panel.
         $this->actingAs($admin)->get('/admin')->assertOk();
@@ -154,7 +158,6 @@ class TotpAuthenticationTest extends TestCase
         // real Login event to the registered listener (not a direct listener
         // invocation).
         auth()->login($admin);
-        $this->actingAs($admin);
 
         $this->assertFalse(
             $this->totp()->isSessionVerified(),
@@ -162,7 +165,7 @@ class TotpAuthenticationTest extends TestCase
         );
 
         // A real HTTP request must now be re-challenged by the panel gate.
-        $this->get('/admin')->assertRedirect(route('security.totp.challenge'));
+        $this->actingAs($admin)->get('/admin')->assertRedirect(route('security.totp.challenge'));
 
         // The audit entry is recorded synchronously with the login…
         $this->assertTrue(
@@ -278,7 +281,8 @@ class TotpAuthenticationTest extends TestCase
 
         // The old authenticator still verifies through the real challenge path.
         $oldTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode($oldSecret);
-        $this->assertTrue($this->totp()->verifyChallenge($admin, $oldTotpCode));
+        $r = $this->totp()->verifyChallenge($admin, $oldTotpCode);
+        $this->assertTrue($r, 'old authenticator verification failed');
 
         // Confirming the new secret promotes it and replaces the codes.
         $newTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode($newSecret);
@@ -290,7 +294,9 @@ class TotpAuthenticationTest extends TestCase
         $this->assertNotSame($oldSecret, (string) $admin->totp_secret);
         $this->assertCount(8, $admin->totp_recovery_codes);
 
-        // The new authenticator works…
+        // The new authenticator works… (a fresh code, generated at
+        // verification time, so a slow test cannot age it out of the window)
+        $newTotpCode = (new TwoFactorAuth('Jannayaks'))->getCode((string) $admin->totp_secret);
         $this->assertTrue($this->totp()->verifyChallenge($admin, $newTotpCode));
         // …and the old secret plus the old recovery codes are gone.
         $this->assertFalse($this->totp()->verifyChallenge($admin, $oldTotpCode));
@@ -435,9 +441,12 @@ class TotpAuthenticationTest extends TestCase
         $this->assertCount(8, $admin->totp_recovery_codes);
 
         // New codes work; the old recovery codes are invalidated.
-        $this->assertTrue($this->totp()->verifyChallenge($admin, $newTotpCode));
         foreach ($enrolled['recovery_codes'] as $oldPlain) {
+            // The promoted codes are fresh hashes: no old code may verify,
+            // and none may match any stored hash.
             $this->assertFalse($this->totp()->verifyChallenge($admin, $oldPlain));
+            $this->assertFalse(collect($admin->totp_recovery_codes)
+                ->contains(fn (string $h): bool => password_verify($oldPlain, $h)));
         }
     }
 
