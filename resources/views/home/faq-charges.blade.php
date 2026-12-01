@@ -207,6 +207,12 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
     <p lang="ml">ആദ്യം ആർട്ടിഫിഷ്യൽ ഇന്റലിജൻസ് ഉപകരണങ്ങൾ ഉപയോഗിച്ച് പ്രൊഫൈൽ തയ്യാറാക്കുകയും, തുടർന്ന് മനുഷ്യ എഡിറ്റർമാർ പരിശോധിച്ച് അംഗീകാരത്തിനായി നിങ്ങൾക്ക് കാണിച്ചുതരികയും ചെയ്യുന്നു. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് തയ്യാറാക്കിയ പ്രൊഫൈൽ നിങ്ങൾ അംഗീകരിക്കുന്നു.</p>
   </div>
   <div class="faq">
+    <strong>If I prepare my own profile and send it to you, will there be a reduction in charges?</strong>
+    <p>You may send us a profile you have prepared yourself. It will still be subject to our editorial review, and the charges will remain the same. No reduction in charges applies.</p>
+    <p lang="ml"><strong>ഞാൻ തന്നെ പ്രൊഫൈൽ തയ്യാറാക്കി അയച്ചാൽ നിരക്കിൽ കുറവുണ്ടാകുമോ?</strong></p>
+    <p lang="ml">നിങ്ങൾ സ്വയം തയ്യാറാക്കിയ പ്രൊഫൈൽ ഞങ്ങൾക്ക് അയയ്ക്കാവുന്നതാണ്. അതും ഞങ്ങളുടെ എഡിറ്റോറിയൽ പരിശോധനയ്ക്ക് വിധേയമായിരിക്കും. നിരക്കിൽ യാതൊരു കുറവും ഉണ്ടായിരിക്കില്ല.</p>
+  </div>
+  <div class="faq">
     <strong>How is my profile published?</strong>
     <p>Your approved profile is published on Jannayaks with its own shareable link. Publication is subject to editorial acceptance.</p>
     <p lang="ml"><strong>എങ്ങനെയാണ് എന്റെ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കുന്നത്?</strong></p>
