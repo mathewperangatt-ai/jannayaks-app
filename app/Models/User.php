@@ -60,6 +60,7 @@ class User extends Authenticatable implements FilamentUser
             'totp_secret' => 'encrypted',
             'totp_recovery_codes' => 'encrypted:array',
             'totp_enabled_at' => 'datetime',
+            'totp_last_timestep' => 'integer',
         ];
     }
 
