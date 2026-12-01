@@ -87,7 +87,16 @@ class Phase7AuthJourneyTest extends TestCase
 
         $this->mockGoogleUser('google-link-1', 'verified@example.com', 'Google Name');
 
+        // P2-01: the callback must not silently link — the member proves
+        // account control with their existing password on the linking form.
         $this->get(route('auth.google.callback'))
+            ->assertRedirect(route('google.link.form'));
+
+        $this->assertGuest();
+        $this->assertNull($existing->fresh()->google_id);
+
+        $this->from(route('google.link.form'))
+            ->post(route('google.link'), ['password' => 'password'])
             ->assertRedirect(route('apply'));
 
         $this->assertAuthenticatedAs($existing->fresh());

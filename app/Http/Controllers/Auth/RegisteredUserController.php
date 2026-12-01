@@ -15,8 +15,9 @@ use Illuminate\View\View;
 
 /**
  * Customer registration: username + email + password.
- * Email is marked verified at registration (possession proven by receiving
- * the welcome/reset mail at that address); suspension rules unchanged.
+ * Email ownership is proven via the signed verification link sent after
+ * registration (P2-01 hotfix): email_verified_at stays NULL until the link
+ * is clicked. Suspension rules unchanged.
  */
 class RegisteredUserController extends Controller
 {
@@ -54,7 +55,8 @@ class RegisteredUserController extends Controller
             'name' => $validated['name'],
             'username' => strtolower($validated['username']),
             'email' => strtolower($validated['email']),
-            'email_verified_at' => now(),
+            // P2-01: no automatic verification — ownership is proven via the
+            // emailed signed verification link.
             'password' => Hash::make($validated['password']),
             'role' => User::ROLE_MEMBER,
             'account_status' => 'active',
@@ -71,10 +73,10 @@ class RegisteredUserController extends Controller
         if ($request->session()->has('apply.intent')) {
             return app(\App\Http\Controllers\ApplicationController::class)
                 ->continueFromIntent($request)
-                ->with('status', 'Welcome to Jannayaks! Your account has been created — complete payment to continue.');
+                ->with('status', 'Welcome to Jannayaks! Your account has been created — complete payment to continue. Please also verify your email address.');
         }
 
-        return redirect()->intended(route('apply'))
-            ->with('status', 'Welcome to Jannayaks! Your account has been created.');
+        return redirect()->route('verification.notice')
+            ->with('status', 'We have emailed your verification link. Please verify your email address.');
     }
 }

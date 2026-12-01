@@ -1,0 +1,158 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\GoogleUser;
+use Mockery;
+use Tests\TestCase;
+
+/**
+ * P2-01 hotfix — Google account linking: the callback never silently links
+ * a password-based account. Verified accounts go through the password-gated
+ * linking form; unverified accounts are refused outright. Exactly one
+ * Google identity can be bound per account, and the member's password
+ * continues to work after linking.
+ */
+class GoogleAccountLinkingTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function mockGoogleUser(string $id, string $email, string $name, ?bool $emailVerified = null): void
+    {
+        $social = Mockery::mock(GoogleUser::class);
+        $social->shouldReceive('getId')->andReturn($id);
+        $social->shouldReceive('getEmail')->andReturn($email);
+        $social->shouldReceive('getName')->andReturn($name);
+        $social->user = ['email_verified' => $emailVerified];
+
+        $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
+        $provider->shouldReceive('user')->andReturn($social);
+        Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
+    }
+
+    private function makeVerifiedPasswordMember(string $email, string $password = 'member-password-10'): User
+    {
+        return User::factory()->create([
+            'username' => strtolower($email).'.'.$this->toStringSuffix(),
+            'email' => strtolower($email),
+            'password' => Hash::make($password),
+            'email_verified_at' => now(), // Legacy auto-verified member.
+            'role' => User::ROLE_MEMBER,
+            'account_status' => 'active',
+        ]);
+    }
+
+    private function toStringSuffix(): string
+    {
+        static $i = 0;
+
+        return (string) (++$i);
+    }
+
+    public function test_verified_password_account_is_not_autolinked_and_gets_the_password_form(): void
+    {
+        $member = $this->makeVerifiedPasswordMember('owner@example.com');
+
+        $this->mockGoogleUser('google-owner-1', 'owner@example.com', 'Owner Example');
+        $response = $this->get(route('auth.google.callback'));
+
+        // No silent linking and no login: the member must prove account
+        // control with the existing password.
+        $response->assertRedirect(route('google.link.form'));
+        $this->assertGuest();
+        $this->assertNull($member->refresh()->google_id);
+
+        // The password form links the identity and signs the member in.
+        $this->post(route('google.link'), ['password' => 'member-password-10'])
+            ->assertRedirect();
+        $this->assertTrue(Auth::check());
+        $this->assertSame('google-owner-1', $member->refresh()->google_id);
+
+        // The original password continues to work after linking.
+        $this->assertTrue(Auth::attempt(['username' => $member->username, 'password' => 'member-password-10']));
+    }
+
+    public function test_wrong_password_on_linking_is_refused_and_changes_nothing(): void
+    {
+        $member = $this->makeVerifiedPasswordMember('owner@example.com');
+
+        $this->mockGoogleUser('google-owner-2', 'owner@example.com', 'Owner Example');
+        $this->get(route('auth.google.callback'))->assertRedirect(route('google.link.form'));
+
+        $this->from(route('google.link.form'))
+            ->post(route('google.link'), ['password' => 'wrong-password-10'])
+            ->assertSessionHasErrors('password');
+
+        $member->refresh();
+        $this->assertNull($member->google_id, 'A failed password attempt must not link the Google identity.');
+        $this->assertGuest();
+    }
+
+    public function test_a_google_identity_cannot_be_bound_to_two_accounts(): void
+    {
+        $second = $this->makeVerifiedPasswordMember('second@example.com');
+
+        $this->mockGoogleUser('google-shared-1', 'second@example.com', 'Second Example');
+        $this->get(route('auth.google.callback'))->assertRedirect(route('google.link.form'));
+
+        // The identity is bound to another account while the linking session
+        // is pending: the submit must refuse atomically instead of stealing
+        // the binding (the unique index would otherwise raise a 500).
+        $first = $this->makeVerifiedPasswordMember('first@example.com');
+        $first->forceFill(['google_id' => 'google-shared-1'])->save();
+
+        $this->from(route('google.link.form'))
+            ->post(route('google.link'), ['password' => 'member-password-10'])
+            ->assertSessionHasErrors('password');
+
+        $this->assertNull($second->refresh()->google_id, 'The second account must not capture the bound Google identity.');
+        $this->assertSame('google-shared-1', $first->refresh()->google_id);
+    }
+
+    public function test_an_unverified_google_email_still_requires_the_account_password(): void
+    {
+        $member = $this->makeVerifiedPasswordMember('flagged@example.com');
+
+        // Google reports this email as NOT verified: the linking form is
+        // still password-gated, so an unverified Google email is never
+        // trusted on its own.
+        $this->mockGoogleUser('google-flagged', 'flagged@example.com', 'Flagged Example', emailVerified: false);
+        $this->get(route('auth.google.callback'))->assertRedirect(route('google.link.form'));
+
+        $this->post(route('google.link'), ['password' => 'wrong-password-10'])
+            ->assertSessionHasErrors('password');
+        $this->assertGuest();
+        $this->assertNull($member->refresh()->google_id);
+    }
+
+    public function test_an_already_linked_account_logs_in_via_google_without_relink(): void
+    {
+        $member = $this->makeVerifiedPasswordMember('linked@example.com');
+        $member->forceFill(['google_id' => 'google-linked-9'])->save();
+
+        $this->mockGoogleUser('google-linked-9', 'linked@example.com', 'Linked Example');
+        $this->get(route('auth.google.callback'))->assertRedirect(route('apply'));
+
+        $this->assertTrue(Auth::check());
+        $this->assertSame('google-linked-9', $member->refresh()->google_id);
+    }
+
+    public function test_a_suspended_member_cannot_complete_google_linking(): void
+    {
+        $member = $this->makeVerifiedPasswordMember('suspended@example.com');
+        $member->forceFill(['account_status' => 'suspended'])->save();
+
+        $this->mockGoogleUser('google-suspended', 'suspended@example.com', 'Suspended Example');
+        $this->get(route('auth.google.callback'))->assertRedirect(route('google.link.form'));
+
+        $this->post(route('google.link'), ['password' => 'member-password-10']);
+
+        $this->assertGuest();
+        $this->assertNull($member->refresh()->google_id);
+    }
+}

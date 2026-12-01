@@ -73,6 +73,10 @@ class GoogleController extends Controller
 
         $byEmail = User::query()->whereRaw('LOWER(email) = ?', [$email])->first();
         if ($byEmail instanceof User) {
+            // P2-01: Google never silently links to a password-based account.
+            // Unverified accounts are refused outright; verified accounts must
+            // prove account control with the existing password before the
+            // Google identity is linked (password-gated linking form).
             if ($byEmail->email_verified_at === null) {
                 return redirect()->route('login')->withErrors([
                     'google' => 'This email belongs to an unverified account and cannot be linked automatically. Sign in with the original method or contact support.',
@@ -85,13 +89,13 @@ class GoogleController extends Controller
                 ]);
             }
 
-            $byEmail->fill([
+            session()->put('google.link_pending', [
                 'google_id' => $googleId,
+                'email' => $email,
                 'name' => $name,
             ]);
-            $byEmail->save();
 
-            return $this->completeLogin($byEmail);
+            return redirect()->route('google.link.form');
         }
 
         $user = new User;
