@@ -19,6 +19,7 @@
     </style>
 </head>
 <body>
+@include('partials.auth-brand')
 <div class="wrap">
     <div class="card">
         <h1>Set a new password</h1>

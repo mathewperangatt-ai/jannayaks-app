@@ -26,7 +26,7 @@
 <div class="jf-inner">
     <div class="jf-grid">
         <div class="jf-brand">
-            <img class="jf-logo" src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=4' }}" alt="Jannayaks — Lives That Inspire">
+            <img class="jf-logo" src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=5' }}" alt="Jannayaks — Lives That Inspire">
             <ul class="jf-contact">
                 <li><a href="mailto:{{ config('jannayaks.contact.public_email') }}">{{ config('jannayaks.contact.public_email') }}</a></li>
                 <li>Founder: <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a></li>

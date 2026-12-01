@@ -27,25 +27,6 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-font-smoothing:antialiased;}
-nav{background:var(--white);border-bottom:2px solid var(--saffron);position:sticky;top:0;z-index:100;box-shadow:0 1px 12px rgba(0,0,0,.06);}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:82px;padding:0 22px;max-width:1400px;margin:0 auto;}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-logo img{height:74px;width:auto;}
-.nav-links{display:none;list-style:none;gap:28px;}
-.nav-links a{font-size:13px;color:var(--gray);text-decoration:none;font-weight:500;}
-.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--navy);}
-.nav-right{display:flex;align-items:center;gap:10px;}
-.nav-login{background:transparent;border:1.5px solid var(--navy);color:var(--navy);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;font-family:var(--fb);}
-.nav-cta{background:var(--navy);color:white;border:none;padding:8px 18px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;font-family:var(--fb);}
-.translate-wrap{position:relative;}
-.translate-btn{background:transparent;border:1px solid var(--border);color:var(--gray);padding:6px 12px;border-radius:4px;font-size:12px;font-family:var(--fb);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s;min-height:40px;}
-.translate-btn:hover{border-color:var(--navy);color:var(--navy);}
-.translate-dropdown{display:none;position:absolute;top:calc(100% + 6px);right:0;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.1);min-width:160px;z-index:200;}
-.translate-dropdown.open{display:block;}
-.translate-dropdown a{display:block;padding:12px 16px;font-size:13px;color:var(--charcoal);text-decoration:none;transition:background .15s;min-height:44px;}
-.translate-dropdown a:hover{background:var(--light);}
-.translate-dropdown a:first-child{border-radius:8px 8px 0 0;}
-.translate-dropdown a:last-child{border-radius:0 0 8px 8px;}
 .wrap{max-width:900px;margin:0 auto;padding:48px 22px 72px;}
 .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:10px;display:block;}
 h1{font-family:var(--fd);font-size:clamp(28px,5vw,44px);color:var(--navy);line-height:1.2;margin-bottom:10px;}
@@ -79,37 +60,15 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
 .faq p{font-size:13px;color:var(--gray);line-height:1.7;}
 .back{margin-top:28px;font-size:13px;}
 .back a{color:var(--navy);font-weight:600;}
-@media(min-width:900px){.nav-links{display:flex;}}
-@media(max-width:599px){.nav-logo img{height:46px;}.nav-login{padding:6px 10px;}.nav-cta{padding:8px 10px;}}
-@media(max-width:899px){
-  .nav-inner{height:auto;min-height:56px;padding:8px 14px;flex-wrap:wrap;gap:8px;}
-  .nav-links{display:flex;order:3;width:100%;justify-content:center;gap:18px;padding:4px 0 2px;border-top:1px solid var(--border);}
-  .nav-links a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;color:var(--navy);}
-  .translate-label{display:none;}
-  .translate-btn{padding:8px 10px;min-width:44px;justify-content:center;}
-}
 </style>
 @include('partials.ga4')
 </head>
 <body>
-<nav>
-  <div class="nav-inner">
-    <a class="nav-logo" href="{{ route('home') }}">
-      <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=3' }}" alt="Jannayaks — Lives That Inspire">
-    </a>
-    <ul class="nav-links">
-      <li><a href="{{ route('home') }}">Home</a></li>
-      <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
-      <li><a href="{{ route('home') }}#hiw">How It Works</a></li>
-      <li><a href="{{ route('faq-charges') }}" aria-current="page">Charges &amp; FAQs</a></li>
-    </ul>
-    <div class="nav-right">
-      @include('partials.translate-control')
-      <a class="nav-login" href="{{ route('login') }}">Sign In</a>
-      <a class="nav-cta" href="{{ route('apply') }}">Create Profile</a>
-    </div>
-  </div>
-</nav>
+<style>
+/* The shared nav (partials.public-nav) uses the site header tokens. */
+.site-nav{--navy:#214d68;--saffron:#C0762E;--gray:#6f8075;--light:#eaf2e7;--charcoal:#1f2924;--border:#d3ddd1;--sans:'DM Sans',sans-serif;}
+</style>
+@include('partials.public-nav', ['nav' => 'faq', 'withTranslate' => true])
 
 <main class="wrap">
   <span class="eyebrow">FAQ &amp; Charges / ചോദ്യങ്ങളും നിരക്കുകളും</span>
