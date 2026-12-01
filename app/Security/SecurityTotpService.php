@@ -166,13 +166,12 @@ class SecurityTotpService
 
         // No pending enrollment (e.g. after the emergency reset-totp
         // command): confirm against the stored secret, mirroring the
-        // promotion's atomic enable-and-reset guarantees.
+        // promotion's atomic enable-and-reset guarantees — but ONLY for an
+        // account whose TOTP is not yet enabled. An already-enabled account
+        // must not be able to reset its replay tracking through this
+        // fallback (that would permit replaying a consumed code).
         $secret = (string) $user->totp_secret;
         if ($secret === '') {
-            return false;
-        }
-
-        if (! $this->verifyCode($secret, $code)) {
             return false;
         }
 
@@ -182,7 +181,9 @@ class SecurityTotpService
                 ->lockForUpdate()
                 ->first();
 
-            if ($locked === null) {
+            if ($locked === null || $locked->totp_enabled_at !== null) {
+                // Already enabled: confirmation runs through the pending
+                // promotion; the fallback cannot reset replay tracking.
                 return false;
             }
 

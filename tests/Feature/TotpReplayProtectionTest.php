@@ -216,6 +216,35 @@ class TotpReplayProtectionTest extends TestCase
         $this->assertGreaterThanOrEqual($newSlice, $admin->refresh()->totp_last_timestep);
     }
 
+    /**
+     * Stage 5 review: the no-pending fallback is only for fresh/reset
+     * secrets (totp_enabled_at null). An already-enabled account must not
+     * be able to reset its replay tracking through the fallback — not even
+     * with a previously consumed code.
+     */
+    public function test_an_enabled_account_cannot_reset_replay_tracking_via_the_fallback(): void
+    {
+        [$admin, $secret, , $slice] = $this->makeConfirmedAdmin();
+
+        // Consume the current step at the challenge.
+        $code = $this->tfa->getCode($secret, $slice * 30);
+        $this->assertTrue($this->totp->verifyChallenge($admin, $code));
+        $this->assertSame($slice, $admin->refresh()->totp_last_timestep);
+
+        // The no-pending fallback must refuse to confirm an enabled account.
+        $this->assertFalse($this->totp->confirmEnrollment($admin, $code));
+
+        // The consumption survived: the same code cannot be replayed, and
+        // the stored step is unchanged.
+        $this->assertFalse($this->totp->verifyChallenge($admin, $code), 'The consumed step must stay consumed.');
+        $this->assertSame($slice, $admin->refresh()->totp_last_timestep);
+
+        // A later, valid time-step is still accepted (normal operation).
+        $later = $this->tfa->getCode($secret, ($slice + 1) * 30);
+        $this->assertTrue($this->totp->verifyChallenge($admin, $later));
+        $this->assertSame($slice + 1, $admin->refresh()->totp_last_timestep);
+    }
+
     public function test_emergency_reset_totp_resets_replay_tracking(): void
     {
         config([
