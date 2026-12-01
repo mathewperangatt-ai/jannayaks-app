@@ -248,9 +248,9 @@ class HomepageIntegrationTest extends TestCase
         $this->assertStringContainsString('href="'.route('demo-profiles.index').'">View the complete Demo Profiles collection →</a>', $section);
         $this->assertStringContainsString('href="'.route('faq-charges').'">View Charges &amp; FAQs →</a>', $section);
         $this->assertLessThan(
-            strpos($section, 'href="'.route('demo-profiles.index').'"'),
             strpos($section, 'href="'.route('faq-charges').'"'),
-            'The demo collection link appears before the explanatory copy and the final link leads to Charges & FAQs.'
+            strpos($section, 'href="'.route('demo-profiles.index').'"'),
+            'The demo collection link appears before the final Charges & FAQs link.'
         );
         $this->assertStringNotContainsString('section-eyebrow', $section, 'The duplicate eyebrow is removed from the Demo Profiles section.');
 
