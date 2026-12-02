@@ -22,13 +22,18 @@ class GoogleAccountLinkingTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function mockGoogleUser(string $id, string $email, string $name, ?bool $emailVerified = null): void
+    private function mockGoogleUser(string $id, string $email, string $name, mixed $emailVerified = null): void
     {
         $social = Mockery::mock(GoogleUser::class);
         $social->shouldReceive('getId')->andReturn($id);
         $social->shouldReceive('getEmail')->andReturn($email);
         $social->shouldReceive('getName')->andReturn($name);
-        $social->user = ['email_verified' => $emailVerified];
+        // The sentinel 'MISSING' mirrors a Google userinfo payload without
+        // the email_verified key; every other value is placed as provided
+        // (true, false, or a malformed representation).
+        $social->user = $emailVerified === 'MISSING'
+            ? ['email_verified_missing' => true]
+            : ['email_verified' => $emailVerified];
 
         $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
         $provider->shouldReceive('user')->andReturn($social);
@@ -154,5 +159,72 @@ class GoogleAccountLinkingTest extends TestCase
 
         $this->assertGuest();
         $this->assertNull($member->refresh()->google_id);
+    }
+
+    // ----- New Google registrations: Google's email_verified claim -----
+
+    public function test_new_google_registration_with_verified_email_is_created_verified(): void
+    {
+        $this->mockGoogleUser('google-new-verified', 'fresh.verified@example.com', 'Fresh Verified', true);
+
+        $this->get(route('auth.google.callback'))->assertRedirect();
+
+        $this->assertTrue(Auth::check());
+        $user = User::query()->where('email', 'fresh.verified@example.com')->firstOrFail();
+        $this->assertSame('google-new-verified', $user->google_id);
+        $this->assertNotNull($user->email_verified_at, 'Google-confirmed verified email must populate verification.');
+        $this->assertNull($user->password);
+        $this->assertSame(User::ROLE_MEMBER, $user->role);
+    }
+
+    public function test_new_google_registration_with_unverified_email_creates_no_account(): void
+    {
+        $this->mockGoogleUser('google-new-unverified', 'fresh.unverified@example.com', 'Fresh Unverified', false);
+
+        $this->get(route('auth.google.callback'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('google');
+
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'fresh.unverified@example.com']);
+    }
+
+    public function test_new_google_registration_with_missing_claim_creates_no_account(): void
+    {
+        $this->mockGoogleUser('google-new-missing', 'fresh.missing@example.com', 'Fresh Missing', 'MISSING');
+
+        $this->get(route('auth.google.callback'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('google');
+
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'fresh.missing@example.com']);
+    }
+
+    public function test_new_google_registration_with_malformed_claim_creates_no_account(): void
+    {
+        // Google documents a boolean; a truthy non-boolean representation
+        // ('1') must not be treated as a confirmation.
+        $this->mockGoogleUser('google-new-malformed', 'fresh.malformed@example.com', 'Fresh Malformed', '1');
+
+        $this->get(route('auth.google.callback'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('google');
+
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'fresh.malformed@example.com']);
+    }
+
+    public function test_an_unverified_google_email_cannot_reach_protected_functionality(): void
+    {
+        $this->mockGoogleUser('google-blocked', 'blocked@example.com', 'Blocked Example', false);
+
+        $this->get(route('auth.google.callback'))->assertRedirect(route('login'));
+        $this->assertGuest();
+
+        // No account, no session: every protected route treats the visitor
+        // as a guest.
+        $this->get(route('apply.continue'))->assertRedirect(route('login'));
+        $this->get(route('verification.notice'))->assertRedirect(route('login'));
     }
 }

@@ -98,6 +98,20 @@ class GoogleController extends Controller
             return redirect()->route('google.link.form');
         }
 
+        // P2-01: a Google-supplied email is trusted only when Google itself
+        // confirms it is verified. Socialite 5.31 exposes the raw userinfo
+        // payload on ->user, and Google's oauth2/v3/userinfo documents
+        // `email_verified` as a boolean. A missing, false or malformed claim
+        // fails safely: no account is created, so the unverified Google
+        // identity can never reach protected functionality. The matching
+        // password-based account flow above (password-gated linking) is not
+        // affected — there the account password, not the email, is the proof.
+        if (($googleUser->user['email_verified'] ?? null) !== true) {
+            return redirect()->route('login')->withErrors([
+                'google' => 'Google did not confirm this email address as verified. Please register with your username and password instead — we will email you a verification link.',
+            ]);
+        }
+
         $user = new User;
         $user->forceFill([
             'google_id' => $googleId,
