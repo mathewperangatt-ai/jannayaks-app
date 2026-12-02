@@ -48,8 +48,11 @@ class VerifiedOrMobileVerified
                 ], 403);
             }
 
-            return redirect()->route('login')
-                ->withErrors(['verify' => 'Please verify your email or mobile number before continuing.']);
+            // P2-01: password registrations are no longer pre-verified, so an
+            // authenticated member without either verification is sent to the
+            // verification pending screen instead of bouncing back to login.
+            return redirect()->route('verification.notice')
+                ->with('status', 'Please verify your email address before continuing.');
         }
 
         return $next($request);

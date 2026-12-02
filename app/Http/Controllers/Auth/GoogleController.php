@@ -73,6 +73,10 @@ class GoogleController extends Controller
 
         $byEmail = User::query()->whereRaw('LOWER(email) = ?', [$email])->first();
         if ($byEmail instanceof User) {
+            // P2-01: Google never silently links to a password-based account.
+            // Unverified accounts are refused outright; verified accounts must
+            // prove account control with the existing password before the
+            // Google identity is linked (password-gated linking form).
             if ($byEmail->email_verified_at === null) {
                 return redirect()->route('login')->withErrors([
                     'google' => 'This email belongs to an unverified account and cannot be linked automatically. Sign in with the original method or contact support.',
@@ -85,13 +89,27 @@ class GoogleController extends Controller
                 ]);
             }
 
-            $byEmail->fill([
+            session()->put('google.link_pending', [
                 'google_id' => $googleId,
+                'email' => $email,
                 'name' => $name,
             ]);
-            $byEmail->save();
 
-            return $this->completeLogin($byEmail);
+            return redirect()->route('google.link.form');
+        }
+
+        // P2-01: a Google-supplied email is trusted only when Google itself
+        // confirms it is verified. Socialite 5.31 exposes the raw userinfo
+        // payload on ->user, and Google's oauth2/v3/userinfo documents
+        // `email_verified` as a boolean. A missing, false or malformed claim
+        // fails safely: no account is created, so the unverified Google
+        // identity can never reach protected functionality. The matching
+        // password-based account flow above (password-gated linking) is not
+        // affected — there the account password, not the email, is the proof.
+        if (($googleUser->user['email_verified'] ?? null) !== true) {
+            return redirect()->route('login')->withErrors([
+                'google' => 'Google did not confirm this email address as verified. Please register with your username and password instead — we will email you a verification link.',
+            ]);
         }
 
         $user = new User;
