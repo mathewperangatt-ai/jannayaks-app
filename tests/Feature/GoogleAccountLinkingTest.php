@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\GoogleUser;
+use Laravel\Socialite\Two\User as SocialiteTwoUser;
 use Mockery;
 use Tests\TestCase;
 
@@ -226,5 +227,93 @@ class GoogleAccountLinkingTest extends TestCase
         // as a guest.
         $this->get(route('apply.continue'))->assertRedirect(route('login'));
         $this->get(route('verification.notice'))->assertRedirect(route('login'));
+    }
+
+    // ----- The actual Socialite v5.31 user class, not a Mockery stand-in -----
+
+    /**
+     * Build a genuine Laravel\Socialite\Two\User exactly as GoogleProvider
+     * does: raw userinfo payload via setRaw(), mapped identity via map().
+     */
+    private function realSocialiteUser(array $rawPayload, string $id, string $email, string $name): SocialiteTwoUser
+    {
+        return (new SocialiteTwoUser)
+            ->setRaw($rawPayload)
+            ->map([
+                'id' => $id,
+                'nickname' => null,
+                'name' => $name,
+                'email' => $email,
+                'avatar' => null,
+                'avatar_original' => null,
+            ]);
+    }
+
+    public function test_the_real_socialite_user_class_is_accepted_when_google_confirms_the_email(): void
+    {
+        $raw = [
+            'sub' => 'google-real-1',
+            'email' => 'real.payload@example.com',
+            'name' => 'Real Payload',
+            'email_verified' => true,
+        ];
+        $googleUser = $this->realSocialiteUser($raw, 'google-real-1', 'real.payload@example.com', 'Real Payload');
+
+        // The vendor chain, asserted directly on the real class: setRaw()
+        // exposes the payload on the public $user property with the claim
+        // as a literal boolean true, and the mapped getters agree.
+        $this->assertSame($raw, $googleUser->user);
+        $this->assertArrayHasKey('email_verified', $googleUser->user);
+        $this->assertTrue($googleUser->user['email_verified']);
+        $this->assertSame('google-real-1', $googleUser->getId());
+        $this->assertSame('real.payload@example.com', $googleUser->getEmail());
+
+        // Only the provider boundary is mocked; the subject is the real class.
+        $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
+        $provider->shouldReceive('user')->andReturn($googleUser);
+        Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
+
+        $this->get(route('auth.google.callback'))->assertRedirect();
+
+        $this->assertTrue(Auth::check());
+        $user = User::query()->where('email', 'real.payload@example.com')->firstOrFail();
+        $this->assertSame('google-real-1', $user->google_id);
+        $this->assertNotNull($user->email_verified_at);
+        $this->assertNull($user->password);
+    }
+
+    public function test_the_real_socialite_user_class_is_rejected_when_the_claim_is_false_or_missing(): void
+    {
+        $falseClaim = $this->realSocialiteUser(
+            ['sub' => 'google-real-false', 'email' => 'real.false@example.com', 'name' => 'Real False', 'email_verified' => false],
+            'google-real-false', 'real.false@example.com', 'Real False',
+        );
+        $noClaim = $this->realSocialiteUser(
+            ['sub' => 'google-real-missing', 'email' => 'real.missing@example.com', 'name' => 'Real Missing'],
+            'google-real-missing', 'real.missing@example.com', 'Real Missing',
+        );
+
+        // On the real class: false is present and literally false; the
+        // missing claim reads as null through the controller's ?? null form.
+        $this->assertFalse($falseClaim->user['email_verified']);
+        $this->assertArrayNotHasKey('email_verified', $noClaim->user);
+        $this->assertNull($noClaim->user['email_verified'] ?? null);
+
+        $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
+        $provider->shouldReceive('user')->twice()->andReturn($falseClaim, $noClaim);
+        Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
+
+        $this->get(route('auth.google.callback'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('google');
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'real.false@example.com']);
+
+        $this->get(route('auth.google.callback'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('google');
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'real.missing@example.com']);
+        $this->assertSame(0, User::query()->count());
     }
 }
