@@ -255,12 +255,6 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
     <p lang="ml">ഇന്റർവ്യൂക്കും അപ്‌ലോഡുകൾക്കും മുമ്പായി അപേക്ഷയിൽ തന്നെ പ്രൊഫൈൽ ഫീസ് ഈടാക്കുന്നു. തുക സെർവറിൽ കണക്കാക്കുന്നു.</p>
   </div>
   <div class="faq">
-    <strong>Is a direct personal interview available?</strong>
-    <p>Jannayaks primarily creates profiles from information submitted through its Online Interview and other approved source material. If a direct personal interview is specifically required, we may be able to arrange this through an external professional service provider at an additional cost.</p>
-    <p lang="ml"><strong>നേരിട്ടുള്ള വ്യക്തിഗത ഇന്റർവ്യൂ ലഭ്യമാണോ?</strong></p>
-    <p lang="ml">ഓൺലൈൻ ഇന്റർവ്യൂയിലൂടെയും മറ്റ് അംഗീകൃത ഉറവിട രേഖകളിലൂടെയും നൽകുന്ന വിവരങ്ങളിൽ നിന്നാണ് Jannayaks പ്രധാനമായും പ്രൊഫൈലുകൾ തയ്യാറാക്കുന്നത്. പ്രത്യേകമായി നേരിട്ടുള്ള വ്യക്തിഗത ഇന്റർവ്യൂ ആവശ്യമെങ്കിൽ, അധിക നിരക്കിൽ ഒരു ബാഹ്യ പ്രൊഫഷണൽ സേവനദാതാവിലൂടെ ഏർപ്പാടാക്കാനായേക്കും.</p>
-  </div>
-  <div class="faq">
     <strong>What is annual hosting renewal?</strong>
     <p>After the first publication period, annual renewal is ₹1,500 in India (GST-inclusive) or US$15 international for every profile. This renewal keeps the profile and its permanent URL published and is separate from the initial Profile fee.</p>
     <p lang="ml"><strong>വാർഷിക ഹോസ്റ്റിംഗ് പുതുക്കൽ എന്താണ്?</strong></p>
