@@ -46,6 +46,10 @@
         .logo img{height:68px;width:auto;display:block}
         .topbar-user{display:flex;align-items:center;gap:10px;min-width:0}
         .user-chip{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--paper-alt);border:1px solid var(--line);border-radius:999px;padding:7px 14px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        /* P2-17 (Phase 2 QA): text-overflow does not apply to flex containers,
+           so the bare text used to hard-clip on small screens. Truncate in a
+           dedicated inner element instead. */
+        .user-chip-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .signout{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
         .signout:hover{border-color:#cbc9c0;background:#fbfaf7}
         .topbar-link{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;min-height:36px;display:inline-flex;align-items:center}
@@ -140,7 +144,7 @@
         </nav>
         <div class="topbar-user">
             @auth
-                <span class="user-chip">{{ auth()->user()->name }}</span>
+                <span class="user-chip"><span class="user-chip-name">{{ auth()->user()->name }}</span></span>
                 <form method="POST" action="{{ route('logout') }}" style="margin:0">@csrf
                     <button type="submit" class="signout">Sign out</button>
                 </form>

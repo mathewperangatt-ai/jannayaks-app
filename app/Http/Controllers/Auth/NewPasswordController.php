@@ -8,6 +8,7 @@ use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
@@ -38,15 +39,21 @@ class NewPasswordController extends Controller
 
         // Fail closed for suspended accounts: a suspension must not be
         // worked around by resetting credentials. Generic message — no
-        // account-state enumeration.
+        // account-state enumeration. P2-06: resolve the account
+        // case-insensitively and normalise to the stored address so the
+        // broker matches even when the stored email has capitals.
         $target = User::query()
-            ->where('email', strtolower((string) $validated['email']))
+            ->whereRaw('lower(email) = ?', [mb_strtolower((string) $validated['email'])])
             ->first();
 
         if ($target !== null && $target->account_status !== 'active') {
             throw ValidationException::withMessages([
                 'email' => trans(Password::INVALID_USER),
             ]);
+        }
+
+        if ($target !== null) {
+            $validated['email'] = $target->email;
         }
 
         $status = Password::reset(
@@ -57,12 +64,17 @@ class NewPasswordController extends Controller
                     'remember_token' => Str::random(60),
                 ])->save();
 
+                // P2-07: a password reset must end every OTHER signed-in
+                // session for this account — sessions bound to the previous
+                // password are a live exposure until invalidated here.
+                DB::table('sessions')->where('user_id', $user->id)->delete();
+
                 event(new PasswordReset($user));
             }
         );
 
         if ($status === Password::PASSWORD_RESET) {
-            $user = User::query()->where('email', $validated['email'])->first();
+            $user = $target ?? User::query()->where('email', $validated['email'])->first();
             if ($user !== null && $user->isActiveAccount()) {
                 Auth::login($user);
                 $request->session()->regenerate();

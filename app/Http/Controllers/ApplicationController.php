@@ -156,17 +156,16 @@ class ApplicationController extends Controller
      */
     public function emailStatus(Request $request): JsonResponse
     {
-        $validated = $request->validate([
+        // P2-08 (Phase 2 QA): this endpoint previously answered
+        // {"email_in_use": true|false}, letting any anonymous caller probe
+        // whether an email address is registered. Server-side validation at
+        // submission remains authoritative, so the endpoint now returns a
+        // fixed payload with no membership information.
+        $request->validate([
             'email' => ['required', 'email:strict', 'max:255'],
         ]);
 
-        $email = Application::normalizeApplicantEmail($validated['email']);
-
-        $inUse = $email !== null
-            && (User::query()->where('email', $email)->exists()
-                || Application::emailIsAssociated($email));
-
-        return response()->json(['email_in_use' => $inUse]);
+        return response()->json(['status' => 'ok']);
     }
 
     public function storeIntent(Request $request): JsonResponse|RedirectResponse
@@ -755,14 +754,20 @@ class ApplicationController extends Controller
 
             return back()->withErrors(['payment' => $message]);
         } catch (\Throwable $e) {
+            // P2-19 (Phase 2 QA): internal exception text (gateway/config
+            // details) must never reach the client. Log it server-side and
+            // return a generic message on every channel.
+            report($e);
+
+            $message = 'Payment initiation failed. Please try again in a moment.';
             if ($request->expectsJson()) {
                 return response()->json([
                     'ok' => false,
-                    'error' => 'Payment initiation failed: '.($e->getMessage() ?: 'Unknown error.'),
+                    'error' => $message,
                 ], 502);
             }
 
-            return back()->withErrors(['payment' => 'Payment initiation failed. Please try again in a moment.']);
+            return back()->withErrors(['payment' => $message]);
         }
 
         if ($payment->isPaidOrBetter()) {

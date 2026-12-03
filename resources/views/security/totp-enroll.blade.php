@@ -34,6 +34,8 @@
       @csrf
       <label for="code">Enter the 6-digit code to confirm</label>
       <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required autofocus>
+      {{-- P2-16 (Phase 2 QA): a failed confirmation must say so. --}}
+      @error('code')<p style="color:#b42318;font-size:13.5px;margin:8px 0 0">{{ $message }}</p>@enderror
       <button type="submit">Confirm and continue</button>
     </form>
   </div>

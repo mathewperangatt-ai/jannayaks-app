@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\NoStoreWhenAuthenticated;
 use App\Http\Middleware\SetSecurityHeaders;
 use App\Http\Middleware\VerifiedOrMobileVerified;
 use App\Support\TrustedProxiesConfig;
@@ -22,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'verified.or.mobile' => VerifiedOrMobileVerified::class,
         ]);
         $middleware->redirectGuestsTo(fn () => route('login'));
+        // P2-11 (Phase 2 QA): no-store on every authenticated response.
+        $middleware->web(append: [NoStoreWhenAuthenticated::class]);
         $middleware->validateCsrfTokens(except: [
             'payments/razorpay/webhook',
         ]);

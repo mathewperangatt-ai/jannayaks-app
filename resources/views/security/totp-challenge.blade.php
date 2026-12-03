@@ -11,6 +11,7 @@
     input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:18px;letter-spacing:.35em;text-align:center;margin:10px 0}
     button{width:100%;padding:12px;background:#0f1f3d;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer}
     .hint{font-size:12.5px;color:#64748b;margin-top:10px}
+    .field-error{color:#b42318;font-size:13.5px;margin:8px 0 0}
   </style>
 </head>
 <body>
@@ -21,6 +22,8 @@
       @csrf
       <label for="code">Verification code</label>
       <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required autofocus>
+      {{-- P2-16 (Phase 2 QA): a failed attempt must say so. --}}
+      @error('code')<p class="field-error">{{ $message }}</p>@enderror
       <button type="submit">Verify</button>
     </form>
     <p class="hint">Signed in as {{ auth()->user()->email }}. Session-bound: you will verify again at your next sign-in.</p>

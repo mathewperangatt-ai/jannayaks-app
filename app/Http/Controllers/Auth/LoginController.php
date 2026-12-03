@@ -54,8 +54,22 @@ class LoginController extends Controller
 
         $remember = (bool) $request->boolean('remember');
 
-        if (! Auth::attempt([
-            'username' => $credentials['username'],
+        // P2-12: browsers cap cookies at 400 days. Pin the remembered sign-in
+        // duration well below that so "remember me" expires after 30 days.
+        if ($remember) {
+            Auth::setRememberDuration(60 * 24 * 30);
+        }
+
+        // P2-04: usernames may legitimately contain capitals, and new
+        // registrations are stored lowercase. Resolve the account
+        // case-insensitively and attempt with the stored username so members
+        // can sign in as typed.
+        $user = User::query()
+            ->whereRaw('lower(username) = ?', [mb_strtolower(trim((string) $credentials['username']))])
+            ->first();
+
+        if ($user === null || ! Auth::attempt([
+            'username' => $user->username,
             'password' => $credentials['password'],
         ], $remember)) {
             throw ValidationException::withMessages([
