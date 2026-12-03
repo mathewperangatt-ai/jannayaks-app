@@ -639,20 +639,3 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 @include('partials.public-footer')
 </body>
 </html>
-{{-- TEMP DIAGNOSTIC (remove) --}}
-<script>
-window.addEventListener('load', function(){
-  var vw = document.documentElement.clientWidth;
-  var bad = [];
-  document.querySelectorAll('*').forEach(function(el){
-    var r = el.getBoundingClientRect();
-    if (r.right > vw + 1 && r.width > 0) {
-      bad.push((el.tagName) + '.' + String(el.className).slice(0,60) + ' right=' + Math.round(r.right) + ' w=' + Math.round(r.width));
-    }
-  });
-  var pre = document.createElement('pre');
-  pre.id = 'ovf-diag';
-  pre.textContent = 'VW=' + vw + ' SW=' + document.documentElement.scrollWidth + '\n' + bad.slice(0, 25).join('\n');
-  document.body.appendChild(pre);
-});
-</script>
