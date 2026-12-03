@@ -503,8 +503,11 @@ PROMPT,
                 "img-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com https://www.google.com https://translate.googleapis.com https://translate.google.com https://www.googletagmanager.com https://www.google-analytics.com",
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com",
                 "font-src 'self' https://fonts.gstatic.com",
-                "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.googletagmanager.com",
-                "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com",
+                // Cloudflare Web Insights beacon (B07): the Cloudflare edge injects
+                // beacon.min.js into every proxied HTML page; without these hosts
+                // the browser console shows a blocked-script error on every page.
+                "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.googletagmanager.com https://static.cloudflareinsights.com",
+                "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com",
                 'frame-src https://translate.googleapis.com',
             ]),
             // Filament admin panel (Livewire + Alpine): script-src gains
@@ -520,8 +523,11 @@ PROMPT,
                 "img-src 'self' data:",
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
                 "font-src 'self' https://fonts.gstatic.com",
-                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleapis.com",
-                "connect-src 'self' https://translate.googleapis.com",
+                // The Cloudflare edge injects the Web Insights beacon into the
+                // admin login page as well (same proxied host), so it needs the
+                // same two hosts (B07).
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleapis.com https://static.cloudflareinsights.com",
+                "connect-src 'self' https://translate.googleapis.com https://cloudflareinsights.com",
                 'frame-src https://translate.googleapis.com',
             ]),
         ],

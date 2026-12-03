@@ -82,11 +82,14 @@
         if (!form.reportValidity()) return;
         var recommender = clean(document.getElementById('recommender_name').value);
         var email = clean(document.getElementById('recommended_email').value);
-        if (recommender.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        // B13 (Phase 1 QA): the collected name must actually be used in the
+        // draft, so the email addresses the recipient by their own name.
+        var recommended = clean(document.getElementById('recommended_name').value);
+        if (recommender.length < 2 || recommended.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             form.reportValidity();
             return;
         }
-        var body = 'Hi,\n\n'
+        var body = 'Hi ' + recommended + ',\n\n'
             + recommender + ' wanted to introduce you to Jannayaks, a digital gallery celebrating Malayalees who have made a mark in various fields.\n\n'
             + 'You can visit the Jannayaks website at ' + website + '\n';
         window.location.href = 'mailto:' + email

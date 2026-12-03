@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\PublicProfilePresentationService;
 use App\Services\PublicProfileSearchService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,10 +15,20 @@ class PublicGalleryController extends Controller
         private PublicProfilePresentationService $presentation,
     ) {}
 
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $filters = $this->filtersFromRequest($request);
         $profiles = $this->search->gallery($filters);
+
+        // B11: an out-of-range ?page= must not render a blank list; clamp to
+        // the last valid page instead. Non-numeric and negative pages already
+        // fall back to page 1 via the paginator.
+        if ($profiles->lastPage() > 1 && $profiles->currentPage() > $profiles->lastPage()) {
+            return redirect()->route(
+                'gallery.index',
+                array_filter($filters) + ['page' => $profiles->lastPage()],
+            );
+        }
 
         return view('public.gallery', [
             'profiles' => $profiles,

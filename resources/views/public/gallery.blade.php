@@ -52,5 +52,7 @@
     </div>
     <div class="pager">{{ $profiles->links() }}</div>
 @endif
-<style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* B14 (Phase 1 QA): 44px-class tap targets for pagination controls. */
+.pager a,.pager span{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 12px}</style>
 @endsection

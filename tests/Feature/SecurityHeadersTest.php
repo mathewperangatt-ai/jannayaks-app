@@ -79,7 +79,7 @@ class SecurityHeadersTest extends TestCase
         $this->assertStringNotContainsString('unsafe-eval', $csp);
     }
 
-    public function test_member_csp_allows_only_the_google_translate_hosts_it_needs(): void
+    public function test_member_csp_allows_only_the_translate_ga_and_cloudflare_beacon_hosts_it_needs(): void
     {
         config(['jannayaks.security.headers.csp_enforce' => true]);
         $csp = (string) $this->get(route('home'))->assertOk()->headers->get('Content-Security-Policy');
@@ -98,6 +98,10 @@ class SecurityHeadersTest extends TestCase
         $this->assertContains('https://www.google-analytics.com', $directives['img-src']);
         $this->assertContains('https://www.gstatic.com', $directives['style-src']);
         $this->assertContains('https://www.gstatic.com', $directives['img-src']);
+        // B07 (Phase 1 QA): the Cloudflare edge injects the Web Insights beacon
+        // into every proxied HTML page, so its two hosts are allowed.
+        $this->assertContains('https://static.cloudflareinsights.com', $directives['script-src']);
+        $this->assertContains('https://cloudflareinsights.com', $directives['connect-src']);
         $this->assertSame(["'self'"], $directives['default-src']);
         $this->assertSame(['https://translate.googleapis.com'], $directives['frame-src']);
         $this->assertSame(["'none'"], $directives['frame-ancestors']);
