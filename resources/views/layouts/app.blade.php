@@ -9,12 +9,16 @@
         <?php
             $path = base_path('resources/css/app.css');
             if (is_file($path) && is_readable($path)) {
+                // app.css carries Tailwind build directives (@import/@source).
+                // Inlined raw they make the browser request a nonexistent
+                // /tailwindcss URL (404); strip them and emit only plain CSS.
                 $contents = @file_get_contents($path);
                 if (is_string($contents)) {
+                    $contents = preg_replace('/^\s*@(?:import|source)\s[^\n]*$/m', '', $contents);
                     echo $contents;
                 }
+                unset($path, $contents);
             }
-            unset($path, $contents);
         ?>
         :root{
             --brand:#8A1A1A;
@@ -37,7 +41,7 @@
         .wrap{max-width:720px;margin:0 auto;padding:20px 18px 80px}
         /* Customer header — white bar + saffron rule, matching the public nav */
         .topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid #C0762E;box-shadow:0 1px 8px rgba(31,41,36,.05)}
-        .topbar-inner{max-width:720px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .topbar-inner{max-width:720px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;row-gap:8px}
         .logo{display:flex;align-items:center;text-decoration:none}
         .logo img{height:68px;width:auto;display:block}
         .topbar-user{display:flex;align-items:center;gap:10px;min-width:0}
@@ -46,6 +50,10 @@
         .signout:hover{border-color:#cbc9c0;background:#fbfaf7}
         .topbar-link{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;min-height:36px;display:inline-flex;align-items:center}
         .topbar-link:hover{border-color:#cbc9c0;background:#fbfaf7}
+        /* Primary nav links follow the shared public header style */
+        .topbar-nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-width:0}
+        .topbar-nav .topbar-link{border:0;background:transparent;padding:8px 10px;min-height:36px;color:var(--ink)}
+        .topbar-nav .topbar-link:hover{color:var(--brand);border-color:transparent;background:transparent}
         @media(max-width:560px){.logo img{height:48px}.user-chip{max-width:150px}}
         .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgba(18,18,18,.03), 0 1px 2px rgba(18,18,18,.04);padding:22px 20px;margin-bottom:18px}
         .card h1,.card h2,.card h3{margin:0 0 10px;color:var(--ink)}
@@ -123,10 +131,12 @@
 <header class="topbar">
     <div class="topbar-inner">
         <a href="{{ route('home') }}" class="logo" aria-label="Jannayaks home">
-            <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.png') . '?v=3' }}" alt="Jannayaks — Lives That Inspire">
+            <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=5' }}" alt="Jannayaks — Lives That Inspire">
         </a>
         <nav class="topbar-nav" aria-label="Primary">
             <a class="topbar-link" href="{{ route('home') }}">Home</a>
+            <a class="topbar-link" href="{{ route('gallery.index') }}">Gallery</a>
+            <a class="topbar-link" href="{{ route('faq-charges') }}">Charges &amp; FAQs</a>
         </nav>
         <div class="topbar-user">
             @auth

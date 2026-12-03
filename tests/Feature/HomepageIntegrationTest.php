@@ -54,7 +54,7 @@ class HomepageIntegrationTest extends TestCase
         $response->assertSee('href="'.route('faq-charges').'"', false);
         $response->assertSee('nav-menu-btn', false);
         $response->assertSee('Open menu', false);
-        $response->assertSee('branding/jannayaks-logo-lives-that-inspire.png', false);
+        $response->assertSee('branding/jannayaks-logo-lives-that-inspire.webp?v=5', false);
         $html = $response->getContent();
         // Anchor to hero markup, not the headline text — the approved wording
         // also appears in <head> meta and structured data.
@@ -227,7 +227,7 @@ class HomepageIntegrationTest extends TestCase
         // (Pre-Launch Refinement Part 4).
         $this->assertSame(
             1,
-            substr_count($html, 'href="'.route('faq-charges').'" onclick="closeNavMenu()">Charges &amp; FAQs</a>'),
+            substr_count($html, 'data-nav-close>Charges &amp; FAQs</a>'),
             'Homepage navigation links to the Charges & FAQs page.'
         );
         $this->assertSame(1, substr_count($html, 'href="'.route('demo-profiles.index').'">View the complete Demo Profiles collection →</a>'));

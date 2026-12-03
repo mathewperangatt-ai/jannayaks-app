@@ -22,6 +22,7 @@
     </style>
 </head>
 <body>
+@include('partials.auth-brand')
 <div class="wrap">
     <div class="card">
         <h1>Create your Jannayaks account</h1>
