@@ -45,6 +45,11 @@
     $inlinePhotos = $placements->sortBy('display_order')->map(fn ($pl) => $pl->mediaItem)
         ->merge($photos->diff($placements->map(fn ($pl) => $pl->mediaItem)));
     $inlinePlacements = $placements->filter(fn ($pl) => $pl->placement_type === 'inline');
+    // Approved placement captions render under the photograph, language-specific
+    // (photo caption test contract). Missing/empty captions render no caption line.
+    $placementCaptions = $placements
+        ->filter(fn ($pl) => $pl->placement_type === 'inline')
+        ->mapWithKeys(fn ($pl) => [(int) $pl->media_item_id => $language === 'ml' ? $pl->caption_ml : $pl->caption_en]);
     // No photograph renders twice: hero + inline placements are excluded from the gallery.
     $placedPhotoIds = $placements->pluck('media_item_id')->map(fn ($id) => (int) $id)->all();
 @endphp
@@ -277,6 +282,10 @@
                             <a href="{{ ($__photoUrl)($inlineItem) }}" target="_blank" rel="noopener" aria-label="View larger">
                                 <img src="{{ ($__photoUrl)($inlineItem) }}" alt="{{ $inlineItem->alt_text ?: ($displayName.' — documentary photograph') }}" loading="lazy">
                             </a>
+                            @if (! empty(trim((string) ($placementCaptions[(int) $inlineItem->id] ?? ''))))
+                                {{-- Approved placement captions are language-specific (P2-20). --}}
+                                <figcaption>{{ $placementCaptions[(int) $inlineItem->id] }}</figcaption>
+                            @endif
                         </figure>
                     @endforeach
                 @endforeach

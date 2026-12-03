@@ -263,4 +263,87 @@ class Phase2CloseoutCorrectionsTest extends TestCase
         );
         $this->assertStringContainsString('Payment initiation failed.', (string) $response->json('error'));
     }
+
+    /**
+     * P2-14 (owner decision): country code plus local number, digits only,
+     * optional leading + (not counted), 14 digits maximum. Valid examples
+     * include international numbers.
+     */
+    public function test_contact_mobile_accepts_valid_numbers_up_to_14_digits(): void
+    {
+        $base = [
+            'source_method' => 'online_interview',
+            'full_name' => 'Phone Test',
+            'broad_location' => 'Kozhikode',
+            'country_of_residence' => 'IN',
+            'solicitation_declaration' => '1',
+        ];
+
+        // Value pairs (NOT hash keys): PHP casts numeric-string array keys to
+        // integers, which would send JSON numbers and fail the string rule.
+        $cases = [
+            ['9876543210', 'phone.valid.local@example.test'],   // 10-digit local
+            ['+919876543210', 'phone.valid.in@example.test'],   // India with country code
+            ['14155552671', 'phone.valid.us@example.test'],     // US with country code
+            ['971501234567', 'phone.valid.ae@example.test'],    // UAE with country code
+        ];
+
+        foreach ($cases as [$mobile, $email]) {
+            $this->postJson(route('apply.intent'), $base + [
+                'contact_email' => $email,
+                'contact_mobile' => $mobile,
+            ])->assertOk();
+        }
+    }
+
+    public function test_contact_mobile_rejects_invalid_formats(): void
+    {
+        $base = [
+            'source_method' => 'online_interview',
+            'full_name' => 'Phone Test',
+            'broad_location' => 'Kozhikode',
+            'country_of_residence' => 'IN',
+            'solicitation_declaration' => '1',
+        ];
+
+        $invalid = [
+            '98765 43210',            // spaces are not accepted
+            '+91 98765 43210',        // spaced international form
+            '91+9876543210',          // + must lead
+            '+9198765432101234',      // 16 digits — over the 14-digit cap
+            '123456789012345',        // 15 digits without +
+            'notaphone',
+            '-9876543210',            // leading dash
+        ];
+
+        foreach ($invalid as $i => $mobile) {
+            $this->postJson(route('apply.intent'), $base + [
+                'contact_email' => 'phone.invalid'.$i.'@example.test',
+                'contact_mobile' => $mobile,
+            ])->assertJsonValidationErrors('contact_mobile');
+        }
+    }
+
+    /**
+     * P2-18 (owner decision): Razorpay initiation, callback, success, failure
+     * and error messages are English-only — no Malayalam payment messages.
+     * (The payment PAGE's bilingual UI labels are page presentation, not
+     * messages, and stay as they are.)
+     */
+    public function test_payment_messages_are_english_only(): void
+    {
+        $callback = (string) file_get_contents(app_path('Http/Controllers/RazorpayCallbackController.php'));
+        $initiate = (string) file_get_contents(app_path('Http/Controllers/ApplicationController.php'));
+        $blade = (string) file_get_contents(resource_path('views/application/payment.blade.php'));
+
+        $this->assertStringNotContainsString('payment_callback_message_ml', $callback);
+        $this->assertStringNotContainsString('payment_callback_message_ml', $blade);
+        $this->assertStringNotContainsString('പേയ്‌മെൻ്റ്', $callback);
+        $this->assertStringNotContainsString('ടെസ്റ്റിംഗ് കാലത്ത്', $initiate);
+        $this->assertStringNotContainsString('മുൻ പേയ്‌മെൻ്റ് ലിങ്ക്', $initiate);
+
+        $this->assertStringContainsString('Online payments are temporarily unavailable during testing.', $initiate);
+        $this->assertStringContainsString('An earlier payment link is still being confirmed.', $initiate);
+        $this->assertStringContainsString('Payment is being verified. You will be updated once confirmation is received.', $callback);
+    }
 }
