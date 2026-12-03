@@ -50,8 +50,9 @@
     </div>
 
     @if (session('payment_callback_message_en'))
+        {{-- P2-18 (owner decision): payment messages are English-only. --}}
         <div class="warnbox" role="status">
-            <div><b>{{ $ml && session('payment_callback_message_ml') ? session('payment_callback_message_ml') : session('payment_callback_message_en') }}</b></div>
+            <div><b>{{ session('payment_callback_message_en') }}</b></div>
         </div>
     @endif
 

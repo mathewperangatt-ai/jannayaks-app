@@ -156,17 +156,16 @@ class ApplicationController extends Controller
      */
     public function emailStatus(Request $request): JsonResponse
     {
-        $validated = $request->validate([
+        // P2-08 (Phase 2 QA): this endpoint previously answered
+        // {"email_in_use": true|false}, letting any anonymous caller probe
+        // whether an email address is registered. Server-side validation at
+        // submission remains authoritative, so the endpoint now returns a
+        // fixed payload with no membership information.
+        $request->validate([
             'email' => ['required', 'email:strict', 'max:255'],
         ]);
 
-        $email = Application::normalizeApplicantEmail($validated['email']);
-
-        $inUse = $email !== null
-            && (User::query()->where('email', $email)->exists()
-                || Application::emailIsAssociated($email));
-
-        return response()->json(['email_in_use' => $inUse]);
+        return response()->json(['status' => 'ok']);
     }
 
     public function storeIntent(Request $request): JsonResponse|RedirectResponse
@@ -184,7 +183,9 @@ class ApplicationController extends Controller
             'country_of_residence' => ['required', 'string', Countries::validationRule()],
             'preferred_slug' => ['nullable', 'string', 'max:128', 'regex:/^[a-z0-9]+(?:[.\-][a-z0-9]+)*$/'],
             'contact_email' => ['required_without:contact_mobile', 'nullable', 'email:strict', 'max:255'],
-            'contact_mobile' => ['required_without:contact_email', 'nullable', 'string', 'max:32'],
+            // P2-14 (owner decision): country code plus local number, digits
+            // only, optional leading + (not counted), 14 digits maximum.
+            'contact_mobile' => ['required_without:contact_email', 'nullable', 'string', 'regex:/^\+?[0-9]{7,14}$/'],
             'contact_whatsapp' => ['nullable', 'string', 'max:32', 'regex:/^[0-9+\-\s]{6,20}$/'],
             'direct_submission_note' => ['nullable', 'string', 'max:500'],
             'solicitation_declaration' => ['required', 'accepted'],
@@ -279,7 +280,8 @@ class ApplicationController extends Controller
             'country_of_residence' => ['required', 'string', Countries::validationRule()],
             'preferred_slug' => ['nullable', 'string', 'max:128', 'regex:/^[a-z0-9]+(?:[.\-][a-z0-9]+)*$/'],
             'contact_email' => ['required_without:contact_mobile', 'nullable', 'email:strict', 'max:255'],
-            'contact_mobile' => ['required_without:contact_email', 'nullable', 'string', 'max:32'],
+            // P2-14: same phone rule as the intake form (see above).
+            'contact_mobile' => ['required_without:contact_email', 'nullable', 'string', 'regex:/^\+?[0-9]{7,14}$/'],
             'contact_whatsapp' => ['nullable', 'string', 'max:32', 'regex:/^[0-9+\-\s]{6,20}$/'],
             'direct_submission_note' => ['nullable', 'string', 'max:500'],
             'solicitation_declaration' => ['required', 'accepted'],
@@ -731,9 +733,8 @@ class ApplicationController extends Controller
 
         // Payments testing mode — initiation is refused while testing runs.
         if (\App\Services\ApplicationPaymentStateService::testingModeActive()) {
-            $message = $this->flowLanguage($request) === 'ml'
-                ? 'ടെസ്റ്റിംഗ് കാലത്ത് ഓൺലൈൻ പേയ്‌മെൻ്റ് താൽക്കാലികമായി നിർത്തിവെച്ചിരിക്കുകയാണ്.'
-                : 'Online payments are temporarily unavailable during testing.';
+            // P2-18 (owner decision): payment messages are English-only.
+            $message = 'Online payments are temporarily unavailable during testing.';
             if ($request->expectsJson()) {
                 return response()->json(['ok' => false, 'error' => $message], 503);
             }
@@ -746,23 +747,28 @@ class ApplicationController extends Controller
             $svc = app(RazorpayPaymentService::class);
             $payment = $svc->createApplicationPaymentLink($application);
         } catch (PaymentLinkStateUncertainException $e) {
-            $message = $this->flowLanguage($request) === 'ml'
-                ? 'മുൻ പേയ്‌മെൻ്റ് ലിങ്ക് സ്ഥിരീകരിക്കുന്നതുവരെ പുതിയ ലിങ്ക് ആരംഭിക്കാനാവില്ല. ആ ലിങ്കിൽ പണമടയ്ക്കരുത്.'
-                : 'An earlier payment link is still being confirmed. Do not pay it. A new link cannot be started yet.';
+            // P2-18 (owner decision): payment messages are English-only.
+            $message = 'An earlier payment link is still being confirmed. Do not pay it. A new link cannot be started yet.';
             if ($request->expectsJson()) {
                 return response()->json(['ok' => false, 'error' => $message], 409);
             }
 
             return back()->withErrors(['payment' => $message]);
         } catch (\Throwable $e) {
+            // P2-19 (Phase 2 QA): internal exception text (gateway/config
+            // details) must never reach the client. Log it server-side and
+            // return a generic message on every channel.
+            report($e);
+
+            $message = 'Payment initiation failed. Please try again in a moment.';
             if ($request->expectsJson()) {
                 return response()->json([
                     'ok' => false,
-                    'error' => 'Payment initiation failed: '.($e->getMessage() ?: 'Unknown error.'),
+                    'error' => $message,
                 ], 502);
             }
 
-            return back()->withErrors(['payment' => 'Payment initiation failed. Please try again in a moment.']);
+            return back()->withErrors(['payment' => $message]);
         }
 
         if ($payment->isPaidOrBetter()) {

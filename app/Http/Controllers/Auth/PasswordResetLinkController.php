@@ -25,13 +25,21 @@ class PasswordResetLinkController extends Controller
     {
         $request->validate(['email' => ['required', 'email']]);
 
-        // We do not reset accounts that cannot authenticate anyway. Look up
-        // quietly and only send when the account exists with a set password —
-        // but always return the same generic status to the caller.
-        $user = User::query()->where('email', strtolower((string) $request->input('email')))->first();
+        // P2-06: the lookup is case-insensitive, and the reset link is sent to
+        // the STORED address so the broker always finds the account even when
+        // the stored email has capitals. We do not reset accounts that cannot
+        // authenticate anyway, and responses stay generic otherwise.
+        $user = User::query()
+            ->whereRaw('lower(email) = ?', [mb_strtolower((string) $request->input('email'))])
+            ->first();
 
         if ($user !== null && $user->password !== null) {
-            $status = Password::sendResetLink($request->only('email'));
+            $status = Password::sendResetLink(['email' => $user->email]);
+        } elseif ($user !== null) {
+            // P2-13: Google-only accounts must not be told a reset link was
+            // sent when no email can ever arrive — point them to Google
+            // sign-in instead.
+            return back()->with('status', 'This email is registered with Google sign-in. Use "Continue with Google" on the sign-in page to access your account.');
         } else {
             $status = Password::RESET_LINK_SENT;
         }

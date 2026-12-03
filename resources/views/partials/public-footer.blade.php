@@ -17,7 +17,8 @@
 .jf-title{font:600 10px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:4px 0 14px}
 .jf-links{list-style:none;margin:0;padding:0}
 .jf-links li{margin:0 0 9px}
-.jf-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13.5px}
+/* B14 (Phase 1 QA): 44px-class tap targets for footer links on touch screens. */
+.jf-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .jf-links a:hover{color:#e8c48a}
 .jf-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:42px;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.45)}
 @media(max-width:960px){.jf-grid{grid-template-columns:1fr 1fr 1fr}.jf-brand{grid-column:1/-1}}

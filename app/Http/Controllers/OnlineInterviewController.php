@@ -20,6 +20,9 @@ class OnlineInterviewController extends Controller
 {
     public const SUBMITTED_MESSAGE = 'Your Online Interview has been submitted. Please wait for the Jannayaks editorial team to contact you.';
 
+    /** P2-15 (Phase 2 QA): server-side cap on a single interview answer. */
+    private const MAX_ANSWER_LENGTH = 5000;
+
     public function __construct(
         private readonly OnlineInterviewService $interview,
     ) {}
@@ -120,14 +123,24 @@ class OnlineInterviewController extends Controller
             if (! preg_match('/^[A-Za-z0-9_.-]+$/', $qid)) {
                 return $this->validationFail($request, ['question_id' => ['Invalid question identifier.']]);
             }
-            $toSave[$qid] = is_scalar($singletonVal) ? (string) $singletonVal : '';
+            $value = is_scalar($singletonVal) ? (string) $singletonVal : '';
+            if (mb_strlen($value) > self::MAX_ANSWER_LENGTH) {
+                // P2-15 (Phase 2 QA): interview answers need a server-side cap;
+                // the database must not become an unbounded blob store.
+                return $this->validationFail($request, ['answers' => ['Each answer must be 5000 characters or fewer.']]);
+            }
+            $toSave[$qid] = $value;
         } else {
             foreach ($answers as $qid => $value) {
                 $qid = (string) $qid;
                 if (! preg_match('/^[A-Za-z0-9_.-]+$/', $qid)) {
                     continue;
                 }
-                $toSave[$qid] = is_scalar($value) ? (string) $value : '';
+                $text = is_scalar($value) ? (string) $value : '';
+                if (mb_strlen($text) > self::MAX_ANSWER_LENGTH) {
+                    return $this->validationFail($request, ['answers' => ['Each answer must be 5000 characters or fewer.']]);
+                }
+                $toSave[$qid] = $text;
             }
         }
 

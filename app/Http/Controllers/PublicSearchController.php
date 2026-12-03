@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\PublicProfilePresentationService;
 use App\Services\PublicProfileSearchService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,7 +15,7 @@ class PublicSearchController extends Controller
         private PublicProfilePresentationService $presentation,
     ) {}
 
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $q = trim((string) $request->query('q', ''));
         $q = mb_substr($q, 0, 200);
@@ -28,6 +29,16 @@ class PublicSearchController extends Controller
         $profiles = $q === ''
             ? $this->search->gallery($filters)
             : $this->search->search($q, $filters);
+
+        // B11: an out-of-range ?page= must not render a blank list; clamp to
+        // the last valid page and keep the query and filters.
+        if ($profiles->lastPage() > 1 && $profiles->currentPage() > $profiles->lastPage()) {
+            return redirect()->route('search.index', array_filter([
+                'q' => $q !== '' ? $q : null,
+                ...$filters,
+                'page' => $profiles->lastPage(),
+            ]));
+        }
 
         return view('public.search', [
             'profiles' => $profiles,

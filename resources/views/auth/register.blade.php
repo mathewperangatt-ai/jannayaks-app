@@ -45,14 +45,20 @@
             <label for="name">Full name</label>
             <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name">
             <label for="username">Username</label>
-            <input id="username" type="text" name="username" value="{{ old('username') }}" required autocomplete="username">
+            {{-- B12 (Phase 1 QA): the server rules must also be enforced and shown
+                 in the browser. The pattern mirrors RegisteredUserController's
+                 regex exactly: starts/ends alphanumeric, may contain . _ - inside. --}}
+            <input id="username" type="text" name="username" value="{{ old('username') }}" required autocomplete="username"
+                   minlength="3" maxlength="32" pattern="[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?"
+                   title="3–32 characters: letters and numbers, with dots, dashes or underscores allowed inside.">
             <p class="hint">3–32 characters. Letters, numbers, dots, dashes and underscores.</p>
             <label for="email">Email</label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email">
             <label for="password">Password</label>
-            <input id="password" type="password" name="password" required autocomplete="new-password">
+            <input id="password" type="password" name="password" required autocomplete="new-password" minlength="10">
+            <p class="hint">At least 10 characters, including letters and numbers.</p>
             <label for="password_confirmation">Confirm password</label>
-            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
+            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" minlength="10">
             <button type="submit" class="btn">Create account</button>
         </form>
 

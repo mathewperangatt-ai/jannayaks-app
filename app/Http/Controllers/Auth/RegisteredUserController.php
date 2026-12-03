@@ -39,16 +39,27 @@ class RegisteredUserController extends Controller
         // uniqueness criterion: two applicants may share the same name.
         $validated = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:255'],
-            'username' => ['required', 'string', 'min:3', 'max:32', 'regex:/^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/', 'unique:users,username'],
-            'email' => ['required', 'string', 'email:strict', 'max:255', 'unique:users,email', function (string $attribute, mixed $value, \Closure $fail): void {
-                if (Application::emailIsAssociated((string) $value)) {
-                    $fail('This email address is already associated with an existing application.');
-                }
-            }],
+            // P2-05: uniqueness must be case-insensitive so a different-capital
+            // duplicate fails validation cleanly instead of hitting the
+            // database's case-insensitive index as a server error.
+            'username' => ['required', 'string', 'min:3', 'max:32', 'regex:/^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    if (User::query()->whereRaw('lower(username) = ?', [mb_strtolower((string) $value)])->exists()) {
+                        $fail('This username is already registered. Please choose a different username.');
+                    }
+                },
+            ],
+            'email' => ['required', 'string', 'email:strict', 'max:255',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    if (User::query()->whereRaw('lower(email) = ?', [mb_strtolower((string) $value)])->exists()) {
+                        $fail('This email address is already registered. Please sign in instead.');
+                    }
+                    if (Application::emailIsAssociated((string) $value)) {
+                        $fail('This email address is already associated with an existing application.');
+                    }
+                },
+            ],
             'password' => ['required', 'string', 'confirmed', \Illuminate\Validation\Rules\Password::defaults()],
-        ], [
-            'username.unique' => 'This username is already registered. Please choose a different username.',
-            'email.unique' => 'This email address is already registered. Please sign in instead.',
         ]);
 
         $user = User::query()->create([

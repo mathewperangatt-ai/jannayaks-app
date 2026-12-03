@@ -105,7 +105,7 @@
             </div>
             <div class="field">
                 <label for="contact_mobile">{{ $ml ? 'ബന്ധപ്പെടാനുള്ള മൊബൈൽ നമ്പർ (ഓപ്ഷണൽ)' : 'Contact mobile (optional)' }}</label>
-                <input id="contact_mobile" name="contact_mobile" type="tel" maxlength="32" value="{{ old('contact_mobile') }}" autocomplete="tel">
+                <input id="contact_mobile" name="contact_mobile" type="tel" maxlength="15" value="{{ old('contact_mobile') }}" autocomplete="tel" inputmode="tel" pattern="\+?[0-9]{7,14}" title="{{ $ml ? 'രാജ്യ കോഡ് സഹിതം നമ്പർ: ഡിജിറ്റുകൾ മാത്രം, ആദ്യം + അനുവദനീയം, പരമാവധി 14 ഡിജിറ്റ് (ഉദാ. +919876543210).' : 'Country code plus number — digits only, optional leading +, up to 14 digits (e.g. +919876543210).' }}">
                 @error('contact_mobile')<div class="hint" style="color:#7a1414">{{ $message }}</div>@enderror
             </div>
             <div class="field">

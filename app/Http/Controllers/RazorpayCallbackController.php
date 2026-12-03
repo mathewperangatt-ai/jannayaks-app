@@ -35,17 +35,13 @@ class RazorpayCallbackController extends Controller
             $applicationId = (int) $payment->application_id;
         }
 
+        // P2-18 (owner decision): all payment-related messages are English-only.
         $messages = [
-            'paid' => ['Payment is being verified. You will be updated once confirmation is received.',
-                'പേയ്‌മെൻ്റ് സ്ഥിരീകരിക്കുന്നു. സ്ഥിരീകരണം ലഭിച്ചാൽ നിങ്ങളെ അറിയിക്കും.'],
-            'failed' => ['Payment failed. You can retry from your application dashboard.',
-                'പേയ്‌മെൻ്റ് പരാജയപ്പെട്ടു. അപ്ലിക്കേഷൻ ഡാഷ്‌ബോർഡിൽ നിന്ന് വീണ്ടും ശ്രമിക്കാം.'],
-            'cancelled' => ['Payment was cancelled. You can retry whenever ready.',
-                'പേയ്‌മെൻ്റ് റദ്ദാക്കി. തയ്യാറായാൽ വീണ്ടും ശ്രമിക്കാം.'],
-            'expired' => ['Payment link has expired. Please initiate a fresh payment.',
-                'പേയ്‌മെൻ്റ് ലിങ്ക് കാലഹരണപ്പെട്ടു. പുതിയ പേയ്‌മെൻ്റ് ആരംഭിക്കുക.'],
-            'default' => ['Payment verification is in progress. Please check back shortly.',
-                'പേയ്‌മെൻ്റ് സ്ഥിരീകരണം പ്രോഗ്രസ്സിൽ ആണ്. താൽക്കാലം പരിശോധിക്കുക.'],
+            'paid' => 'Payment is being verified. You will be updated once confirmation is received.',
+            'failed' => 'Payment failed. You can retry from your application dashboard.',
+            'cancelled' => 'Payment was cancelled. You can retry whenever ready.',
+            'expired' => 'Payment link has expired. Please initiate a fresh payment.',
+            'default' => 'Payment verification is in progress. Please check back shortly.',
         ];
 
         $key = 'default';
@@ -53,15 +49,14 @@ class RazorpayCallbackController extends Controller
             $key = strtolower($razorpayStatus);
         }
 
-        $msgEn = $messages[$key][0];
-        $msgMl = $messages[$key][1];
+        $message = $messages[$key];
 
         if ($request->expectsJson()) {
             return response()->json([
                 'ok' => true,
                 'verified' => false,
                 'callback_only' => true,
-                'message' => $msgEn,
+                'message' => $message,
                 'redirect_to' => $applicationId !== null && Auth::check()
                     ? route('applications.payment', ['application' => $applicationId])
                     : route('home'),
@@ -71,14 +66,12 @@ class RazorpayCallbackController extends Controller
         if ($applicationId !== null) {
             return redirect()
                 ->route('applications.payment', ['application' => $applicationId])
-                ->with('payment_callback_message_en', $msgEn)
-                ->with('payment_callback_message_ml', $msgMl)
+                ->with('payment_callback_message_en', $message)
                 ->with('payment_callback_status', $key);
         }
 
         return redirect()
             ->route('home')
-            ->with('payment_callback_message_en', $msgEn)
-            ->with('payment_callback_message_ml', $msgMl);
+            ->with('payment_callback_message_en', $message);
     }
 }

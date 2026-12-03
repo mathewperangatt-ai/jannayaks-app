@@ -229,7 +229,10 @@ class DemoPopulationTest extends TestCase
             ->assertSee($lastParagraph($entry['en']['body']), false)
             ->assertSee('Fictional demonstration profile', false)
             ->assertDontSee('tier-mark tier-mark--distinguished', false)
-            ->assertSee('jk-portrait jk-portrait--whole', false);
+            // P2-20: the header portrait presentation was removed by the
+            // approved inline-only redesign (commit e30bb0d) — demo
+            // photographs now flow inline inside the biography article.
+            ->assertSee('jk-inline-photo', false);
         $this->assertNoTierWordsOrDefaultLocation($en->getContent(), '/t.gopalakrishnan?lang=en');
 
         $ml = $this->get('/t.gopalakrishnan?lang=ml');
