@@ -281,6 +281,9 @@ class ProductionQaCustomerJourneyTest extends TestCase
         $social->shouldReceive('getId')->andReturn($id);
         $social->shouldReceive('getEmail')->andReturn($email);
         $social->shouldReceive('getName')->andReturn($name);
+        // Google's userinfo payload with a confirmed verified email: the
+        // P2-01 claim check requires this for new Google registrations.
+        $social->user = ['email_verified' => true];
 
         $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
         $provider->shouldReceive('user')->andReturn($social);

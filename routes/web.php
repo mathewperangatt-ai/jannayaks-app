@@ -128,6 +128,20 @@ Route::middleware(['auth', 'verified.or.mobile'])->prefix('staff')->name('staff.
 Route::get('/apply', [ApplicationController::class, 'create'])->name('apply');
 Route::post('/apply/intent', [ApplicationController::class, 'storeIntent'])->middleware('throttle:20,1')->name('apply.intent');
 Route::get('/apply/email-status', [ApplicationController::class, 'emailStatus'])->middleware('throttle:30,1')->name('apply.email-status');
+
+// P2-01 hotfix: email ownership verification for password-based members.
+Route::middleware(['auth'])->group(function () {
+    Route::get('/email/verify', [\App\Http\Controllers\Auth\EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::post('/email/verification/send', [\App\Http\Controllers\Auth\EmailVerificationController::class, 'send'])
+        ->middleware('throttle:6,1')->name('verification.send');
+});
+Route::get('/email/verify/{id}/{hash}', [\App\Http\Controllers\Auth\EmailVerificationController::class, 'verify'])
+    ->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+
+// P2-01 hotfix: password-gated Google account linking (never silent).
+Route::get('/auth/google/link', [\App\Http\Controllers\Auth\GoogleLinkController::class, 'form'])->name('google.link.form');
+Route::post('/auth/google/link', [\App\Http\Controllers\Auth\GoogleLinkController::class, 'link'])
+    ->middleware('throttle:5,1')->name('google.link');
 Route::get('/apply/url-suggestions', [\App\Http\Controllers\ProfileUrlController::class, 'suggest'])->middleware('throttle:30,1')->name('apply.url-suggestions');
 
 Route::middleware(['auth', 'verified.or.mobile'])->group(function () {

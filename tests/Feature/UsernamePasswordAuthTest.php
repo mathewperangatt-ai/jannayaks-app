@@ -171,7 +171,9 @@ class UsernamePasswordAuthTest extends TestCase
         $user = User::query()->where('username', 'new.member')->firstOrFail();
         $this->assertSame('member', $user->role);
         $this->assertSame('active', $user->account_status);
-        $this->assertNotNull($user->email_verified_at);
+        // P2-01: registration no longer self-verifies — the signed emailed
+        // link must prove mailbox control first.
+        $this->assertNull($user->email_verified_at);
         $this->assertNotNull($user->password);
         $this->assertTrue(Auth::check());
         $this->assertSame($user->id, Auth::id());

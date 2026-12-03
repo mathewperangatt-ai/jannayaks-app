@@ -99,7 +99,21 @@ class NavigationQaJourneyTest extends TestCase
         $this->assertNotNull($app, 'Application should be created from the pending intent.');
         $res->assertRedirect(route('online-interview.show', ['application' => $app->id]));
 
+        // P2-01: registrations are unverified until the emailed signed link
+        // is clicked, and the interview sits behind the verification gate.
         $this->actingAs($app->user)
+            ->get(route('online-interview.show', ['application' => $app->id]))
+            ->assertRedirect(route('verification.notice'));
+
+        $verifyUrl = \Illuminate\Support\Facades\URL::temporarySignedRoute(
+            'verification.verify', now()->addMinutes(60),
+            ['id' => $app->user_id, 'hash' => sha1($app->user->getEmailForVerification())]
+        );
+        $this->actingAs($app->user)->get($verifyUrl)->assertRedirect();
+
+        $member = $app->user->refresh();
+        $this->assertNotNull($member->email_verified_at, 'The emailed link must mark the email verified.');
+        $this->actingAs($member)
             ->get(route('online-interview.show', ['application' => $app->id]))
             ->assertOk();
     }

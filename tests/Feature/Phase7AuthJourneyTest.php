@@ -87,7 +87,16 @@ class Phase7AuthJourneyTest extends TestCase
 
         $this->mockGoogleUser('google-link-1', 'verified@example.com', 'Google Name');
 
+        // P2-01: the callback must not silently link — the member proves
+        // account control with their existing password on the linking form.
         $this->get(route('auth.google.callback'))
+            ->assertRedirect(route('google.link.form'));
+
+        $this->assertGuest();
+        $this->assertNull($existing->fresh()->google_id);
+
+        $this->from(route('google.link.form'))
+            ->post(route('google.link'), ['password' => 'password'])
             ->assertRedirect(route('apply'));
 
         $this->assertAuthenticatedAs($existing->fresh());
@@ -329,6 +338,9 @@ class Phase7AuthJourneyTest extends TestCase
         $social->shouldReceive('getId')->andReturn($id);
         $social->shouldReceive('getEmail')->andReturn($email);
         $social->shouldReceive('getName')->andReturn($name);
+        // Google's userinfo payload with a confirmed verified email: the
+        // P2-01 claim check requires this for new Google registrations.
+        $social->user = ['email_verified' => true];
 
         $provider = Mockery::mock(\Laravel\Socialite\Contracts\Provider::class);
         $provider->shouldReceive('user')->andReturn($social);
