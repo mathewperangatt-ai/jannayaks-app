@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\GoogleOnlyResetNoticeMail;
 use App\Models\Application;
 use App\Models\User;
 use App\Services\RazorpayPaymentService;
@@ -9,6 +10,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Tests\TestCase;
@@ -95,7 +97,33 @@ class Phase2CloseoutCorrectionsTest extends TestCase
             ->assertSessionHasErrors('email');
     }
 
-    public function test_reset_link_request_resolves_capitalised_typed_email(): void
+    public function test_google_only_and_unknown_addresses_receive_identical_public_responses(): void
+    {
+        Mail::fake();
+        Notification::fake();
+
+        $google = User::factory()->create(['email' => 'g.user@example.test']);
+        $google->forceFill(['password' => null])->save();
+
+        $unknown = $this->post('/forgot-password', ['email' => 'nobody@example.test'])
+            ->assertSessionHas('status');
+        $googleOnly = $this->post('/forgot-password', ['email' => 'g.user@example.test'])
+            ->assertSessionHas('status');
+
+        // P2-13 (owner decision): the externally visible response must be
+        // IDENTICAL — neither account existence nor authentication method may
+        // be disclosed. The truthful explanation goes to the mailbox instead.
+        $unknownStatus = $unknown->getSession()->get('status');
+        $googleStatus = $googleOnly->getSession()->get('status');
+        $this->assertSame($unknownStatus, $googleStatus);
+        $this->assertStringNotContainsString('Google', (string) $googleStatus);
+
+        // The informational email reaches the Google-only mailbox itself.
+        Mail::assertSent(GoogleOnlyResetNoticeMail::class, fn ($mail) => $mail->hasTo('g.user@example.test'));
+        Notification::assertNothingSentTo($google);
+    }
+
+    public function test_password_reset_link_request_resolves_capitalised_typed_email(): void
     {
         Notification::fake();
         $member = User::factory()->create(['email' => 'ravi@example.test']);
@@ -104,18 +132,6 @@ class Phase2CloseoutCorrectionsTest extends TestCase
             ->assertSessionHasNoErrors();
 
         Notification::assertSentTo($member, ResetPassword::class);
-    }
-
-    public function test_google_only_accounts_get_a_truthful_notice_not_a_reset_link(): void
-    {
-        Notification::fake();
-        $member = User::factory()->create(['email' => 'g.user@example.test']);
-        $member->forceFill(['password' => null])->save();
-
-        $this->post('/forgot-password', ['email' => 'g.user@example.test'])
-            ->assertSessionHas('status', fn (string $status) => str_contains($status, 'Google'));
-
-        Notification::assertNothingSentTo($member);
     }
 
     public function test_password_reset_works_when_the_email_is_typed_with_capitals(): void
@@ -345,5 +361,100 @@ class Phase2CloseoutCorrectionsTest extends TestCase
         $this->assertStringContainsString('Online payments are temporarily unavailable during testing.', $initiate);
         $this->assertStringContainsString('An earlier payment link is still being confirmed.', $initiate);
         $this->assertStringContainsString('Payment is being verified. You will be updated once confirmation is received.', $callback);
+    }
+
+    /**
+     * B-22 (Phase 2, blocked check): repeated failed sign-ins are locked out.
+     * The route limiter allows 5 attempts per minute; the 6th attempt is
+     * refused even with CORRECT credentials.
+     */
+    public function test_repeated_failed_logins_lock_out_the_account_temporarily(): void
+    {
+        $member = User::factory()->create(['username' => 'lock.me']);
+
+        foreach (range(1, 5) as $attempt) {
+            $this->from('/login')->post('/login', [
+                'username' => 'lock.me',
+                'password' => 'definitely-wrong-'.$attempt,
+            ]);
+        }
+
+        $this->post('/login', [
+            'username' => 'lock.me',
+            'password' => 'password', // the CORRECT password
+        ])->assertStatus(429);
+
+        $this->assertGuest();
+    }
+
+    /**
+     * B-22 (Phase 2, blocked check): an invalidated/expired session is not
+     * treated as an authenticated session — the member is treated as a guest
+     * and is redirected to sign-in.
+     */
+    public function test_an_invalidated_session_is_not_treated_as_authenticated(): void
+    {
+        $member = User::factory()->create();
+
+        // Establish the session (no status assertion — the target page varies
+        // by verification state; /apply itself is intentionally guest-visible).
+        $this->actingAs($member)->get(route('verification.notice'));
+
+        // Session invalidation (logout here; expiry behaves identically —
+        // SESSION_LIFETIME is finite at 120 minutes) must leave the request
+        // unauthenticated: an auth-required route sends the visitor to sign-in.
+        $this->assertEqualsWithDelta(120, (int) config('session.lifetime'), 0, 'Session lifetime must stay finite so sessions do expire.');
+
+        $this->post(route('logout'))->assertRedirect(route('home'));
+
+        $this->get(route('verification.notice'))->assertRedirect(route('login'));
+        $this->assertGuest();
+    }
+
+    /**
+     * C-14 (Phase 2, blocked check): a successfully used password-reset token
+     * cannot be reused. A freshly generated token works normally.
+     */
+    public function test_a_used_password_reset_token_cannot_be_reused(): void
+    {
+        $member = User::factory()->create([
+            'email' => 'ravi@example.test',
+            'password' => Hash::make('OldPassword123'),
+        ]);
+
+        $token = Password::broker()->createToken($member);
+
+        // First reset with the token succeeds.
+        $this->post('/reset-password', [
+            'token' => $token,
+            'email' => 'ravi@example.test',
+            'password' => 'FirstPassword123',
+            'password_confirmation' => 'FirstPassword123',
+        ])->assertSessionHasNoErrors();
+        $this->assertTrue(Hash::check('FirstPassword123', $member->fresh()->password));
+
+        // Reusing the SAME token is rejected. An attacker replaying the link
+        // is not signed in — end the session the first reset auto-started,
+        // then replay as a guest.
+        $this->post(route('logout'));
+
+        $this->post('/reset-password', [
+            'token' => $token,
+            'email' => 'ravi@example.test',
+            'password' => 'SecondPassword123',
+            'password_confirmation' => 'SecondPassword123',
+        ])->assertSessionHasErrors('email');
+        $this->assertFalse(Hash::check('SecondPassword123', $member->fresh()->password));
+        $this->assertTrue(Hash::check('FirstPassword123', $member->fresh()->password));
+
+        // The normal reset flow remains functional with a fresh token.
+        $freshToken = Password::broker()->createToken($member);
+        $this->post('/reset-password', [
+            'token' => $freshToken,
+            'email' => 'ravi@example.test',
+            'password' => 'ThirdPassword123',
+            'password_confirmation' => 'ThirdPassword123',
+        ])->assertSessionHasNoErrors();
+        $this->assertTrue(Hash::check('ThirdPassword123', $member->fresh()->password));
     }
 }
