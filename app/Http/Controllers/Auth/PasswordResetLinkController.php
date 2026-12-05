@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\GoogleOnlyResetNoticeMail;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -36,10 +38,13 @@ class PasswordResetLinkController extends Controller
         if ($user !== null && $user->password !== null) {
             $status = Password::sendResetLink(['email' => $user->email]);
         } elseif ($user !== null) {
-            // P2-13: Google-only accounts must not be told a reset link was
-            // sent when no email can ever arrive — point them to Google
-            // sign-in instead.
-            return back()->with('status', 'This email is registered with Google sign-in. Use "Continue with Google" on the sign-in page to access your account.');
+            // P2-13 (owner decision): the PUBLIC response must be identical for
+            // unknown and Google-only addresses — the form may not disclose
+            // account existence or authentication method. The truthful
+            // explanation is emailed to the submitted mailbox instead: only the
+            // real owner of that mailbox can ever receive it.
+            Mail::to($user->email)->send(new GoogleOnlyResetNoticeMail($user->email));
+            $status = Password::RESET_LINK_SENT;
         } else {
             $status = Password::RESET_LINK_SENT;
         }
