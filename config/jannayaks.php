@@ -564,6 +564,17 @@ PROMPT,
         'optimization' => [
             'max_edge_px' => (int) env('MEDIA_MAX_EDGE_PX', 1600),
             'jpeg_quality' => (int) env('MEDIA_JPEG_QUALITY', 82),
+            // M-05: input bounds enforced BEFORE any image decoding. GD
+            // allocates memory from pixel dimensions (not file size), so a
+            // small compressed file can declare enormous dimensions. Values
+            // sized to a conservative per-request PHP memory budget (~128 MB:
+            // the compiled-in web SAPI default, inferred from the container's
+            // absent php.ini — NOT directly measured; the CLI SAPI reports
+            // unlimited). A 14 MP decode peaks ≈100 MB including Laravel
+            // baseline. Header-only reads (getimagesize /
+            // getimagesizefromstring) enforce these.
+            'max_input_edge_px' => (int) env('MEDIA_MAX_INPUT_EDGE_PX', 12000),
+            'max_input_pixels' => (int) env('MEDIA_MAX_INPUT_PIXELS', 14000000),
         ],
         'video_links' => [
             // Technical abuse ceiling — not a product-tier entitlement.
