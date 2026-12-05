@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 use Throwable;
 
 class ProfileMediaService
@@ -115,7 +116,19 @@ class ProfileMediaService
         $objectKey = $this->makeObjectKey($profile, 'jpg');
 
         // Optimize outside the DB transaction (CPU-bound); store only processed bytes.
-        $processed = $this->optimizer->processAndStore($file, $disk, $objectKey);
+        // M-05: processing failures (dimension violations caught at the optimizer
+        // boundary as defence-in-depth, malformed image data that passed header
+        // inspection) surface as a friendly field error — never a fatal or an
+        // internal-detail 500. Logged server-side.
+        try {
+            $processed = $this->optimizer->processAndStore($file, $disk, $objectKey);
+        } catch (RuntimeException $processingFailure) {
+            report($processingFailure);
+
+            throw ValidationException::withMessages([
+                'photo' => 'The photograph could not be processed. Please try a different image.',
+            ]);
+        }
 
         try {
             $item = DB::transaction(function () use ($profile, $actor, $altText, $makePrimary, $limit, $disk, $processed): MediaItem {
@@ -622,9 +635,34 @@ class ProfileMediaService
         }
 
         $path = $file->getRealPath();
-        if (! is_string($path) || $path === '' || @getimagesize($path) === false) {
+        if (! is_string($path) || $path === '') {
+            throw ValidationException::withMessages([
+                'photo' => 'Uploaded file is not valid.',
+            ]);
+        }
+
+        // M-05: getimagesize() reads the image HEADER without decoding. Capture
+        // the dimensions and enforce the approved input bounds BEFORE the
+        // optimizer decodes the image into memory — GD allocates from pixel
+        // count, not file size, so a small compressed file can declare
+        // enormous dimensions (decompression bomb).
+        $dimensions = @getimagesize($path);
+        if ($dimensions === false) {
             throw ValidationException::withMessages([
                 'photo' => 'The uploaded file is not a valid image.',
+            ]);
+        }
+
+        [$width, $height] = $dimensions;
+
+        $maxEdge = (int) config('jannayaks.media.optimization.max_input_edge_px', 12000);
+        $maxPixels = (int) config('jannayaks.media.optimization.max_input_pixels', 14000000);
+
+        if ($width > $maxEdge || $height > $maxEdge || ($width * $height) > $maxPixels) {
+            throw ValidationException::withMessages([
+                'photo' => 'This photograph is '.number_format((float) $width).' × '
+                    .number_format((float) $height).' pixels — larger than the supported '
+                    .'maximum of 12,000 × 12,000 pixels (14 megapixels).',
             ]);
         }
     }

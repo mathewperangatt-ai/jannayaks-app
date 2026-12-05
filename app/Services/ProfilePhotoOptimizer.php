@@ -6,6 +6,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Encoders\JpegEncoder;
+use Intervention\Image\Exceptions\DecoderException;
 use Intervention\Image\ImageManager;
 use RuntimeException;
 
@@ -25,12 +26,27 @@ class ProfilePhotoOptimizer
         $maxEdge = max(320, (int) config('jannayaks.media.optimization.max_edge_px', 1600));
         $jpegQuality = min(95, max(40, (int) config('jannayaks.media.optimization.jpeg_quality', 82)));
 
-        $manager = new ImageManager(new Driver);
-        $image = $manager->read($bytes);
-        $image->orient();
-        $image->scaleDown(width: $maxEdge, height: $maxEdge);
+        // M-05: validate header-declared dimensions BEFORE the decoder runs.
+        // These bytes originate from an external AI client, so this boundary
+        // is independent of the upload validation path.
+        $header = @getimagesizefromstring($bytes);
+        if ($header === false) {
+            throw new RuntimeException('The image candidate could not be processed as an image.');
+        }
+        $this->assertDimensionsWithinLimits((int) $header[0], (int) $header[1]);
 
-        $encoded = $image->encode(new JpegEncoder(quality: $jpegQuality));
+        $manager = new ImageManager(new Driver);
+        try {
+            $image = $manager->read($bytes);
+            $image->orient();
+            $image->scaleDown(width: $maxEdge, height: $maxEdge);
+
+            $encoded = $image->encode(new JpegEncoder(quality: $jpegQuality));
+        } catch (DecoderException $decodeFailure) {
+            // Malformed bytes that passed header inspection must surface as a
+            // safe processing failure, never as a fatal or an internal detail.
+            throw new RuntimeException('The image candidate could not be processed.');
+        }
         $finalBytes = (string) $encoded;
 
         $sha256 = hash('sha256', $finalBytes);
@@ -66,12 +82,30 @@ class ProfilePhotoOptimizer
         $maxEdge = max(320, (int) config('jannayaks.media.optimization.max_edge_px', 1600));
         $jpegQuality = min(95, max(40, (int) config('jannayaks.media.optimization.jpeg_quality', 82)));
 
-        $manager = new ImageManager(new Driver);
-        $image = $manager->read($file->getRealPath());
-        $image->orient();
-        $image->scaleDown(width: $maxEdge, height: $maxEdge);
+        // M-05: GD allocates decode memory from the image's PIXEL dimensions,
+        // not its file size — a small compressed file can declare enormous
+        // dimensions. Read the header (no decode) and enforce the approved
+        // input bounds as defence-in-depth before Intervention Image touches
+        // the bytes. The normal upload path has already rejected these via
+        // ProfileMediaService::assertValidImageUpload.
+        $header = @getimagesize($file->getRealPath());
+        if ($header === false) {
+            throw new RuntimeException('The uploaded file could not be processed as an image.');
+        }
+        $this->assertDimensionsWithinLimits((int) $header[0], (int) $header[1]);
 
-        $encoded = $image->encode(new JpegEncoder(quality: $jpegQuality));
+        $manager = new ImageManager(new Driver);
+        try {
+            $image = $manager->read($file->getRealPath());
+            $image->orient();
+            $image->scaleDown(width: $maxEdge, height: $maxEdge);
+
+            $encoded = $image->encode(new JpegEncoder(quality: $jpegQuality));
+        } catch (DecoderException $decodeFailure) {
+            // Malformed bytes that passed header inspection surface as a safe
+            // processing failure, never as a fatal or an internal detail.
+            throw new RuntimeException('The uploaded photograph could not be processed. Please try a different image.');
+        }
         $bytes = (string) $encoded;
 
         // Integrity hash of the EXACT bytes written to storage and later served
@@ -92,5 +126,19 @@ class ProfilePhotoOptimizer
             'height' => $image->height(),
             'sha256' => $sha256,
         ];
+    }
+
+    /**
+     * M-05: single source of truth for the pre-decode input bounds
+     * (jannayaks.media.optimization.max_input_edge_px / max_input_pixels).
+     */
+    private function assertDimensionsWithinLimits(int $width, int $height): void
+    {
+        $maxEdge = max(1, (int) config('jannayaks.media.optimization.max_input_edge_px', 12000));
+        $maxPixels = max(1, (int) config('jannayaks.media.optimization.max_input_pixels', 14000000));
+
+        if ($width > $maxEdge || $height > $maxEdge || ($width * $height) > $maxPixels) {
+            throw new RuntimeException('The image exceeds the supported dimensions and cannot be processed.');
+        }
     }
 }
