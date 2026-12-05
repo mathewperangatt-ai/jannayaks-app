@@ -227,10 +227,11 @@ class ApplicationContinueResumeTest extends TestCase
     }
 
     /**
-     * The email-status endpoint returns a single GENERIC boolean — it must
-     * not reveal whether an email belongs to an account or an application.
+     * P2-08 (approved security contract): the public endpoint returns the same
+     * generic payload for EVERY address — it must not reveal whether an email
+     * belongs to a member account, only to an application, or to nothing.
      */
-    public function test_email_status_endpoint_reports_associations(): void
+    public function test_email_status_endpoint_does_not_disclose_email_associations(): void
     {
         $owner = User::factory()->create(['email' => 'status.person@example.com', 'role' => User::ROLE_MEMBER]);
         Application::factory()->create([
@@ -241,11 +242,9 @@ class ApplicationContinueResumeTest extends TestCase
         ]);
 
         // Unauthenticated applicants fill the intake form — the endpoint is public.
-        $this->getJson(route('apply.email-status', ['email' => 'status.person@example.com']))
+        $knownMember = $this->getJson(route('apply.email-status', ['email' => 'status.person@example.com']))
             ->assertOk()
-            ->assertJson(['email_in_use' => true])
-            ->assertJsonMissing(['account_exists' => true])
-            ->assertJsonMissing(['application_associated' => true]);
+            ->assertExactJson(['status' => 'ok']);
 
         // An email associated ONLY with an application must be indistinguishable
         // from one tied to an account: seed an application whose owner has a
@@ -257,15 +256,21 @@ class ApplicationContinueResumeTest extends TestCase
             'status' => Application::STATUS_INTERVIEW_IN_PROGRESS,
         ]);
 
-        $this->getJson(route('apply.email-status', ['email' => 'only.application@example.com']))
+        $applicationOnly = $this->getJson(route('apply.email-status', ['email' => 'only.application@example.com']))
             ->assertOk()
-            ->assertJson(['email_in_use' => true]);
+            ->assertExactJson(['status' => 'ok']);
 
-        $this->getJson(route('apply.email-status', ['email' => 'brand.new@example.com']))
+        // A completely unknown address receives the same generic payload.
+        $unknown = $this->getJson(route('apply.email-status', ['email' => 'brand.new@example.com']))
             ->assertOk()
-            ->assertJson(['email_in_use' => false])
-            ->assertJsonMissing(['account_exists'])
-            ->assertJsonMissing(['application_associated']);
+            ->assertExactJson(['status' => 'ok']);
+
+        $this->assertSame(
+            $knownMember->getContent(),
+            $applicationOnly->getContent(),
+            'Application-only addresses must be indistinguishable from member addresses.',
+        );
+        $this->assertSame($knownMember->getContent(), $unknown->getContent());
     }
 
     /** Registration still distinguishes account-level email duplicates. */
