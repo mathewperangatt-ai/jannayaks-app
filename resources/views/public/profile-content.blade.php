@@ -168,6 +168,15 @@
     .jk-timeline li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:6px 0;font:400 13.5px var(--jk-ui);color:var(--jk-ink)}
     .jk-timeline li time{font:600 12px var(--jk-ui);color:var(--jk-saffron);font-variant-numeric:tabular-nums}
 
+    /* QR card — approved specimen: emblem-centred QR, caption baked into the
+       PNG, clean white ground; links to the same canonical profile URL. */
+    .jk-qrcard{margin:56px auto 0;max-width:248px;text-align:center;background:#fff;border:1px solid var(--jk-line);padding:14px 14px 10px}
+    .jk-qrlink{display:block}
+    .jk-qrlink img{width:100%;height:auto;display:block}
+    .jk-qrlink:hover{opacity:.9}
+    .jk-qrdl{display:inline-block;margin-top:8px;font:600 10px var(--jk-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--jk-muted);text-decoration:none}
+    .jk-qrdl:hover{color:var(--jk-saffron)}
+
     /* mobile */
     @media(max-width:1020px){
         .jk-hero.with-rail{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
@@ -410,6 +419,21 @@
                 </div>
             </div>
         </section>
+    @endif
+
+    {{-- QR card — standard feature of every published profile. The image is
+         the approved specimen (emblem-centred QR + baked instruction line),
+         served by the public QR endpoint and clickable to the same URL. --}}
+    @if($showBackLink)
+        <div class="jk-qrcard" id="profile-qr">
+            <a class="jk-qrlink" href="{{ $canonicalUrl }}" aria-label="QR code — scan or click to view my profile">
+                <img src="{{ route('profiles.public.qr', ['slug' => $profile->slug]) }}"
+                     width="280" height="330"
+                     alt="QR code linking to this profile. Scan or click to view my profile."
+                     loading="lazy">
+            </a>
+            <a class="jk-qrdl" href="{{ route('profiles.public.qr', ['slug' => $profile->slug, 'download' => 1]) }}">Download QR image</a>
+        </div>
     @endif
 
     @if($showBackLink)

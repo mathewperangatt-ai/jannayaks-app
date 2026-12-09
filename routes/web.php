@@ -258,6 +258,13 @@ Route::middleware(['throttle:30,1'])->group(function () {
 // SEO-3: dynamic XML sitemap (must precede the /{slug} catch-all).
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap.xml');
 
+// Public QR card (standard feature of every published profile; encodes only
+// the canonical public URL and serves the approved card specimen).
+Route::get('/{slug}/qr', [PublicProfileUrlController::class, 'qr'])
+    ->where('slug', '[A-Za-z0-9][A-Za-z0-9.\-]*')
+    ->name('profiles.public.qr')
+    ->middleware('throttle:60,1');
+
 Route::get('/{slug}', [PublicProfileUrlController::class, 'show'])
     ->where('slug', '[A-Za-z0-9][A-Za-z0-9.\-]*')
     ->name('profiles.public');

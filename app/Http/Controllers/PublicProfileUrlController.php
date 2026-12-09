@@ -3,18 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\Profile;
+use App\Services\ProfileQrCodeService;
 use App\Services\ProfileUrlService;
 use App\Services\PublicProfilePresentationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
+use InvalidArgumentException;
 
 class PublicProfileUrlController extends Controller
 {
     public function __construct(
         private ProfileUrlService $profileUrls,
         private PublicProfilePresentationService $presentation,
+        private ProfileQrCodeService $qrCodes,
     ) {}
 
     /**
@@ -105,6 +108,43 @@ class PublicProfileUrlController extends Controller
             'slug' => $profile->slug,
             'lang' => $request->query('lang'),
         ], 301);
+    }
+
+    /**
+     * Public QR card for a published profile (standard, automatic feature).
+     * Encodes only the canonical public URL; unpublished or unknown slugs
+     * are indistinguishable 404s, exactly like the profile page itself.
+     * `?download=1` serves the same approved card as a file download.
+     */
+    public function qr(Request $request, string $slug): Response
+    {
+        $normalized = strtolower(trim($slug));
+        if ($normalized === '' || str_contains($slug, '/') || str_contains($slug, '\\') || str_contains($slug, '..')) {
+            abort(404);
+        }
+
+        $profile = Profile::query()
+            ->whereRaw('LOWER(slug) = ?', [$normalized])
+            ->first();
+
+        if (! $profile instanceof Profile
+            || ! $this->profileUrls->isPubliclyVisible($profile)
+            || ! filled($profile->slug)) {
+            abort(404);
+        }
+
+        try {
+            $png = $this->qrCodes->cardPngBytes($profile);
+        } catch (InvalidArgumentException) {
+            abort(404);
+        }
+
+        return response($png, 200, [
+            'Content-Type' => 'image/png',
+            'Cache-Control' => 'public, max-age=3600',
+            'Content-Disposition' => ($request->boolean('download') ? 'attachment' : 'inline')
+                .'; filename="jannayaks-qr-'.$profile->slug.'.png"',
+        ]);
     }
 
     private function renderOrHide(Request $request, Profile $profile): View|Response
