@@ -29,7 +29,7 @@
     <style>
         :root{
             --navy:#214d68;--saffron:#C0762E;--white:#FFFFFF;--off:#FAF6EE;
-            --gray:#6f8075;--light:#eaf2e7;--charcoal:#1f2924;--border:#d3ddd1;
+            --gray:#617066;--light:#eaf2e7;--charcoal:#1f2924;--border:#d3ddd1;
             --gold:#B8860B;--green:#1A6B3C;
             --brand:var(--saffron);--brand-dark:#9d5e22;
             --ink:var(--charcoal);--ink-soft:var(--gray);--paper:var(--off);--paper-alt:var(--light);--line:var(--border);
@@ -43,7 +43,8 @@
         a:hover{color:var(--saffron)}
         :focus-visible{outline:3px solid rgba(192,118,46,.35);outline-offset:2px;border-radius:6px}
         .site{max-width:1100px;margin:0 auto;padding:28px 22px 56px}
-        .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin:0 0 10px}
+        /* Eyebrow text: darker saffron for 4.5:1 on --off; --saffron itself is unchanged (borders, buttons). */
+        .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a06326;font-weight:600;margin:0 0 10px}
         .lede{font-size:15px;color:var(--gray);margin:0 0 22px;max-width:42rem;line-height:1.7}
         .search-panel{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:18px;margin-bottom:28px;box-shadow:0 4px 24px rgba(0,0,0,.04)}
         .search-panel label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--navy)}

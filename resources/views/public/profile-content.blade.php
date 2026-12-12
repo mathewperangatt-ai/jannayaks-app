@@ -60,7 +60,7 @@
        Sage ground, deep blue serif typography, restrained saffron accents,
        framed portrait, editorial columns. Scoped under .jk-page. */
     .jk-page{--jk-bg:#f3f8f0;--jk-surface:#f7faf5;--jk-surface2:#eaf2e7;--jk-blue:#214d68;--jk-blue2:#52758a;
-        --jk-saffron:#c77e2e;--jk-green:#86a982;--jk-ink:#1f2924;--jk-muted:#6f8075;--jk-line:#d3ddd1;
+        --jk-saffron:#c77e2e;--jk-green:#86a982;--jk-ink:#1f2924;--jk-muted:#617066;--jk-line:#d3ddd1;
         --jk-serif:'Fraunces','Cormorant Garamond',Georgia,serif;--jk-ui:'DM Sans',system-ui,sans-serif;
         background:var(--jk-bg);color:var(--jk-ink);margin:-28px -22px -56px;padding:0}
     .jk-wrap{max-width:1180px;margin:0 auto;padding:26px clamp(18px,4vw,42px) 72px}
@@ -74,13 +74,14 @@
     /* --whole: keep the full photograph (no cover crop). Used for demonstration
        portraits (watermark must stay visible) and when the biography side feature
        reuses the only available photograph. */
-    .jk-eyebrow{font:600 11px var(--jk-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--jk-saffron);margin:0}
+    /* Small saffron text below uses a darker shade for 4.5:1 on --jk-bg; --jk-saffron itself is unchanged. */
+    .jk-eyebrow{font:600 11px var(--jk-ui);letter-spacing:.22em;text-transform:uppercase;color:#9e6424;margin:0}
     .jk-name{font:500 clamp(32px,3.9vw,54px)/1.04 var(--jk-serif);color:var(--jk-blue);margin:20px 0 8px;letter-spacing:-.01em}
     .jk-name span{color:var(--jk-saffron)}
     .jk-org{font:italic clamp(17px,1.7vw,21px) var(--jk-serif);color:var(--jk-blue2);margin:0 0 12px}
     .jk-location{font:500 10px var(--jk-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--jk-muted);margin:0 0 26px}
     .jk-intro{font-size:clamp(17px,1.8vw,19px);line-height:1.6;border-left:5px solid #8eaf88;padding:4px 0 4px 22px;max-width:620px;margin:0}
-    .jk-url-label{font:600 9px var(--jk-ui);letter-spacing:.2em;text-transform:uppercase;color:#7d9b79;margin:30px 0 8px}
+    .jk-url-label{font:600 9px var(--jk-ui);letter-spacing:.2em;text-transform:uppercase;color:#5d785a;margin:30px 0 8px}
     .jk-urlrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .jk-urlpill,.jk-copy{height:42px;border:1px solid #b8c9b5;background:rgba(255,255,255,.36);padding:0 15px;display:inline-flex;align-items:center;font:500 12.5px var(--jk-ui);color:var(--jk-blue);border-radius:2px}
     .jk-copy{background:var(--jk-blue);color:#fff;border-color:var(--jk-blue);cursor:pointer;text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:600}
@@ -90,7 +91,7 @@
     .jk-lang a + a{border-left:1px solid #b8c9b5}
     .jk-lang a[lang="ml"]{font-family:'Noto Serif Malayalam',var(--jk-ui)}
     .jk-lang a:hover{background:#fff}
-    .jk-lang a[aria-current="true"]{color:var(--jk-saffron);font-weight:600;background:#fffdf8;box-shadow:inset 0 -2px 0 var(--jk-saffron)}
+    .jk-lang a[aria-current="true"]{color:#9e6424;font-weight:600;background:#fffdf8;box-shadow:inset 0 -2px 0 var(--jk-saffron)}
     .jk-demo-note{margin:16px 0 0;font:500 11px var(--jk-ui);color:var(--jk-muted);letter-spacing:.06em}
 
     /* well-wisher rail: contact + reactions */
@@ -122,7 +123,7 @@
     .jk-section{padding-top:64px}
     .jk-sectionhead{display:grid;grid-template-columns:auto auto 1fr auto;gap:16px;align-items:center;border-bottom:1px solid var(--jk-line);padding-bottom:12px;margin-bottom:36px}
     .jk-sectionhead h2{font:500 clamp(26px,3.4vw,42px)/1.05 var(--jk-serif);color:var(--jk-blue);margin:0}
-    .jk-tail{font:600 9px var(--jk-ui);letter-spacing:.2em;text-transform:uppercase;color:#6e9180;justify-self:end;text-align:right}
+    .jk-tail{font:600 9px var(--jk-ui);letter-spacing:.2em;text-transform:uppercase;color:#5b7769;justify-self:end;text-align:right}
     .jk-bodytext{max-width:600px;font-size:16.5px;line-height:1.78}
     .jk-bodytext p{margin:0 0 24px}
     .jk-bodytext p:first-child::first-letter{font:500 3.4em/0.82 var(--jk-serif);float:left;padding:8px 10px 0 0;color:var(--jk-saffron)}
@@ -166,7 +167,7 @@
     .jk-timeline h3{font:600 10px var(--jk-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--jk-muted);margin:0 0 10px}
     .jk-timeline ol{margin:0;padding:0;list-style:none}
     .jk-timeline li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:6px 0;font:400 13.5px var(--jk-ui);color:var(--jk-ink)}
-    .jk-timeline li time{font:600 12px var(--jk-ui);color:var(--jk-saffron);font-variant-numeric:tabular-nums}
+    .jk-timeline li time{font:600 12px var(--jk-ui);color:#9e6424;font-variant-numeric:tabular-nums}
 
     /* QR card — approved specimen: emblem-centred QR, caption baked into the
        PNG, clean white ground; links to the same canonical profile URL. */
@@ -441,7 +442,7 @@
     @endif
 
     @if(filled($referenceCode ?? null))
-        <p style="margin:14px 0 0;font:500 10px var(--jk-ui);letter-spacing:.18em;text-transform:uppercase;color:#82907f">Profile reference · {{ $referenceCode }}</p>
+        <p style="margin:14px 0 0;font:500 10px var(--jk-ui);letter-spacing:.18em;text-transform:uppercase;color:#677465">Profile reference · {{ $referenceCode }}</p>
     @endif
 </div>
 </div>
