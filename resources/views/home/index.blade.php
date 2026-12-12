@@ -28,7 +28,7 @@
      surfaces, greenish-charcoal text, muted Ashoka-Chakra blue primary,
      restrained saffron secondary, subtle hairline borders. */
   --navy:#214d68;--saffron:#C0762E;--white:#FDFDFB;--off:#FAF6EE;
-  --gray:#6f8075;--light:#eaf2e7;--charcoal:#1f2924;--border:#d3ddd1;
+  --gray:#617066;--light:#eaf2e7;--charcoal:#1f2924;--border:#d3ddd1;
   --gold:#A98A4E;--goldbg:#F7F3E8;--greenbg:#EDF3EA;--green:#2F6B4F;
   --fd:'Fraunces','Cormorant Garamond',Georgia,serif;--fb:'DM Sans',sans-serif;--fm:'Noto Serif Malayalam',serif;
 }
@@ -106,9 +106,10 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 /* HOW IT WORKS */
 .hiw{padding:60px 22px;background:transparent;}
 .section-hd{text-align:center;margin-bottom:40px;}
-.section-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:10px;display:block;}
+/* Eyebrow text: darker saffron for 4.5:1 on --off; --saffron itself is unchanged (borders, buttons). */
+.section-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a06326;font-weight:600;margin-bottom:10px;display:block;}
 .section-title{font-family:var(--fd);font-size:clamp(28px,5vw,44px);font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-.01em;}
-.section-title-ml{font-family:var(--fm);font-size:clamp(17px,3.2vw,26px);color:var(--navy);opacity:.6;display:block;margin-top:4px;}
+.section-title-ml{font-family:var(--fm);font-size:clamp(17px,3.2vw,26px);color:var(--navy);opacity:.77;display:block;margin-top:4px;}
 .section-sub{font-size:14px;color:var(--gray);max-width:460px;margin:14px auto 0;line-height:1.7;}
 .steps{display:flex;flex-direction:column;gap:0;}
 .step{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border);min-width:0;}

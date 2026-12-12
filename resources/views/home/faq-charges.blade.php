@@ -21,14 +21,15 @@
 <style>
 :root{
   --navy:#0F1F3D;--saffron:#C65102;--white:#FFFFFF;--off:#FAF6EE;
-  --gray:#6B7280;--light:#F3F4F6;--charcoal:#1F2937;--border:#E5E7EB;
+  --gray:#6A717F;--light:#F3F4F6;--charcoal:#1F2937;--border:#E5E7EB;
   --gold:#B8860B;--goldbg:#FFFBEB;--greenbg:#F0FDF4;--green:#1A6B3C;
   --fd:'Cormorant Garamond',Georgia,serif;--fb:'DM Sans',sans-serif;--fm:'Noto Serif Malayalam',serif;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-font-smoothing:antialiased;}
 .wrap{max-width:900px;margin:0 auto;padding:48px 22px 72px;}
-.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:10px;display:block;}
+/* Eyebrow text: darkened for 4.5:1 on --off; --saffron itself is unchanged. */
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#BF4E02;font-weight:600;margin-bottom:10px;display:block;}
 h1{font-family:var(--fd);font-size:clamp(28px,5vw,44px);color:var(--navy);line-height:1.2;margin-bottom:10px;}
 .lede{font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:36px;max-width:40rem;}
 .card{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:24px;margin-bottom:16px;}
@@ -66,7 +67,7 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
 <body>
 <style>
 /* The shared nav (partials.public-nav) uses the site header tokens. */
-.site-nav{--navy:#214d68;--saffron:#C0762E;--gray:#6f8075;--light:#eaf2e7;--charcoal:#1f2924;--border:#d3ddd1;--sans:'DM Sans',sans-serif;}
+.site-nav{--navy:#214d68;--saffron:#C0762E;--gray:#617066;--light:#eaf2e7;--charcoal:#1f2924;--border:#d3ddd1;--sans:'DM Sans',sans-serif;}
 </style>
 @include('partials.public-nav', ['nav' => 'faq', 'withTranslate' => true])
 
