@@ -150,9 +150,15 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   </div>
   <div class="faq">
     <strong>What does the Profile include?</strong>
-    <p>The Profile includes profile preparation and the first year of publication, with up to three photographs.</p>
+    <p>An applicant may submit up to three photographs for the profile. Video links are not supported. Jannayaks supports English and Malayalam profiles.</p>
     <p lang="ml"><strong>പ്രൊഫൈലിൽ എന്താണ് ഉൾപ്പെടുന്നത്?</strong></p>
-    <p lang="ml">പ്രൊഫൈൽ തയ്യാറാക്കലും ആദ്യ വർഷത്തെ പ്രസിദ്ധീകരണവും, മൂന്ന് ഫോട്ടോഗ്രാഫുകൾ വരെ ഉൾപ്പെടുന്നു.</p>
+    <p lang="ml">ഒരു പ്രൊഫൈലിനായി പരമാവധി മൂന്ന് ഫോട്ടോകൾ സമർപ്പിക്കാം. വീഡിയോ ലിങ്കുകൾ ഉൾപ്പെടുത്താനുള്ള സൗകര്യമില്ല. Jannayaks-ൽ ഇംഗ്ലീഷ്, മലയാളം എന്നീ ഭാഷകളിലുള്ള പ്രൊഫൈലുകളാണ് പിന്തുണയ്ക്കുന്നത്.</p>
+  </div>
+  <div class="faq">
+    <strong>Will my phone number or WhatsApp number appear publicly?</strong>
+    <p>Your phone number and WhatsApp number are not displayed publicly on your published profile unless you have expressly authorised their display.</p>
+    <p lang="ml"><strong>എന്റെ ഫോൺ നമ്പറോ WhatsApp നമ്പറോ പൊതുവായി കാണിക്കുമോ?</strong></p>
+    <p lang="ml">നിങ്ങളുടെ വ്യക്തമായ അനുമതി ലഭിച്ചിട്ടില്ലെങ്കിൽ, ഫോൺ നമ്പറോ WhatsApp നമ്പറോ പ്രസിദ്ധീകരിച്ച പ്രൊഫൈലിൽ പൊതുജനങ്ങൾക്ക് ദൃശ്യമാകില്ല.</p>
   </div>
   <div class="faq">
     <strong>How does the Online Interview work?</strong>
@@ -162,9 +168,9 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   </div>
   <div class="faq">
     <strong>How is my profile prepared and approved?</strong>
-    <p>Profiles are prepared first using artificial intelligence tools and are then checked by human editors before they are shown to you for approval. You review the prepared profile and approve it before publication.</p>
+    <p>Information submitted by applicants may be used in AI-assisted profile preparation. The prepared profile is subject to human editorial review and is made available to the applicant for review and approval before publication. Payment does not guarantee acceptance or publication. Jannayaks retains editorial discretion to accept or reject submissions. Profiles are prepared using information supplied by applicants and are subject to editorial review; editorial review does not amount to independent verification or certification of every statement.</p>
     <p lang="ml"><strong>എങ്ങനെയാണ് എന്റെ പ്രൊഫൈൽ തയ്യാറാക്കി അംഗീകരിക്കുന്നത്?</strong></p>
-    <p lang="ml">ആദ്യം ആർട്ടിഫിഷ്യൽ ഇന്റലിജൻസ് ഉപകരണങ്ങൾ ഉപയോഗിച്ച് പ്രൊഫൈൽ തയ്യാറാക്കുകയും, തുടർന്ന് മനുഷ്യ എഡിറ്റർമാർ പരിശോധിച്ച് അംഗീകാരത്തിനായി നിങ്ങൾക്ക് കാണിച്ചുതരികയും ചെയ്യുന്നു. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് തയ്യാറാക്കിയ പ്രൊഫൈൽ നിങ്ങൾ അംഗീകരിക്കുന്നു.</p>
+    <p lang="ml">അപേക്ഷകർ സമർപ്പിക്കുന്ന വിവരങ്ങൾ AI സഹായത്തോടെ പ്രൊഫൈൽ തയ്യാറാക്കുന്നതിനായി ഉപയോഗിക്കാം. തയ്യാറാക്കിയ പ്രൊഫൈൽ മനുഷ്യരുടെ എഡിറ്റോറിയൽ പരിശോധനയ്ക്ക് വിധേയമാക്കുകയും പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് അപേക്ഷകന്റെ പരിശോധനയ്ക്കും അംഗീകാരത്തിനുമായി നൽകുകയും ചെയ്യും. പണമടച്ചതുകൊണ്ട് മാത്രം അപേക്ഷ സ്വീകരിക്കപ്പെടുകയോ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കപ്പെടുകയോ ചെയ്യുമെന്ന് ഉറപ്പില്ല. അപേക്ഷകൾ സ്വീകരിക്കാനോ നിരസിക്കാനോ Jannayaks-ന് എഡിറ്റോറിയൽ വിവേചനാധികാരമുണ്ട്. പ്രൊഫൈലുകൾ അപേക്ഷകർ നൽകുന്ന വിവരങ്ങൾ ഉപയോഗിച്ച് തയ്യാറാക്കി എഡിറ്റോറിയൽ പരിശോധനയ്ക്ക് വിധേയമാക്കുന്നു; എഡിറ്റോറിയൽ പരിശോധന എല്ലാ പ്രസ്താവനകളും സ്വതന്ത്രമായി സ്ഥിരീകരിക്കലോ സാക്ഷ്യപ്പെടുത്തലോ അല്ല.</p>
   </div>
   <div class="faq">
     <strong>If I prepare my own profile and send it to you, will there be a reduction in charges?</strong>
@@ -177,6 +183,12 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
     <p>Your approved profile is published on Jannayaks with its own shareable link. Publication is subject to editorial acceptance.</p>
     <p lang="ml"><strong>എങ്ങനെയാണ് എന്റെ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കുന്നത്?</strong></p>
     <p lang="ml">അംഗീകരിച്ച പ്രൊഫൈൽ, സ്വന്തം പങ്കിടാവുന്ന ലിങ്കോടെ Jannayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നു. പ്രസിദ്ധീകരണം എഡിറ്റോറിയൽ സ്വീകാര്യതയ്ക്ക് വിധേയമാണ്.</p>
+  </div>
+  <div class="faq">
+    <strong>Is a QR code provided?</strong>
+    <p>Yes. A QR code is provided with each published profile. You can download and share it. Anyone scanning the code can open your profile directly.</p>
+    <p lang="ml"><strong>QR കോഡ് ലഭിക്കുമോ?</strong></p>
+    <p lang="ml">ഉണ്ട്. ഓരോ പ്രസിദ്ധീകരിച്ച പ്രൊഫൈലിനൊപ്പവും QR കോഡ് ലഭിക്കും. അത് ഡൗൺലോഡ് ചെയ്ത് പങ്കുവെക്കാം. കോഡ് സ്കാൻ ചെയ്യുന്നവർക്ക് നിങ്ങളുടെ പ്രൊഫൈൽ നേരിട്ട് തുറക്കാനാകും.</p>
   </div>
   <div class="faq">
     <strong>What does the Profile cost?</strong>
@@ -192,9 +204,21 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   </div>
   <div class="faq">
     <strong>When am I eligible for a refund?</strong>
-    <p>Before your profile is submitted for approval, a full refund applies. From submission for approval until seven days after submission, a 60% refund applies. After you approve the profile, or after the seven-day period ends, no refund applies. Full details are on the <a href="{{ route('legal.refund') }}">Refund and Cancellation Policy</a> page.</p>
+    <p>A refund can be requested only before your profile is published. The request must reach Jannayaks within seven days from the date your completed profile is made available in your dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date. After seven days, no refund is permitted, subject to mandatory law. The seven days only decide when refund eligibility ends; your profile is published only after you approve it. If Jannayaks rejects an application before publication, the full amount paid, including applicable taxes, is refunded. Approved refunds are processed within 14 days. Annual renewal fees are not refundable.</p>
     <p lang="ml"><strong>എപ്പോഴാണ് റീഫണ്ടിന് അർഹതയുള്ളത്?</strong></p>
-    <p lang="ml">പ്രൊഫൈൽ അംഗീകാരത്തിനായി സമർപ്പിക്കുന്നതിന് മുമ്പാണ് മുഴുവൻ റീഫണ്ടും. അംഗീകാരത്തിനായി സമർപ്പണം മുതൽ സമർപ്പണത്തിനുശേഷമുള്ള ഏഴു ദിവസം വരെ 60% റീഫണ്ട് ബാധകമാണ്. നിങ്ങൾ പ്രൊഫൈൽ അംഗീകരിച്ചതിനുശേഷമോ ഏഴു ദിവസത്തെ കാലയളവ് കഴിഞ്ഞുമോ റീഫണ്ട് ബാധകമല്ല. വിശദവിവരങ്ങൾ റീഫണ്ട് & റദ്ദാക്കൽ നയ പേജിൽ ലഭ്യമാണ്.</p>
+    <p lang="ml">നിങ്ങളുടെ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് മാത്രമേ Refund ആവശ്യപ്പെടാനാകൂ. പൂർത്തിയായ പ്രൊഫൈൽ നിങ്ങളുടെ Dashboard-ൽ ലഭ്യമാക്കിയ തീയതി മുതൽ ഏഴ് ദിവസത്തിനുള്ളിൽ അഭ്യർത്ഥന Jannayaks-ൽ ലഭിച്ചിരിക്കണം. Email അല്ലെങ്കിൽ WhatsApp വഴി അറിയിപ്പും അയയ്ക്കും; എങ്കിലും ഏഴ് ദിവസം കണക്കാക്കുന്നത് Dashboard-ൽ ലഭ്യമാക്കിയ തീയതി മുതലാണ്. ഏഴ് ദിവസത്തിനുശേഷം, ബാധകമായ നിയമപ്രകാരം ഒഴിവാക്കാനാവാത്ത അവകാശങ്ങൾ ഒഴികെ, Refund അനുവദിക്കില്ല. ഏഴ് ദിവസത്തെ കാലയളവ് Refund അർഹത എപ്പോൾ അവസാനിക്കുന്നു എന്ന് മാത്രമാണ് നിശ്ചയിക്കുന്നത്; നിങ്ങൾ അംഗീകരിച്ചതിനുശേഷം മാത്രമേ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കൂ. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് Jannayaks ഒരു അപേക്ഷ നിരസിച്ചാൽ, ബാധകമായ നികുതികൾ ഉൾപ്പെടെ അടച്ച മുഴുവൻ തുകയും Refund ചെയ്യും. അംഗീകരിച്ച Refund-കൾ 14 ദിവസത്തിനുള്ളിൽ പ്രോസസ്സ് ചെയ്യും. വാർഷിക Renewal ഫീസ് Refund ചെയ്യുന്നതല്ല.</p>
+  </div>
+  <div class="faq">
+    <strong>What if I do not pay the annual renewal?</strong>
+    <p>If the annual hosting renewal fee is not paid by its due date, your profile is taken down seven days after the due date. We keep your profile data for one year after the takedown, and during that year you can restore the profile by paying the renewal fee. After that year, the data may be permanently deleted, subject to legal retention requirements. Renewal fees pay for hosting and infrastructure and are not refundable.</p>
+    <p lang="ml"><strong>വാർഷിക പുതുക്കൽ ഫീസ് അടയ്ക്കാതിരുന്നാൽ എന്തുചെയ്യും?</strong></p>
+    <p lang="ml">വാർഷിക Hosting Renewal ഫീസ് അടയ്ക്കേണ്ട തീയതിക്കകം അടച്ചില്ലെങ്കിൽ, ആ തീയതി കഴിഞ്ഞ് ഏഴ് ദിവസത്തിനുശേഷം നിങ്ങളുടെ പ്രൊഫൈൽ Take Down ചെയ്യും. Take Down ചെയ്തതിന് ശേഷം ഒരു വർഷം പ്രൊഫൈൽ വിവരങ്ങൾ ഞങ്ങൾ സൂക്ഷിക്കും; ഈ കാലയളവിൽ Renewal ഫീസ് അടച്ച് പ്രൊഫൈൽ പുനഃസ്ഥാപിക്കാം. ഒരു വർഷത്തിനുശേഷം, നിയമപരമായ സൂക്ഷിക്കൽ ബാധ്യതകൾക്ക് വിധേയമായി, വിവരങ്ങൾ സ്ഥിരമായി മായ്ക്കപ്പെട്ടേക്കാം. Renewal ഫീസ് Hosting, Infrastructure ചെലവുകൾക്കുള്ളതാണ്; അത് Refund ചെയ്യുന്നതല്ല.</p>
+  </div>
+  <div class="faq">
+    <strong>What if I do not approve my profile?</strong>
+    <p>If you do not approve the completed profile or request corrections within 30 days from the date it is made available in your dashboard, the application is treated as lapsed and the profile is not published.</p>
+    <p lang="ml"><strong>എന്റെ പ്രൊഫൈൽ ഞാൻ അംഗീകരിക്കാതിരുന്നാൽ എന്തുചെയ്യും?</strong></p>
+    <p lang="ml">പൂർത്തിയായ പ്രൊഫൈൽ നിങ്ങളുടെ Dashboard-ൽ ലഭ്യമാക്കിയ തീയതി മുതൽ 30 ദിവസത്തിനുള്ളിൽ നിങ്ങൾ അത് അംഗീകരിക്കുകയോ തിരുത്തലുകൾ ആവശ്യപ്പെടുകയോ ചെയ്തില്ലെങ്കിൽ, അപേക്ഷ ലാപ്സ് ആയതായി കണക്കാക്കുകയും പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കാതിരിക്കുകയും ചെയ്യും.</p>
   </div>
   <div class="faq">
     <strong>Can I recommend someone else?</strong>
@@ -232,14 +256,8 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   </div>
   <div class="faq">
     <strong>How is my personal profile URL created?</strong>
-    <p>
-      Your preferred name is used to create your personalised Jannayaks profile URL, subject to availability and URL formatting requirements.
-      For example:
-      https://jannayaks.in/arun.kumar
-      or https://jannayaks.in/arun.kumar12
-      A short number is added only if the name-based address is already taken.
-      Your profile address remains permanent while your annual hosting renewal is active.
-    </p>
+    <p>Yes. Every published profile has its own personal URL. You can share this address with others just like the address of a personal website. For example: jannayaks.in/arun.kumar or, if that name-based address is already taken, jannayaks.in/arun.kumar12. The profile remains accessible while your membership is active and the profile continues to be published on Jannayaks.</p>
+    <p lang="ml">ഉണ്ട്. പ്രസിദ്ധീകരിക്കുന്ന ഓരോ പ്രൊഫൈലിനും സ്വന്തമായൊരു വ്യക്തിഗത URL ഉണ്ടായിരിക്കും. ഒരു വ്യക്തിഗത വെബ്‌സൈറ്റിന്റെ വിലാസം പോലെ ഈ ലിങ്ക് മറ്റുള്ളവരുമായി പങ്കുവെക്കാം. അംഗത്വം സജീവമായിരിക്കുകയും പ്രൊഫൈൽ Jannayaks-ൽ പ്രസിദ്ധീകരിച്ച നിലയിൽ തുടരുകയും ചെയ്യുന്നിടത്തോളം പ്രൊഫൈൽ ലഭ്യമായിരിക്കും.</p>
   </div>
   <div class="faq">
     <strong>Can I change my profile URL after publication?</strong>

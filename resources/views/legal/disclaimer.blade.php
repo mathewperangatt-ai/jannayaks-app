@@ -7,25 +7,43 @@
 @section('legal_intro', 'Information on Jannayaks — how profiles are prepared, what to check before you rely on them, and who is responsible for their accuracy.')
 
 @section('legal_body')
-<h2>Information on Jannayaks</h2>
-<p>Jannayaks profiles are prepared from information and material supplied directly by the profile owner. Our editorial team, with the help of artificial intelligence, edits and reviews each profile before publication. We check profiles for editorial quality and suitability, but we do not independently verify every statement in them.</p>
+<h2>English</h2>
 
-<h2>Please check before you rely</h2>
-<p>If you plan to contact, hire, donate to, or do business with anyone listed on Jannayaks, please check the facts yourself first. A profile is an editorial presentation of information supplied by the individual. It is not a certificate, recommendation or endorsement.</p>
+<h3>Information on Jannayaks</h3>
+<p>Jannayaks profiles are prepared from information and material supplied by the profile owner or applicant. Artificial intelligence tools assist in preparing and editing profiles. Human editors review the content before it is presented for approval and publication.</p>
+<p>The editorial review is intended to improve language, clarity, consistency, presentation and suitability. It does not mean that every statement, date, qualification, achievement, claim or affiliation has been independently verified.</p>
 
-<h2>Responsibility</h2>
-<p>Each profile owner is responsible for the accuracy of the information they provide. Jannayaks is not a party to any dealings between users and is not responsible for them. If you believe a profile contains an error or a false statement, please tell us through the <a href="{{ route('legal.grievance') }}">Grievance Redressal page</a>.</p>
+<h3>Editorial review is not certification or endorsement</h3>
+<p>Editorial review and publication do not constitute independent verification, certification, recommendation or endorsement by Jannayaks of the profile owner's qualifications, achievements, statements or affiliations.</p>
+<p>A Jannayaks profile is an editorial presentation of information supplied by the individual. It is not an official certificate, professional licence, award, recommendation or guarantee.</p>
 
-<hr style="border:0;border-top:1.5px solid var(--border);margin:28px 0">
+<h3>Please check before relying on information</h3>
+<p>If you plan to contact, hire, donate to, enter into a business arrangement with, or otherwise rely on information about a person listed on Jannayaks, you should independently check the relevant information and satisfy yourself before proceeding.</p>
 
-<h2>Jannayaks-ലെ വിവരങ്ങളെക്കുറിച്ച്</h2>
-<p>Jannayaks-ലെ പ്രൊഫൈലുകൾ തയ്യാറാക്കുന്നത് അതത് വ്യക്തികൾ നേരിട്ട് നൽകുന്ന വിവരങ്ങളുടെയും രേഖകളുടെയും അടിസ്ഥാനത്തിലാണ്. ഞങ്ങളുടെ Editorial Team, Artificial Intelligence (AI) യുടെ സഹായത്തോടെ ഓരോ പ്രൊഫൈലും എഡിറ്റ് ചെയ്ത് പ്രസിദ്ധീകരണത്തിന് മുമ്പ് പരിശോധിക്കുന്നു. ഭാഷ, വ്യക്തത, അവതരണരീതി, പ്രസിദ്ധീകരണത്തിനുള്ള അനുയോജ്യത എന്നിവയാണ് ഈ പരിശോധനയിൽ പ്രധാനമായും പരിഗണിക്കുന്നത്. എന്നാൽ പ്രൊഫൈലിൽ ഉൾപ്പെടുത്തിയിട്ടുള്ള എല്ലാ വസ്തുതകളും ഞങ്ങൾ സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല.</p>
+<h3>Responsibility</h3>
+<p>Each profile owner or applicant is responsible for the accuracy and authority of the information and material they submit. Jannayaks may review, edit and publish material in accordance with its editorial process, but does not independently verify every statement.</p>
+<p>Jannayaks is not a party to private dealings between visitors and profile owners. Nothing in this Disclaimer excludes responsibilities that cannot lawfully be excluded.</p>
+<p>If you believe a profile contains an error, false statement, unauthorised material or other concern, please contact us through the Grievance Redressal page.</p>
 
-<h2>വിവരങ്ങൾ ആശ്രയിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുക</h2>
-<p>Jannayaks-ൽ പരിചയപ്പെടുത്തിയിട്ടുള്ള ആരെയെങ്കിലും ബന്ധപ്പെടുന്നതിനോ, ജോലി നൽകുന്നതിനോ, സംഭാവന നൽകുന്നതിനോ, അവരുമായി ഏതെങ്കിലും തരത്തിലുള്ള ബിസിനസ് അല്ലെങ്കിൽ മറ്റ് ഇടപാടുകളിൽ ഏർപ്പെടുന്നതിനോ മുമ്പ് ബന്ധപ്പെട്ട വിവരങ്ങളുടെ കൃത്യത നിങ്ങൾ സ്വയം പരിശോധിക്കേണ്ടതാണ്.</p>
-<p>ഒരു പ്രൊഫൈൽ വ്യക്തി നൽകിയ വിവരങ്ങളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയ എഡിറ്റോറിയൽ അവതരണമാണ്. അത് ഒരു സാക്ഷ്യപത്രമോ ശുപാർശയോ ഔദ്യോഗിക അംഗീകാരമോ അല്ല.</p>
+<p>These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.</p>
 
-<h2>ഉത്തരവാദിത്തം</h2>
-<p>ഓരോ പ്രൊഫൈലിലും നൽകുന്ന വിവരങ്ങളുടെ കൃത്യത ഉറപ്പുവരുത്തേണ്ടത് അതത് പ്രൊഫൈൽ ഉടമയുടെ ഉത്തരവാദിത്തമാണ്. Jannayaks ഉപയോക്താക്കൾ തമ്മിലുള്ള ഇടപാടുകളിൽ കക്ഷിയല്ല. അത്തരം ഇടപാടുകളിൽ നിന്നുണ്ടാകുന്ന കാര്യങ്ങളുടെ ഉത്തരവാദിത്തവും Jannayaks ഏറ്റെടുക്കുന്നില്ല.</p>
-<p>ഒരു പ്രൊഫൈലിൽ തെറ്റായ വിവരങ്ങളോ വസ്തുതാപരമായ പിശകുകളോ ഉള്ളതായി ശ്രദ്ധയിൽപ്പെട്ടാൽ, ഞങ്ങളുടെ <a href="{{ route('legal.grievance') }}">Grievance Redressal പേജ്</a> വഴി അറിയിക്കാവുന്നതാണ്.</p>
+<h2 lang="ml">മലയാളം</h2>
+
+<h3 lang="ml">Jannayaks-ലെ വിവരങ്ങളെക്കുറിച്ച്</h3>
+<p lang="ml">Jannayaks പ്രൊഫൈലുകൾ തയ്യാറാക്കുന്നത് പ്രൊഫൈൽ ഉടമയോ അപേക്ഷകനോ നൽകുന്ന വിവരങ്ങളുടെയും രേഖകളുടെയും അടിസ്ഥാനത്തിലാണ്. പ്രൊഫൈലുകൾ തയ്യാറാക്കുന്നതിനും എഡിറ്റ് ചെയ്യുന്നതിനും Artificial Intelligence (AI) ഉപകരണങ്ങൾ സഹായിക്കുന്നു. അംഗീകാരത്തിനും പ്രസിദ്ധീകരണത്തിനുമായി നൽകുന്നതിന് മുമ്പ് Human Editors ഉള്ളടക്കം പരിശോധിക്കുന്നു.</p>
+<p lang="ml">ഭാഷ, വ്യക്തത, ഏകീകരണം, അവതരണം, പ്രസിദ്ധീകരണത്തിനുള്ള അനുയോജ്യത എന്നിവ മെച്ചപ്പെടുത്തുകയാണ് എഡിറ്റോറിയൽ പരിശോധനയുടെ ലക്ഷ്യം. പ്രൊഫൈലിലെ എല്ലാ പ്രസ്താവനകളും തീയതികളും യോഗ്യതകളും നേട്ടങ്ങളും അവകാശവാദങ്ങളും ബന്ധങ്ങളും സ്വതന്ത്രമായി സ്ഥിരീകരിച്ചുവെന്ന് ഇതിന് അർത്ഥമില്ല.</p>
+
+<h3 lang="ml">എഡിറ്റോറിയൽ പരിശോധന സാക്ഷ്യപ്പെടുത്തലോ അംഗീകാരമോ അല്ല</h3>
+<p lang="ml">എഡിറ്റോറിയൽ പരിശോധനയും പ്രസിദ്ധീകരണവും പ്രൊഫൈൽ ഉടമയുടെ യോഗ്യതകൾ, നേട്ടങ്ങൾ, പ്രസ്താവനകൾ, ബന്ധങ്ങൾ എന്നിവ Jannayaks സ്വതന്ത്രമായി സ്ഥിരീകരിച്ചതോ സാക്ഷ്യപ്പെടുത്തിയതോ ശുപാർശ ചെയ്തതോ അംഗീകരിച്ചതോ ആണെന്ന് അർത്ഥമാക്കുന്നില്ല.</p>
+<p lang="ml">ഒരു വ്യക്തി നൽകിയ വിവരങ്ങളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയ എഡിറ്റോറിയൽ അവതരണമാണ് Jannayaks പ്രൊഫൈൽ. അത് ഔദ്യോഗിക സർട്ടിഫിക്കറ്റോ Professional Licence-ഓ Award-ഓ ശുപാർശയോ ഉറപ്പോ അല്ല.</p>
+
+<h3 lang="ml">വിവരങ്ങൾ ആശ്രയിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുക</h3>
+<p lang="ml">Jannayaks-ൽ പരിചയപ്പെടുത്തിയിട്ടുള്ള ഒരാളെ ബന്ധപ്പെടാനോ ജോലി നൽകാനോ സംഭാവന നൽകാനോ ബിസിനസ് ഇടപാടിൽ ഏർപ്പെടാനോ മറ്റേതെങ്കിലും ആവശ്യത്തിന് ആ വ്യക്തിയെക്കുറിച്ചുള്ള വിവരങ്ങൾ ആശ്രയിക്കാനോ ഉദ്ദേശിക്കുന്നുവെങ്കിൽ, ബന്ധപ്പെട്ട വിവരങ്ങൾ നിങ്ങൾ സ്വതന്ത്രമായി പരിശോധിച്ച് ഉറപ്പുവരുത്തണം.</p>
+
+<h3 lang="ml">ഉത്തരവാദിത്തം</h3>
+<p lang="ml">ഓരോ പ്രൊഫൈൽ ഉടമയോ അപേക്ഷകനോ സമർപ്പിക്കുന്ന വിവരങ്ങളുടെയും രേഖകളുടെയും കൃത്യതയ്ക്കും അവ നൽകാനുള്ള അധികാരത്തിനും ഉത്തരവാദിയാണ്. Jannayaks അതിന്റെ എഡിറ്റോറിയൽ നടപടിക്രമം അനുസരിച്ച് ഉള്ളടക്കം പരിശോധിക്കുകയും എഡിറ്റ് ചെയ്യുകയും പ്രസിദ്ധീകരിക്കുകയും ചെയ്യാം. എന്നാൽ ഓരോ പ്രസ്താവനയും സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല.</p>
+<p lang="ml">പ്രൊഫൈൽ സന്ദർശകരും പ്രൊഫൈൽ ഉടമകളും തമ്മിലുള്ള സ്വകാര്യ ഇടപാടുകളിൽ Jannayaks കക്ഷിയല്ല. നിയമപ്രകാരം ഒഴിവാക്കാനാവാത്ത ഉത്തരവാദിത്തങ്ങളെ ഈ Disclaimer ഒഴിവാക്കുന്നില്ല.</p>
+<p lang="ml">ഒരു പ്രൊഫൈലിൽ തെറ്റോ വ്യാജ പ്രസ്താവനയോ അനുമതിയില്ലാത്ത ഉള്ളടക്കമോ മറ്റേതെങ്കിലും പ്രശ്നമോ ഉണ്ടെന്ന് കരുതുന്നുവെങ്കിൽ Grievance Redressal പേജ് വഴി ഞങ്ങളെ ബന്ധപ്പെടുക.</p>
+
+<p lang="ml">ഈ പേജുകൾ ഇംഗ്ലീഷിലും മലയാളത്തിലും ലഭ്യമാണ്. രണ്ട് പതിപ്പുകൾക്കിടയിൽ എന്തെങ്കിലും വ്യത്യാസമുണ്ടെങ്കിൽ ഇംഗ്ലീഷ് പതിപ്പിനായിരിക്കും പ്രാബല്യം.</p>
 @endsection

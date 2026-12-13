@@ -352,8 +352,8 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 <!-- HERO -->
 <section class="hero">
   <div class="hero-main-heading">
-    <h1 class="hero-en-primary">A Digital Gallery of Remarkable Personalities Across All Fields and Around the World.</h1>
-    <p class="hero-ml-secondary" lang="ml">ലോകമെമ്പാടുമുള്ള വിവിധ മേഖലകളിലെ ശ്രദ്ധേയ വ്യക്തിത്വങ്ങളുടെ ഡിജിറ്റൽ ഗാലറി.</p>
+    <h1 class="hero-en-primary">A Digital Gallery of Notable Malayalees Across All Fields, Worldwide.</h1>
+    <p class="hero-ml-secondary" lang="ml">ലോകമെമ്പാടുമുള്ള വിവിധ മേഖലകളിൽ ശ്രദ്ധേയരായ മലയാളികളുടെ ഡിജിറ്റൽ ഗാലറി.</p>
   </div>
   <div class="hero-ctas">
     <a class="hero-cta hero-cta-primary" href="{{ route('apply') }}">Create Your Profile
@@ -497,11 +497,13 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 <!-- URL NAMING -->
 <section class="url-section">
   <div class="url-box">
-    <div class="url-title">Your Personal Profile URL</div>
-    <span class="url-title-ml">നിങ്ങളുടെ വ്യക്തിഗത പ്രൊഫൈൽ വിലാസം</span>
+    <div class="url-title">Your Personal Profile, URL and QR Code</div>
+    <span class="url-title-ml">നിങ്ങളുടെ വ്യക്തിഗത പ്രൊഫൈൽ, URL, QR കോഡ്</span>
     <div class="url-note">
       Your preferred name is used to create your personalised Jannayaks profile URL, subject to availability and URL formatting requirements. A short number is added only when that address is already taken. The address stays permanent; public hosting follows an active membership.
       <span class="url-note-ml">നിങ്ങൾ നൽകുന്ന ഇഷ്ടപ്പെട്ട പേര്, ലഭ്യതയ്ക്കും URL ഫോർമാറ്റിനും വിധേയമായി, നിങ്ങളുടെ വ്യക്തിഗത Jannayaks പ്രൊഫൈൽ ലിങ്ക് സൃഷ്ടിക്കാൻ ഉപയോഗിക്കുന്നു. ആ വിലാസം മറ്റൊരാൾക്കുള്ളതാണെങ്കിൽ മാത്രം ഒരു ചെറിയ സംഖ്യ ചേർക്കും. വിലാസം സ്ഥിരമായിരിക്കും; പൊതു ഹോസ്റ്റിംഗ് സജീവ അംഗത്വത്തെ ആശ്രയിച്ചിരിക്കും.</span>
+      Every published Jannayaks Profile also comes with its own downloadable QR code. You can download and share this QR code with family, friends, colleagues and others, so they can access your profile simply by scanning it.
+      <span class="url-note-ml" lang="ml">പ്രസിദ്ധീകരിക്കുന്ന ഓരോ Jannayaks പ്രൊഫൈലിനും സ്വന്തമായ ഡൗൺലോഡ് ചെയ്യാവുന്ന QR കോഡും ഉണ്ടായിരിക്കും. ഈ QR കോഡ് ഡൗൺലോഡ് ചെയ്ത് കുടുംബാംഗങ്ങൾക്കും സുഹൃത്തുക്കൾക്കും സഹപ്രവർത്തകർക്കും മറ്റുള്ളവർക്കും പങ്കുവെക്കാം. അവർക്ക് QR കോഡ് സ്കാൻ ചെയ്ത് നിങ്ങളുടെ പ്രൊഫൈൽ എളുപ്പത്തിൽ സന്ദർശിക്കാം.</span>
     </div>
     <div class="url-examples">
       <div class="url-example">
