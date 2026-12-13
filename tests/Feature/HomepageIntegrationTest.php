@@ -66,8 +66,8 @@ class HomepageIntegrationTest extends TestCase
         $search = strpos($html, 'id="search"');
         $this->assertNotFalse($englishHeading);
         $this->assertNotFalse($malayalamSubtitle);
-        $response->assertSee('<h1 class="hero-en-primary">A Digital Gallery of Remarkable Personalities Across All Fields and Around the World.</h1>', false);
-        $response->assertSee('ലോകമെമ്പാടുമുള്ള വിവിധ മേഖലകളിലെ ശ്രദ്ധേയ വ്യക്തിത്വങ്ങളുടെ ഡിജിറ്റൽ ഗാലറി.', false);
+        $response->assertSee('<h1 class="hero-en-primary">A Digital Gallery of Notable Malayalees Across All Fields, Worldwide.</h1>', false);
+        $response->assertSee('ലോകമെമ്പാടുമുള്ള വിവിധ മേഖലകളിൽ ശ്രദ്ധേയരായ മലയാളികളുടെ ഡിജിറ്റൽ ഗാലറി.', false);
         // The hero artwork is unchanged.
         $response->assertSee('images/jannayaks-hero-2-source.jpeg', false);
         $this->assertNotFalse($primaryCta);
@@ -295,7 +295,8 @@ class HomepageIntegrationTest extends TestCase
         // In Memoriam links are removed from public navigation.
         $response->assertDontSee('/in-memoriam', false);
         $response->assertSee(route('gallery.index', absolute: false), false);
-        $response->assertDontSee('QR', false);
+        // QR codes are now an approved part of the offering (explanation added).
+        $response->assertSee('QR കോഡ്', false);
         $response->assertDontSee('visiting card', false);
         $response->assertDontSee('directories', false);
         $response->assertDontSee('Directories', false);

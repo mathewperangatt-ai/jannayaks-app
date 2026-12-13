@@ -1,54 +1,55 @@
 @extends('legal.base', ['legalActive' => 'refund', 'legalEffectiveDate' => '10 November 2026'])
 
 @section('title', 'Refund and Cancellation — Jannayaks')
-@section('seoDescription', 'The refund stages for profile preparation services purchased through Jannayaks: full refund before submission for approval, 60% for up to seven days after, and how to request one.')
+@section('seoDescription', 'The Jannayaks refund policy for profile preparation services: refunds only before publication, requested within seven days of the completed profile being made available in the dashboard, processed within 14 days, and a full refund if an application is rejected before publication.')
 @section('seoCanonical', route('legal.refund'))
 @section('legal_heading', 'Refund and Cancellation Policy')
-@section('legal_intro', 'This Policy applies to payments made to Vintara Digiventures LLP for profile preparation services purchased through Jannayaks™.')
+@section('legal_intro', 'This Policy applies to payments made to Vintara Digiventures LLP for profile preparation services purchased through Jannayaks.')
 
 @section('legal_body')
-<h2>1. Scope and purchase disclosures</h2>
-<p>The service description, applicable charge, taxes, deliverables, payment stages and any service-specific conditions are displayed before payment. The checkout disclosure and the transaction confirmation form part of the purchase terms. This Policy sets out the refund stages that apply to the amount you have actually paid. It does not publish tariff amounts.</p>
+<h2>English</h2>
 
-<h2>2. Refund stages</h2>
-<p>A profile is “submitted for approval” when we make the prepared version of your profile available to you for review. A profile is “approved” when you confirm it for publication.</p>
-<table class="legal-table">
-    <thead>
-        <tr><th>Stage</th><th>Refund of the amount paid</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Before the profile is submitted for approval</td><td>Full refund</td></tr>
-        <tr><td>From submission for approval until 7 days after submission</td><td>60% refund</td></tr>
-        <tr><td>After you approve the profile, or after the 7-day period ends</td><td>No refund</td></tr>
-    </tbody>
-</table>
-<p>Your request must reach us within the relevant stage. If you approve the profile within the 7-day period, your right to a refund ends on approval. Approval is your confirmation that you have reviewed and accepted the profile, so please review it carefully before approving.</p>
+<h3>1. When a refund may be requested</h3>
+<p>A refund request is permitted only before publication and must reach Jannayaks within seven days from the date the completed profile is made available in the applicant's dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date.</p>
 
-<h2>3. Cases where a full refund applies</h2>
-<p>A full refund will be made where we decline your application after payment — in that case the full payment, including applicable taxes, is refunded — where we are unable to provide the service you paid for, or where a payment was debited more than once for the same transaction, was collected in error, or was received without a corresponding order being created. Send the transaction reference so that we can verify the payment.</p>
+<h3>2. After the seven-day period</h3>
+<p>After the seven-day period expires, the profile will be considered accepted for publication and no refund will be permitted, subject to mandatory rights under applicable law. The seven-day period only determines when refund eligibility ends. It does not replace the applicant's approval. A profile is published only after the applicant has confirmed approval through the approval checkbox.</p>
 
-<h2>Editorial Acceptance and Refunds</h2>
-<p>All applications to Jannayaks are subject to editorial acceptance. Jannayaks reserves the right to accept or reject an application in accordance with its editorial guidelines.</p>
-<p>Payment of the profile fee does not guarantee publication.</p>
-<p>If Jannayaks rejects an application before publication, the full amount paid, including applicable taxes, will be refunded to the original payment method.</p>
-<p><strong>Editorial Acceptance-ഉം Refund-ഉം</strong></p>
-<p>Jannayaks-ലേക്കുള്ള എല്ലാ അപേക്ഷകളും Editorial Acceptance-ന് വിധേയമാണ്. Editorial Guidelines അനുസരിച്ച് അപേക്ഷ സ്വീകരിക്കാനോ നിരസിക്കാനോ Jannayaks-ന് അധികാരമുണ്ട്.</p>
-<p>Profile Fee അടയ്ക്കുന്നത് പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കപ്പെടുമെന്ന ഉറപ്പല്ല.</p>
-<p>പ്രസിദ്ധീകരണത്തിന് മുമ്പ് Jannayaks ഒരു അപേക്ഷ നിരസിക്കുകയാണെങ്കിൽ, ബാധകമായ നികുതികൾ ഉൾപ്പെടെ അടച്ച മുഴുവൻ തുകയും യഥാർത്ഥ Payment Method-ലേക്ക് Refund ചെയ്യുന്നതാണ്.</p>
+<h3>3. Rejection by Jannayaks</h3>
+<p>If Jannayaks rejects an application before publication, the full amount paid, including applicable taxes, will be refunded.</p>
 
-<h2>4. Cancellation requests</h2>
-<p>To cancel, email <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a> from your registered email address, quoting your application or transaction reference. We may ask for reasonable information to verify the request. We will confirm the stage reached and the refund due.</p>
+<h3>4. Processing of approved refunds</h3>
+<p>Approved refunds will be processed within 14 days.</p>
 
-<h2>5. Renewals</h2>
-<p>Where an annual renewal or other continuing service is offered, its date, charge, scope and method of renewal will be disclosed before the renewal transaction, together with any refund terms that apply to it. You may decline a renewal by contacting us before it is processed. A renewal is not authorised merely because an earlier payment was made. An automatic or recurring charge will be made only where you have given a separate and clear authorisation.</p>
+<h3>5. Renewal fees</h3>
+<p>Annual hosting renewal fees are not refundable.</p>
 
-<h2>6. Refund method and timing</h2>
-<p>Approved refunds are initiated through the original payment channel, or another method permitted by the payment provider and applicable law. The time taken for funds to appear depends on the payment provider, bank, card issuer or UPI participant. We will give you a refund reference when available. We do not promise a fixed settlement period where that period is controlled by a bank or payment provider.</p>
+<h3>6. How to contact us</h3>
+<p>Send your request to <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a>. Include your name, registered email address, application reference and payment transaction reference. Do not send card numbers, PINs, passwords or OTPs.</p>
+<p>Vintara Digiventures LLP<br>3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
+<p>Nothing in this Policy limits a right or remedy that cannot lawfully be excluded under applicable Indian law.</p>
+<p>These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.</p>
 
-<h2>7. Statutory rights</h2>
-<p>Nothing in this Policy limits any refund, replacement, correction or other remedy that you are entitled to under mandatory Indian law, including consumer protection law.</p>
+<h2 lang="ml">മലയാളം</h2>
 
-<h2>8. How to contact us</h2>
-{{-- FLAG(owner-review): confirm the registered office and entity-form descriptor below for Vintara Digiventures LLP (LLP details not yet supplied). --}}
-<p>Email <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a> with your registered email address, application or order reference, payment date, transaction identifier and a short explanation. Do not email full card numbers, PINs, passwords or OTPs. Postal address: Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
+<h3 lang="ml">1. Refund ആവശ്യപ്പെടാവുന്ന സമയം</h3>
+<p lang="ml">പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് മാത്രമേ Refund ആവശ്യപ്പെടാനാകൂ. പൂർത്തിയായ പ്രൊഫൈൽ അപേക്ഷകന്റെ Dashboard-ൽ ലഭ്യമാക്കിയ തീയതി മുതൽ ഏഴ് ദിവസത്തിനുള്ളിൽ Refund അഭ്യർത്ഥന Jannayaks-ൽ ലഭിച്ചിരിക്കണം. Email അല്ലെങ്കിൽ WhatsApp വഴി അറിയിപ്പും അയയ്ക്കും; എങ്കിലും ഏഴ് ദിവസം കണക്കാക്കുന്നത് Dashboard-ൽ ലഭ്യമാക്കിയ തീയതി മുതലാണ്.</p>
+
+<h3 lang="ml">2. ഏഴ് ദിവസത്തെ കാലയളവിന് ശേഷം</h3>
+<p lang="ml">ഏഴ് ദിവസത്തെ കാലയളവ് കഴിഞ്ഞാൽ പ്രൊഫൈൽ പ്രസിദ്ധീകരണത്തിനായി അംഗീകരിച്ചതായി കണക്കാക്കും. ബാധകമായ നിയമപ്രകാരം ഒഴിവാക്കാനാവാത്ത അവകാശങ്ങൾ ഒഴികെ അതിനുശേഷം Refund അനുവദിക്കില്ല. ഏഴ് ദിവസത്തെ കാലയളവ് Refund ലഭിക്കാനുള്ള അർഹത എപ്പോൾ അവസാനിക്കുന്നു എന്ന് മാത്രമാണ് നിശ്ചയിക്കുന്നത്. അത് അപേക്ഷകന്റെ അംഗീകാരത്തിന് പകരമാകുന്നില്ല. അപേക്ഷകൻ Approval Checkbox വഴി അംഗീകാരം സ്ഥിരീകരിച്ചതിനുശേഷം മാത്രമേ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കൂ.</p>
+
+<h3 lang="ml">3. Jannayaks അപേക്ഷ നിരസിക്കുന്ന സാഹചര്യം</h3>
+<p lang="ml">പ്രസിദ്ധീകരണത്തിന് മുമ്പ് Jannayaks ഒരു അപേക്ഷ നിരസിച്ചാൽ, ബാധകമായ നികുതികൾ ഉൾപ്പെടെ അടച്ച മുഴുവൻ തുകയും Refund ചെയ്യും.</p>
+
+<h3 lang="ml">4. അംഗീകരിച്ച Refund-കളുടെ പ്രോസസ്സിംഗ്</h3>
+<p lang="ml">അംഗീകരിച്ച Refund-കൾ 14 ദിവസത്തിനുള്ളിൽ പ്രോസസ്സ് ചെയ്യും.</p>
+
+<h3 lang="ml">5. Renewal ഫീസുകൾ</h3>
+<p lang="ml">വാർഷിക Hosting Renewal ഫീസ് Refund ചെയ്യുന്നതല്ല.</p>
+
+<h3 lang="ml">6. ബന്ധപ്പെടേണ്ട വിധം</h3>
+<p lang="ml">നിങ്ങളുടെ അപേക്ഷ founder@jannayaks.in എന്ന വിലാസത്തിലേക്ക് അയയ്ക്കുക. പേര്, രജിസ്റ്റർ ചെയ്ത Email Address, Application Reference, Payment Transaction Reference എന്നിവ ഉൾപ്പെടുത്തുക. Card Number, PIN, Password, OTP എന്നിവ അയയ്ക്കരുത്.</p>
+<p lang="ml">Vintara Digiventures LLP<br>3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India.</p>
+<p lang="ml">ബാധകമായ ഇന്ത്യൻ നിയമപ്രകാരം ഒഴിവാക്കാനാവാത്ത അവകാശങ്ങളെയോ പരിഹാരങ്ങളെയോ ഈ നയം പരിമിതപ്പെടുത്തുന്നില്ല.</p>
+<p lang="ml">ഈ പേജുകൾ ഇംഗ്ലീഷിലും മലയാളത്തിലും ലഭ്യമാണ്. രണ്ട് പതിപ്പുകൾക്കിടയിൽ എന്തെങ്കിലും വ്യത്യാസമുണ്ടെങ്കിൽ ഇംഗ്ലീഷ് പതിപ്പിനായിരിക്കും പ്രാബല്യം.</p>
 @endsection

@@ -100,9 +100,9 @@ class Ga4AnalyticsTest extends TestCase
         config(['jannayaks.ga4.measurement_id' => '']);
 
         $html = $this->get(route('legal.privacy'))->assertOk()->getContent();
-        $this->assertStringContainsString('We do not use advertising cookies', $html);
-        $this->assertStringContainsString('If we later add analytics or marketing technologies', $html);
-        $this->assertStringContainsString('ask for your consent where the law requires', $html);
+        $this->assertStringContainsString('essential cookies and similar technologies', $html);
+        $this->assertStringContainsString('Third-party services used by the website may also use their own technologies', $html);
+        $this->assertStringContainsString('obtain consent where required by applicable law', $html);
         $this->assertStringNotContainsString('We do not use advertising or analytics cookies', $html);
     }
 

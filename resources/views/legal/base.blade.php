@@ -12,6 +12,9 @@
     .legal h1{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:34px;line-height:1.2;margin:0 0 6px}
     .legal-updated{font-size:12.5px;color:var(--gray);margin:0 0 16px}
     .legal h2{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:21px;line-height:1.3;margin:30px 0 10px}
+    .legal h3{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:17px;line-height:1.35;margin:22px 0 8px}
+    .legal [lang="ml"],.legal-ml{font-family:'Noto Serif Malayalam',Georgia,serif;line-height:1.95}
+    .legal h2[lang="ml"],.legal h3[lang="ml"]{font-family:'Noto Serif Malayalam',Georgia,serif;font-size:19px;line-height:1.6}
     .legal p,.legal li{font-size:15px;line-height:1.75;color:var(--charcoal)}
     .legal p{margin:0 0 14px}
     .legal ul,.legal ol{margin:0 0 16px;padding-left:22px}

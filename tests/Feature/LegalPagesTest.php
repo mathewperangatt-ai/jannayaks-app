@@ -62,51 +62,88 @@ class LegalPagesTest extends TestCase
         }
     }
 
-    public function test_terms_state_the_paused_cross_publication_position_and_trademark_status(): void
+    public function test_terms_state_the_trademark_usage_and_eligibility(): void
     {
         $this->get('/terms')
             ->assertOk()
-            ->assertSee('Jannayaks does not currently offer applicants an option to have a profile published on IconsHerald.', false)
-            ->assertSee('A trademark application has been filed and is pending. Registration has not been granted.', false)
+            ->assertSee('Jannayaks is used as a trademark of Vintara Digiventures LLP.', false)
+            ->assertDontSee('Any trademark application or registration statement must accurately reflect its actual status.', false)
             ->assertSee('You must be at least 18 years old', false)
+            ->assertDontSee('IconsHerald', false)
             ->assertDontSee('In Memoriam', false)
             ->assertDontSee('Voter ID', false);
     }
 
-    public function test_privacy_policy_names_the_fiduciary_processors_and_paused_cross_publication(): void
+    public function test_terms_carry_the_addendum_policy_statements(): void
+    {
+        $this->get('/terms')
+            ->assertOk()
+            // 30-day lapse of unapproved applications (no refund wording).
+            ->assertSee('If the applicant does not approve the completed profile or request corrections within 30 days from the date it is made available in the dashboard, the application will be treated as lapsed and the profile will not be published.', false)
+            // Renewal lapse, restoration and non-refundability.
+            ->assertSee('If the annual hosting renewal fee is not paid by its due date, the profile will be taken down seven days after the due date.', false)
+            ->assertSee('Renewal fees are used to meet hosting and infrastructure costs and are not refundable.', false)
+            // Seven-day refund window counted from the dashboard date.
+            ->assertSee('A refund request is permitted only before publication and must reach Jannayaks within seven days from the date the completed profile is made available in the applicant\'s dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date.', false)
+            // The seven days do not replace approval.
+            ->assertSee('The seven-day period only determines when refund eligibility ends. It does not replace the applicant\'s approval. A profile is published only after the applicant has confirmed approval through the approval checkbox.', false)
+            // Liability limit.
+            ->assertSee('Disclaimer and limitation of liability', false)
+            ->assertSee('To the extent permitted by law, the total liability of Vintara Digiventures LLP to you for any claim arising from the service is limited to the amount you have actually paid to Jannayaks.', false)
+            // English version prevails.
+            ->assertSee('These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.', false)
+            ->assertSee('ഈ പേജുകൾ ഇംഗ്ലീഷിലും മലയാളത്തിലും ലഭ്യമാണ്. രണ്ട് പതിപ്പുകൾക്കിടയിൽ എന്തെങ്കിലും വ്യത്യാസമുണ്ടെങ്കിൽ ഇംഗ്ലീഷ് പതിപ്പിനായിരിക്കും പ്രാബല്യം.', false)
+            // No staged-refund or typo wording remains.
+            ->assertDontSee('അംഗീകരിച്ച Refund-ുകൾ', false)
+            ->assertDontSee('60%', false);
+    }
+
+    public function test_privacy_policy_names_the_fiduciary_processors_and_carries_both_languages(): void
     {
         $this->get('/privacy')
             ->assertOk()
             ->assertSee('Digital Personal Data Protection Act, 2023', false)
             ->assertSee('Data Fiduciary', false)
+            ->assertSee('Vintara Digiventures LLP', false)
             ->assertSee('Railway', false)
             ->assertSee('Cloudflare', false)
             ->assertSee('Razorpay', false)
-            ->assertSee('Google Translate', false)
-            ->assertSee('Jannayaks does not currently offer applicants an option to have profiles cross-published on IconsHerald.', false)
-            ->assertSee('kept for at least six months after publication', false)
-            ->assertSee('Grievance Officer, Vintara Digiventures LLP (Proprietor)', false)
+            ->assertSee('We do not sell personal data to data brokers.', false)
+            ->assertSee('Telephone and WhatsApp contact details are not displayed publicly', false)
+            ->assertSee('Profiles taken down for non-payment of renewal are retained for one year after takedown and may then be permanently deleted, subject to legal retention requirements.', false)
+            ->assertSee('This Privacy Policy is provided in English and Malayalam. Both versions are intended to communicate the same policy. If there is any difference between the two versions, the English version prevails.', false)
+            ->assertSee('മലയാളം', false)
+            ->assertDontSee('IconsHerald', false)
+            ->assertDontSee('LLP (Proprietor)', false)
+            ->assertDontSee('kept for at least six months after publication', false)
             ->assertDontSee('Voter ID', false);
     }
 
-    public function test_refund_page_states_the_three_refund_stages(): void
+    public function test_refund_page_states_the_refund_policy(): void
     {
         $this->get('/refund-policy')
             ->assertOk()
-            ->assertSee('Before the profile is submitted for approval', false)
-            ->assertSee('Full refund', false)
-            ->assertSee('From submission for approval until 7 days after submission', false)
-            ->assertSee('60% refund', false)
-            ->assertSee('After you approve the profile, or after the 7-day period ends', false)
-            ->assertSee('No refund', false);
+            ->assertSee('A refund request is permitted only before publication and must reach Jannayaks within seven days from the date the completed profile is made available in the applicant\'s dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date.', false)
+            ->assertSee('The seven-day period only determines when refund eligibility ends. It does not replace the applicant\'s approval. A profile is published only after the applicant has confirmed approval through the approval checkbox.', false)
+            ->assertSee('Annual hosting renewal fees are not refundable.', false)
+            ->assertSee('Renewal fees', false)
+            ->assertSee('within 14 days', false)
+            ->assertSee('the full amount paid, including applicable taxes, will be refunded.', false)
+            ->assertSee('These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.', false)
+            ->assertDontSee('60%', false)
+            ->assertDontSee('From submission for approval until 7 days after submission', false);
     }
 
     public function test_grievance_page_names_the_designated_grievance_officer(): void
     {
         $this->get('/grievance')
             ->assertOk()
-            ->assertSee('<strong>Designated Grievance Officer:</strong> Grievance Officer, Vintara Digiventures LLP (Proprietor).', false)
-            ->assertSee('Grievance / Profile Complaint', false);
+            ->assertSee('Designated Grievance Officer:', false)
+            ->assertSee('Mathew Varghese Perangatt', false)
+            ->assertSee('9495949399', false)
+            ->assertSee('Grievance / Profile Complaint', false)
+            ->assertSee('These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.', false)
+            ->assertDontSee('LLP (Proprietor)', false);
     }
 
     public function test_disclaimer_carries_the_bilingual_editorial_disclosure(): void
@@ -114,11 +151,12 @@ class LegalPagesTest extends TestCase
         $this->get('/disclaimer')
             ->assertOk()
             ->assertSee('Information on Jannayaks', false)
-            ->assertSee('It is not a certificate, recommendation or endorsement.', false)
-            ->assertSee('we do not independently verify every statement in them', false)
+            ->assertSee('It is not an official certificate, professional licence, award, recommendation or guarantee.', false)
+            ->assertSee('does not independently verify every statement', false)
             ->assertSee('Grievance Redressal page', false)
             ->assertSee('Jannayaks-ലെ വിവരങ്ങളെക്കുറിച്ച്', false)
-            ->assertSee('അത് ഒരു സാക്ഷ്യപത്രമോ ശുപാർശയോ ഔദ്യോഗിക അംഗീകാരമോ അല്ല.', false);
+            ->assertSee('അത് ഔദ്യോഗിക സർട്ടിഫിക്കറ്റോ Professional Licence-ഓ Award-ഓ ശുപാർശയോ ഉറപ്പോ അല്ല.', false)
+            ->assertSee('These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.', false);
     }
 
     public function test_homepage_carries_the_compact_editorial_disclosure_with_disclaimer_link(): void
