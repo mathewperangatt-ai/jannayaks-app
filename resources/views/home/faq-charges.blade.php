@@ -130,6 +130,12 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   <h2>Frequently asked questions</h2>
 
   <div class="faq">
+    <strong>What is the advantage of having a Jannayaks Profile instead of a separate website?</strong>
+    <p>A Jannayaks Profile gives you a dedicated online presence within a larger digital gallery. It brings together your personal background, journey, achievements, contributions and photographs in one professionally presented profile, with its own web address that you can share.</p>
+    <p>Instead of spending on designing, developing, hosting and maintaining a separate website, you can have your profile on an established platform. Jannayaks takes care of the platform, presentation, hosting and maintenance, allowing you to focus on what matters — your journey and achievements.</p>
+  </div>
+
+  <div class="faq">
     <strong>Who can apply?</strong>
     <p>Jannayaks accepts profile submissions directly from individuals. You must be at least 18 years old and able to enter into a binding contract under Indian law.</p>
     <p lang="ml"><strong>ആർക്കാണ് അപേക്ഷിക്കാൻ കഴിയുക?</strong></p>
