@@ -347,13 +347,15 @@ return [
     ],
 
     'image_enhancement' => [
-            // KILL SWITCH — disabled by default. When false: no candidate is
-            // created, no job is dispatched, uploads/approval/publication are
-            // completely unaffected. Enable only after output-quality review.
-            // NULL (env unset) means "follow payments.testing_mode" — during
-            // the temporary testing period the feature is on so testers can
-            // exercise the full workflow, and it auto-disables when testing
-            // mode ends. An explicit env value always wins.
+            // SUSPENDED — AI photo enhancement does not run. When the resolved
+            // value is not explicitly true: no candidate is created, no job is
+            // dispatched, uploads/approval/publication are completely
+            // unaffected. To re-enable after an output-quality review, set
+            // JANNAYAKS_AI_ENHANCEMENT_ENABLED=true explicitly.
+            // IMPORTANT: an unset env value now resolves to SUSPENDED (false).
+            // The former behaviour — unset follows payments.testing_mode — has
+            // been deliberately severed so that enabling payments testing mode
+            // can never activate AI photo enhancement.
             'enabled' => env('JANNAYAKS_AI_ENHANCEMENT_ENABLED'),
             // Independent from the editorial provider selection.
             'provider' => env('JANNAYAKS_AI_IMAGE_PROVIDER', 'fake'), // fake | openai

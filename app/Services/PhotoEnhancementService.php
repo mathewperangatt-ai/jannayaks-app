@@ -37,15 +37,20 @@ class PhotoEnhancementService
 
     public function enabled(): bool
     {
-        // Explicit kill switch (env value / runtime Config::set) always wins.
-        // When unset (null), enhancement follows the TEMPORARY testing mode so
-        // testers can exercise the complete workflow — and it auto-disables
-        // when testing mode ends.
+        // SUSPENDED: AI photo enhancement is suspended at the service level.
+        // It runs only when explicitly re-enabled via
+        // JANNAYAKS_AI_ENHANCEMENT_ENABLED=true — never implicitly.
+        // The former fallback (unset/null follows the TEMPORARY payments
+        // testing mode) is deliberately severed: enabling payments testing
+        // mode can no longer activate AI photo enhancement, so ordinary
+        // application requests and uploads cannot invoke enhancement, and no
+        // new enhancement runs are queued. Existing photos, the original
+        // upload pipeline and ordinary image processing are unaffected.
         $configured = config('jannayaks.ai.image_enhancement.enabled');
 
         return $configured !== null
             ? (bool) $configured
-            : ApplicationPaymentStateService::testingModeActive();
+            : false;
     }
 
     public function client(): PhotoEnhancementClient

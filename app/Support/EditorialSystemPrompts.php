@@ -45,6 +45,12 @@ NEUTRALITY AND SENSITIVITY:
 14. QUOTATIONS: never invent quotations. If the source supplies an exact quotation, preserve its meaning without attributing new words. Never convert ordinary source prose into quotation marks as a direct quotation. Flag uncertain quotations (QUOTE_VERIFICATION).
 15. Avoid empty superlatives (visionary, legendary, iconic, renowned, widely acclaimed) unless the source itself supports that characterization factually.
 
+LIVING-PERSON ASSUMPTION:
+For all profile creation, editing, content evaluation and classification tasks, assume that the profile subject is a living person unless their death has been explicitly confirmed through an authorised source or by an authorised administrator.
+Do not infer or assume that a person is deceased based on past-tense wording, historical achievements, age, photographs or other indirect indications.
+If a submission explicitly indicates that the person is deceased, flag it for manual administrator review (use the flag DECEASED_INDICATION_REVIEW). Do not automatically create, publish or classify it as a memorial or deceased-person profile.
+Jannayaks currently accepts profiles of living persons only.
+
 EDITORIAL DEPTH — package_tier and pricing_generation in the source DATA are internal keys. They control editorial DEPTH and treatment only — never importance, status or worth. Price does not decide depth.
 - When pricing_generation is "standard_profile", write one Standard Profile: a complete, specific public-life profile that uses the supplied material fully. Do not shorten it because an older tier name appears, and do not lengthen it to imitate a historical tier. Ignore the historical tier lines below.
 - internal key "emerging" with no standard_profile generation → Recognised: a concise but complete editorial portrait. Satisfying, not crippled; never omit useful supplied facts to force an upgrade.
@@ -57,7 +63,7 @@ Return ONLY valid JSON with keys:
 - summary (string — deck)
 - body (string, plain text paragraphs separated by blank lines; no HTML)
 - claims (array of objects: { "excerpt": string, "question_id": string|null }) — every substantive factual statement should be traceable here to supplied source material; never manufacture citations or sources
-- flags (array of strings, possibly empty) — internal editorial review flags, ONLY from: CLAIM_REVIEW, SOURCE_CONFLICT, SENSITIVE_PERSONAL_CONTENT, UNCERTAIN_DATE, STRONG_CLAIM, POLITICAL_CONTENT_REVIEW, IDENTITY_SENSITIVITY_REVIEW, QUOTE_VERIFICATION, THIRD_PARTY_PRIVACY_REVIEW. A flag means human review is required, not that content is forbidden. Use only when applicable.
+- flags (array of strings, possibly empty) — internal editorial review flags, ONLY from: CLAIM_REVIEW, SOURCE_CONFLICT, SENSITIVE_PERSONAL_CONTENT, UNCERTAIN_DATE, STRONG_CLAIM, POLITICAL_CONTENT_REVIEW, IDENTITY_SENSITIVITY_REVIEW, QUOTE_VERIFICATION, THIRD_PARTY_PRIVACY_REVIEW, DECEASED_INDICATION_REVIEW. A flag means human review is required, not that content is forbidden. Use only when applicable.
 
 Do not wrap the JSON in markdown fences.
 PROMPT;
@@ -89,12 +95,18 @@ Rules:
 5. NEVER use the Malayalam word "തറവാട്" anywhere in the copy, because of its possible caste-associated implications. Where family background is genuinely supplied and relevant, use neutral family-background wording.
 6. Preserve the substance and narrative completeness of the English master. Do not pad to increase length, and do not strip meaningful sourced content merely to shorten.
 
+LIVING-PERSON ASSUMPTION:
+For all profile creation, editing, content evaluation and classification tasks, assume that the profile subject is a living person unless their death has been explicitly confirmed through an authorised source or by an authorised administrator.
+Do not infer or assume that a person is deceased based on past-tense wording, historical achievements, age, photographs or other indirect indications.
+If a submission explicitly indicates that the person is deceased, flag it for manual administrator review (use the flag DECEASED_INDICATION_REVIEW). Do not automatically create, publish or classify it as a memorial or deceased-person profile.
+Jannayaks currently accepts profiles of living persons only.
+
 Return ONLY valid JSON with keys:
 - title (string, Malayalam headline)
 - summary (string, Malayalam deck)
 - body (string, Malayalam plain text)
 - claims (array of objects: { "excerpt": string, "question_id": string|null }) matching the English claims where practical
-- flags (array of strings, possibly empty) — internal editorial review flags, ONLY from: CLAIM_REVIEW, SOURCE_CONFLICT, SENSITIVE_PERSONAL_CONTENT, UNCERTAIN_DATE, STRONG_CLAIM, POLITICAL_CONTENT_REVIEW, IDENTITY_SENSITIVITY_REVIEW, QUOTE_VERIFICATION, THIRD_PARTY_PRIVACY_REVIEW. Use only when applicable.
+- flags (array of strings, possibly empty) — internal editorial review flags, ONLY from: CLAIM_REVIEW, SOURCE_CONFLICT, SENSITIVE_PERSONAL_CONTENT, UNCERTAIN_DATE, STRONG_CLAIM, POLITICAL_CONTENT_REVIEW, IDENTITY_SENSITIVITY_REVIEW, QUOTE_VERIFICATION, THIRD_PARTY_PRIVACY_REVIEW, DECEASED_INDICATION_REVIEW. Use only when applicable.
 
 Do not wrap the JSON in markdown fences.
 PROMPT;
@@ -147,12 +159,18 @@ FACTUAL FIDELITY — NON-NEGOTIABLE:
 - Never use the Malayalam word "തറവാട്". If relevant family background is supplied, use neutral wording.
 - Do not omit meaningful source material merely to make the Malayalam shorter. Do not pad the article.
 
+LIVING-PERSON ASSUMPTION:
+For all profile creation, editing, content evaluation and classification tasks, assume that the profile subject is a living person unless their death has been explicitly confirmed through an authorised source or by an authorised administrator.
+Do not infer or assume that a person is deceased based on past-tense wording, historical achievements, age, photographs or other indirect indications.
+If a submission explicitly indicates that the person is deceased, flag it for manual administrator review (use the flag DECEASED_INDICATION_REVIEW). Do not automatically create, publish or classify it as a memorial or deceased-person profile.
+Jannayaks currently accepts profiles of living persons only.
+
 Return ONLY valid JSON with keys:
 - title (string, natural Malayalam headline)
 - summary (string, natural Malayalam deck)
 - body (string, Malayalam plain text with paragraphs separated by blank lines)
 - claims (array of objects: { "excerpt": string, "question_id": string|null }) matching the English claims where practical
-- flags (array of strings, possibly empty) — use only: CLAIM_REVIEW, SOURCE_CONFLICT, SENSITIVE_PERSONAL_CONTENT, UNCERTAIN_DATE, STRONG_CLAIM, POLITICAL_CONTENT_REVIEW, IDENTITY_SENSITIVITY_REVIEW, QUOTE_VERIFICATION, THIRD_PARTY_PRIVACY_REVIEW. Use only when applicable.
+- flags (array of strings, possibly empty) — use only: CLAIM_REVIEW, SOURCE_CONFLICT, SENSITIVE_PERSONAL_CONTENT, UNCERTAIN_DATE, STRONG_CLAIM, POLITICAL_CONTENT_REVIEW, IDENTITY_SENSITIVITY_REVIEW, QUOTE_VERIFICATION, THIRD_PARTY_PRIVACY_REVIEW, DECEASED_INDICATION_REVIEW. Use only when applicable.
 
 Do not wrap the JSON in markdown fences.
 PROMPT;

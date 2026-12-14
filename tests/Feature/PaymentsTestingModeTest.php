@@ -215,31 +215,38 @@ class PaymentsTestingModeTest extends TestCase
         $this->assertTrue($gate->unlocksInterviewOrUploads($app2->fresh()));
     }
 
-    /* Photo enhancement follows testing mode; the explicit kill switch wins. */
-    public function test_photo_enhancement_follows_testing_mode(): void
+    /* AI photo enhancement is suspended: only an explicit enable re-activates
+       it — payments testing mode alone must never turn it back on. */
+    public function test_photo_enhancement_is_suspended_until_explicitly_enabled(): void
     {
         $enhancement = app(PhotoEnhancementService::class);
 
         config(['jannayaks.payments.testing_mode' => false]);
         config(['jannayaks.ai.image_enhancement.enabled' => null]);
-        $this->assertFalse($enhancement->enabled(), 'Default (no testing, no explicit env) must stay off.');
+        $this->assertFalse($enhancement->enabled(), 'Default (no explicit env) must stay suspended.');
 
+        // Severed coupling: enabling payments testing mode must NOT enable
+        // AI photo enhancement.
         config(['jannayaks.payments.testing_mode' => true]);
-        $this->assertTrue($enhancement->enabled(), 'Testing mode enables enhancement for testers.');
+        config(['jannayaks.ai.image_enhancement.enabled' => null]);
+        $this->assertFalse($enhancement->enabled(), 'Testing mode must not enable suspended enhancement.');
 
         config(['jannayaks.ai.image_enhancement.enabled' => false]);
-        $this->assertFalse($enhancement->enabled(), 'Explicit kill switch wins over testing mode.');
+        $this->assertFalse($enhancement->enabled(), 'Explicit kill switch keeps enhancement suspended.');
 
         config(['jannayaks.ai.image_enhancement.enabled' => true]);
         config(['jannayaks.payments.testing_mode' => false]);
-        $this->assertTrue($enhancement->enabled(), 'Explicit enable wins even with testing mode off.');
+        $this->assertTrue($enhancement->enabled(), 'Only an explicit enable re-activates enhancement.');
     }
 
-    /* Testing mode ON: a tester upload runs the complete enhancement workflow. */
-    public function test_tester_upload_produces_an_enhanced_photo_during_testing_mode(): void
+    /* Enhancement is suspended: even during payments testing mode, an upload
+       succeeds as an ordinary photo but produces NO enhancement run or
+       candidate. The upload itself must be completely unaffected. */
+    public function test_tester_upload_during_testing_mode_produces_no_enhancement(): void
     {
         config(['jannayaks.payments.testing_mode' => true]);
         config(['jannayaks.ai.image_enhancement.provider' => 'fake']);
+        config(['jannayaks.ai.image_enhancement.enabled' => null]);
         Storage::fake('public');
         config(['jannayaks.media.public_disk' => 'public']);
 
@@ -263,17 +270,18 @@ class PaymentsTestingModeTest extends TestCase
             actor: $user,
             altText: 'Tester portrait',
         );
-        $this->assertNotNull($item);
+        $this->assertNotNull($item, 'The ordinary upload must succeed.');
 
-        // The enhancement candidate was created and processed by the fake
-        // provider (sync queue), and is stored for profile use.
-        $this->assertSame(1, PhotoEnhancementRun::query()->count());
-        $this->assertTrue(
+        // Enhancement is suspended: no run, no candidate photo.
+        $this->assertSame(0, PhotoEnhancementRun::query()->count());
+        $this->assertFalse(
             \App\Models\MediaItem::query()
                 ->where('enhanced_from_media_id', $item->id)
                 ->where('media_type', 'profile_photo_enhancement')
                 ->exists(),
-            'An enhanced candidate photo must exist for the tester upload.'
+            'Suspended enhancement must not create a candidate photo.',
         );
+        // The ordinary optimized upload itself is intact.
+        $this->assertNotNull($item->fresh());
     }
 }

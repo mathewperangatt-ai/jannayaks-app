@@ -36,7 +36,6 @@
         they do not appear on a published profile until approved.
         You may upload up to {{ $limit }} photograph{{ $limit === 1 ? '' : 's' }} for your profile, separately from the Online Interview.
         Select up to <b>{{ $remaining }}</b> photograph{{ $remaining === 1 ? '' : 's' }} together in one upload{{ $count > 0 ? ' (you already have '.$count.')' : '' }}.
-        JanNayaks may prepare an enhanced version for its own review; any enhanced version stays private unless JanNayaks approves it.
     </p>
     @include('partials.panel-guidance', ['key' => 'photos'])
 

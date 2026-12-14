@@ -44,6 +44,14 @@ class EditorialContentInfolist
                         ->label('Editorial review flags')
                         ->badge()
                         ->placeholder('—')
+                        // DECEASED_INDICATION_REVIEW is rendered in danger colour
+                        // so it cannot be mistaken for an ordinary informational
+                        // flag — it requires manual administrator review.
+                        ->color(fn ($state): array => collect($state ?? [])
+                            ->map(fn ($flag) => $flag === \App\Models\EditorialContent::FLAG_DECEASED_INDICATION_REVIEW
+                                ? 'danger'
+                                : 'gray')
+                            ->all())
                         ->helperText('Internal workflow only — a flag means human review is required, never that content is forbidden. Not shown publicly.')
                         ->state(fn ($record): array => $record?->review_flags ?? []),
                     TextEntry::make('claimTraces_count')

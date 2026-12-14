@@ -40,6 +40,9 @@ class EditorialContent extends Model
 
     public const FLAG_THIRD_PARTY_PRIVACY_REVIEW = 'THIRD_PARTY_PRIVACY_REVIEW';
 
+    /** A submission explicitly indicates the profile subject is deceased — manual administrator review required (Living-Person Assumption). */
+    public const FLAG_DECEASED_INDICATION_REVIEW = 'DECEASED_INDICATION_REVIEW';
+
     public const ALLOWED_REVIEW_FLAGS = [
         self::FLAG_CLAIM_REVIEW,
         self::FLAG_SOURCE_CONFLICT,
@@ -50,6 +53,7 @@ class EditorialContent extends Model
         self::FLAG_IDENTITY_SENSITIVITY_REVIEW,
         self::FLAG_QUOTE_VERIFICATION,
         self::FLAG_THIRD_PARTY_PRIVACY_REVIEW,
+        self::FLAG_DECEASED_INDICATION_REVIEW,
     ];
 
     protected $fillable = [
