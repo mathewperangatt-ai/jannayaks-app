@@ -628,16 +628,6 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
     <span class="cta-ml" lang="ml">നിങ്ങളുടെ പ്രൊഫൈൽ സൃഷ്ടിക്കൂ</span>
   </a>
 </section>
-<!-- EDITORIAL AND INFORMATION NOTICE -->
-<section style="border-top:1.5px solid var(--border);margin:34px auto 0;padding:18px 18px 6px;max-width:860px;">
-  <div style="font-size:11.5px;color:var(--gray);line-height:1.65;text-align:center;">
-    <strong style="display:block;color:var(--charcoal);font-size:12px;letter-spacing:.04em;margin-bottom:6px;">Editorial and Information Notice</strong>
-    JanNayaks profiles are prepared from information and material supplied directly by the profile owners. Our editorial team uses artificial intelligence to assist with editing and reviews each profile for editorial quality and suitability. We do not independently verify every factual statement. Visitors should check information before relying on it. All applications are subject to editorial acceptance. If JanNayaks declines an application before publication, the full amount paid, including applicable taxes, will be refunded.
-    <strong style="display:block;color:var(--charcoal);font-size:12px;letter-spacing:.04em;margin:10px 0 6px;font-family:var(--fm);">Editorial, വിവര അറിയിപ്പ്</strong>
-    <span style="font-family:var(--fm);">JanNayaks-ലെ പ്രൊഫൈലുകൾ അതത് വ്യക്തികൾ നേരിട്ട് നൽകുന്ന വിവരങ്ങളുടെയും രേഖകളുടെയും അടിസ്ഥാനത്തിലാണ് തയ്യാറാക്കുന്നത്. ഞങ്ങളുടെ Editorial Team, Artificial Intelligence (AI) യുടെ സഹായത്തോടെ പ്രൊഫൈലുകൾ എഡിറ്റ് ചെയ്യുകയും പ്രസിദ്ധീകരണത്തിന് മുമ്പ് അവയുടെ ഗുണനിലവാരവും അനുയോജ്യതയും പരിശോധിക്കുകയും ചെയ്യുന്നു. എന്നാൽ എല്ലാ വസ്തുതകളും ഞങ്ങൾ സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല. വിവരങ്ങൾ ആശ്രയിക്കുന്നതിന് മുമ്പ് സന്ദർശകർ അവയുടെ കൃത്യത പരിശോധിക്കേണ്ടതാണ്. എല്ലാ അപേക്ഷകളും Editorial Acceptance-ന് വിധേയമാണ്. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് JanNayaks ഒരു അപേക്ഷ നിരസിക്കുന്ന പക്ഷം, അടച്ച മുഴുവൻ തുകയും ബാധകമായ നികുതികൾ ഉൾപ്പെടെ തിരികെ നൽകുന്നതാണ്.</span>
-    <a href="{{ route('legal.disclaimer') }}" style="display:inline-block;margin-top:8px;color:var(--gray);font-weight:600;">Read the full Disclaimer →</a>
-  </div>
-</section>
 <!-- FOOTER -->
 @include('partials.public-footer')
 </body>

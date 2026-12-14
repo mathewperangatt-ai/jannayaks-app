@@ -21,10 +21,10 @@
 .jf-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .jf-links a:hover{color:#e8c48a}
 .jf-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:42px;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.62)}
-.jf-verify{margin-top:38px;max-width:920px}
-.jf-verify p{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.8);margin:0 0 10px}
-.jf-verify .jf-verify-ml{font-size:13.5px;line-height:1.9;color:rgba(255,255,255,.72);margin-bottom:0}
-@media(max-width:560px){.jf-verify{margin-top:30px}.jf-verify p{font-size:12px}.jf-verify .jf-verify-ml{font-size:13px}}
+.jf-verify{background:#fff;border-radius:8px;padding:18px 22px;margin:36px 0 0}
+.jf-verify p{font-size:12.5px;line-height:1.7;color:#4b4b48;margin:0 0 10px}
+.jf-verify .jf-verify-ml{font-size:12.5px;line-height:1.8;color:#56524a;margin-bottom:0}
+@media(max-width:560px){.jf-verify{padding:16px 16px}.jf-verify p{font-size:12px}.jf-verify .jf-verify-ml{font-size:12px}}
 @media(max-width:960px){.jf-grid{grid-template-columns:1fr 1fr 1fr}.jf-brand{grid-column:1/-1}}
 @media(max-width:560px){.jf-grid{grid-template-columns:1fr 1fr;gap:26px}.jf-footer{padding:42px 18px 22px}}
 </style>

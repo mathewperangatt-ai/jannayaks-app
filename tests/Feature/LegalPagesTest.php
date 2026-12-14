@@ -159,13 +159,16 @@ class LegalPagesTest extends TestCase
             ->assertSee('These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.', false);
     }
 
-    public function test_homepage_carries_the_compact_editorial_disclosure_with_disclaimer_link(): void
+    public function test_homepage_editorial_notice_is_removed_and_disclaimer_remains_linked(): void
     {
-        $this->get(route('home'))
+        $content = $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Editorial and Information Notice', false)
-            ->assertSee('If JanNayaks declines an application before publication, the full amount paid, including applicable taxes, will be refunded.', false)
-            ->assertSee('Editorial, വിവര അറിയിപ്പ്', false)
+            // The homepage Editorial and Information Notice section has been
+            // removed entirely (consolidated into the shared footer notice).
+            ->assertDontSee('Editorial and Information Notice', false)
+            ->assertDontSee('If JanNayaks declines an application before publication, the full amount paid, including applicable taxes, will be refunded.', false)
+            ->assertDontSee('Editorial, വിവര അറിയിപ്പ്', false)
+            // The disclaimer remains reachable from the shared footer navigation.
             ->assertSee('<a href="'.route('legal.disclaimer').'"', false);
     }
 
