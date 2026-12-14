@@ -332,6 +332,7 @@ class Phase5BrowserWorkflowTest extends TestCase
         $up = $this->actingAs($user)->postJson(route('applications.upload.material', $app), [
             'material_type' => 'resume',
             'material'      => $file,
+            'accuracy_confirmed' => true,
         ]);
         $up->assertCreated();
 

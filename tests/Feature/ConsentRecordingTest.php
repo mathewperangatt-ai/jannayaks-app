@@ -26,19 +26,25 @@ class ConsentRecordingTest extends TestCase
             ->assertOk();
 
         $this->assertSame(2, ConsentRecord::query()->count());
+        $accuracyKey = ConsentRecordingService::accuracyDeclarationKey($application);
         $keys = ConsentRecord::query()->orderBy('consent_key')->pluck('consent_key')->all();
         $this->assertSame([
-            ConsentRecordingService::KEY_ACCURACY_DECLARATION,
+            $accuracyKey,
             ConsentRecordingService::KEY_INTERVIEW_AI_PROCESSING,
         ], $keys);
 
         $accuracy = ConsentRecord::query()
-            ->where('consent_key', ConsentRecordingService::KEY_ACCURACY_DECLARATION)
+            ->where('consent_key', $accuracyKey)
             ->firstOrFail();
         $this->assertSame($user->id, (int) $accuracy->user_id);
         $this->assertSame($application->id, (int) $accuracy->application_id);
         $this->assertTrue((bool) $accuracy->consented);
         $this->assertNotNull($accuracy->action_at);
+        // The recorded version pins the exact bilingual wording presented.
+        $this->assertSame(
+            ConsentRecordingService::ACCURACY_DECLARATION_VERSION,
+            (string) $accuracy->notice_version,
+        );
     }
 
     public function test_submission_is_rejected_without_the_accuracy_declaration(): void
@@ -55,6 +61,139 @@ class ConsentRecordingTest extends TestCase
         // Nothing is submitted or recorded when the declaration is missing.
         $this->assertSame(0, ConsentRecord::query()->count());
         $this->assertNull($application->fresh()->online_interview_completed_at);
+    }
+
+    public function test_accuracy_declaration_is_recorded_per_application(): void
+    {
+        config(['online_interview.submission.prevent_duplicate_within_seconds' => 0]);
+        [$user, $firstApplication] = $this->seedPaidApplicationWithRequiredAnswers();
+
+        $this->actingAs($user)->postJson(route('online-interview.submit', ['application' => $firstApplication->id]), ['questionnaire_confirmed' => true, 'accuracy_confirmed' => true])
+            ->assertOk();
+
+        // A returning applicant's new application gets its own consent record.
+        $secondApplication = Application::factory()->paid()->create([
+            'user_id' => $user->id,
+            'package_tier' => 'emerging',
+            'source_method' => 'direct_submission',
+            'broad_location' => 'Kozhikode',
+            'full_name' => 'Consent Leader',
+        ]);
+        $file = \Illuminate\Http\UploadedFile::fake()->create('materials.pdf', 40, 'application/pdf');
+        $this->actingAs($user)->postJson(route('applications.upload.material', ['application' => $secondApplication->id]), [
+            'material_type' => 'biography',
+            'material' => $file,
+            'accuracy_confirmed' => true,
+        ])->assertStatus(201);
+
+        $records = ConsentRecord::query()
+            ->where('consent_key', 'like', ConsentRecordingService::KEY_ACCURACY_DECLARATION.'%')
+            ->orderBy('consent_key')
+            ->get();
+        $this->assertSame(2, $records->count());
+        $this->assertSame(
+            [ConsentRecordingService::accuracyDeclarationKey($firstApplication), ConsentRecordingService::accuracyDeclarationKey($secondApplication)],
+            $records->pluck('consent_key')->all(),
+        );
+        $this->assertSame(
+            [$firstApplication->id, $secondApplication->id],
+            $records->pluck('application_id')->map(fn ($id) => (int) $id)->all(),
+        );
+    }
+
+    public function test_direct_submission_upload_requires_the_accuracy_declaration(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $application = Application::factory()->paid()->create([
+            'user_id' => $user->id,
+            'package_tier' => 'emerging',
+            'source_method' => 'direct_submission',
+            'broad_location' => 'Kozhikode',
+            'full_name' => 'Direct Submission Leader',
+        ]);
+        $file = \Illuminate\Http\UploadedFile::fake()->create('materials.pdf', 40, 'application/pdf');
+
+        $this->actingAs($user)
+            ->postJson(route('applications.upload.material', ['application' => $application->id]), [
+                'material_type' => 'biography',
+                'material' => $file,
+                // Deliberately omits accuracy_confirmed.
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('accuracy_confirmed');
+
+        // Material is rejected and no consent is recorded.
+        $this->assertSame(0, $application->fresh()->sourceMaterials()->count());
+        $this->assertSame(0, ConsentRecord::query()->count());
+    }
+
+    public function test_direct_submission_upload_records_the_accuracy_declaration(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $application = Application::factory()->paid()->create([
+            'user_id' => $user->id,
+            'package_tier' => 'emerging',
+            'source_method' => 'direct_submission',
+            'broad_location' => 'Kozhikode',
+            'full_name' => 'Direct Submission Leader',
+        ]);
+        $file = \Illuminate\Http\UploadedFile::fake()->create('materials.pdf', 40, 'application/pdf');
+
+        $this->actingAs($user)->postJson(route('applications.upload.material', ['application' => $application->id]), [
+            'material_type' => 'biography',
+            'material' => $file,
+            'accuracy_confirmed' => true,
+        ])->assertStatus(201);
+
+        $this->assertSame(1, $application->fresh()->sourceMaterials()->count());
+        $consent = ConsentRecord::query()
+            ->where('consent_key', ConsentRecordingService::accuracyDeclarationKey($application))
+            ->firstOrFail();
+        $this->assertSame($user->id, (int) $consent->user_id);
+        $this->assertSame($application->id, (int) $consent->application_id);
+        $this->assertTrue((bool) $consent->consented);
+        $this->assertNotNull($consent->action_at);
+        $this->assertSame(
+            ConsentRecordingService::ACCURACY_DECLARATION_VERSION,
+            (string) $consent->notice_version,
+        );
+
+        // The upload flow must not touch the separate solicitation declaration.
+        $this->assertSame(0, ConsentRecord::query()
+            ->where('consent_key', ConsentRecordingService::KEY_APPLICATION_SOLICITATION_DECLARATION)
+            ->count());
+    }
+
+    public function test_accuracy_notice_version_pins_the_exact_wording(): void
+    {
+        $wording = ConsentRecordingService::accuracyNoticeWording(
+            ConsentRecordingService::ACCURACY_DECLARATION_VERSION,
+        );
+
+        $this->assertNotNull($wording);
+        $this->assertStringContainsString('true and accurate to the best of my knowledge', $wording['en']);
+        $this->assertStringContainsString('does not independently verify them', $wording['en']);
+        $this->assertStringContainsString('സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല', $wording['ml']);
+        // An unknown version must not resolve to a wording.
+        $this->assertNull(ConsentRecordingService::accuracyNoticeWording('does-not-exist'));
+    }
+
+    public function test_direct_submission_upload_page_shows_the_declaration(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $application = Application::factory()->paid()->create([
+            'user_id' => $user->id,
+            'package_tier' => 'emerging',
+            'source_method' => 'direct_submission',
+            'broad_location' => 'Kozhikode',
+            'full_name' => 'Direct Submission Leader',
+        ]);
+
+        $this->actingAs($user)->get(route('applications.upload.show', ['application' => $application->id]))
+            ->assertOk()
+            ->assertSee('accuracy_confirmed', false)
+            ->assertSee('true and accurate to the best of my knowledge', false)
+            ->assertSee('സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല', false);
     }
 
     public function test_repeated_recording_is_idempotent_per_user_and_key(): void

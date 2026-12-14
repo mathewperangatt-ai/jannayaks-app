@@ -317,12 +317,11 @@ class OnlineInterviewController extends Controller
             (string) $request->userAgent(),
         );
 
-        app(ConsentRecordingService::class)->recordOnce(
+        app(ConsentRecordingService::class)->recordAccuracyDeclaration(
+            $application,
             $request->user(),
-            ConsentRecordingService::KEY_ACCURACY_DECLARATION,
             $request->ip(),
             (string) $request->userAgent(),
-            $application,
         );
 
         if ($request->expectsJson()) {

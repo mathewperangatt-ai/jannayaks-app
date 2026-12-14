@@ -519,6 +519,9 @@ class ApplicationController extends Controller
             'maxKb' => $maxKb,
             'materials' => $materials,
             'typeMap' => $typeMap,
+            'accuracyNotice' => \App\Services\ConsentRecordingService::accuracyNoticeWording(
+                \App\Services\ConsentRecordingService::ACCURACY_DECLARATION_VERSION,
+            ),
         ]);
     }
 
@@ -545,7 +548,12 @@ class ApplicationController extends Controller
         $validator = Validator::make($request->all(), [
             'material' => ['required', 'file', 'max:'.$maxKb, 'mimetypes:'.implode(',', $allowedMimes)],
             'material_type' => ['required', 'string', 'in:'.$materialTypesStr],
+            // Direct Submission must carry the same bilingual accuracy
+            // declaration as the Online Interview before material is accepted.
+            'accuracy_confirmed' => ['accepted'],
             'honey_bot' => ['nullable', 'string', 'max:0'],
+        ], [
+            'accuracy_confirmed.accepted' => 'The accuracy declaration is required before uploading material.',
         ]);
         if ($validator->fails()) {
             return $this->validationErrorResponse($request, $validator);
@@ -591,6 +599,16 @@ class ApplicationController extends Controller
             'client_hash_sha256' => hash_file('sha256', $uploaded->getRealPath()) ?: null,
             'uploaded_at' => now(),
         ]);
+
+        // The accepted material carries the applicant accuracy declaration:
+        // record it against this application (per-application consent key),
+        // using the same server-side metadata as the interview declaration.
+        app(ConsentRecordingService::class)->recordAccuracyDeclaration(
+            $application,
+            $request->user(),
+            $request->ip(),
+            (string) $request->userAgent(),
+        );
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -813,6 +831,12 @@ class ApplicationController extends Controller
             ->with('payment_initiated', 'Payment has been initiated. Please complete the transaction.');
     }
 
+    /**
+     * Material uploads stay open before payment: applicants may submit and
+     * refine photographs and source material as part of the initial
+     * application, and continue to replace or correct them afterwards.
+     * Payment status never blocks these legitimate upload activities.
+     */
     private function materialsAreOpen(Application $application): bool
     {
         if ($application->source_method === 'direct_submission' || $application->interviewIsOpenBeforePayment()) {

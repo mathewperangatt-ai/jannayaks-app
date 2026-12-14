@@ -323,6 +323,7 @@ class Phase4ApplicationIntakeTest extends TestCase
         $res = $this->actingAs($user)->postJson(route('applications.upload.material', ['application' => $app->id]), [
             'material'      => $file,
             'material_type' => 'biography',
+            'accuracy_confirmed' => true,
         ]);
 
         $res->assertCreated()->assertJson(['ok' => true, 'material_type' => 'biography']);
@@ -355,6 +356,7 @@ class Phase4ApplicationIntakeTest extends TestCase
         $res = $this->actingAs($user)->postJson(route('applications.upload.material', ['application' => $app->id]), [
             'material'      => $file,
             'material_type' => 'personal_notes',
+            'accuracy_confirmed' => true,
         ]);
 
         $res->assertCreated()->assertJson(['ok' => true]);
@@ -383,6 +385,7 @@ class Phase4ApplicationIntakeTest extends TestCase
         $res = $this->actingAs($user)->postJson(route('applications.upload.material', ['application' => $app->id]), [
             'material'      => $file,
             'material_type' => 'biography',
+            'accuracy_confirmed' => true,
         ]);
 
         $res->assertCreated();

@@ -39,6 +39,14 @@
                 @error('material')<div class="hint" style="color:#7a1414">{{ $message }}</div>@enderror
             </div>
         </div>
+        <label class="hint" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 0">
+            <input type="checkbox" name="accuracy_confirmed" value="1" @checked(old('accuracy_confirmed')) required>
+            <span>
+                {{ $accuracyNotice['en'] }}
+                <span lang="ml" style="display:block;margin-top:8px">{{ $accuracyNotice['ml'] }}</span>
+            </span>
+        </label>
+        @error('accuracy_confirmed')<div class="hint" style="color:#7a1414">{{ $message }}</div>@enderror
         <div class="actions">
             <a class="btn ghost" href="{{ route('applications.show', $application) }}">← Back to application</a>
             <button class="btn primary" type="submit" id="uploadBtn">Upload this file →</button>

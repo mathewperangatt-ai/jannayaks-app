@@ -21,6 +21,10 @@
 .jf-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .jf-links a:hover{color:#e8c48a}
 .jf-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:42px;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.62)}
+.jf-verify{margin-top:38px;max-width:920px}
+.jf-verify p{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.8);margin:0 0 10px}
+.jf-verify .jf-verify-ml{font-size:13.5px;line-height:1.9;color:rgba(255,255,255,.72);margin-bottom:0}
+@media(max-width:560px){.jf-verify{margin-top:30px}.jf-verify p{font-size:12px}.jf-verify .jf-verify-ml{font-size:13px}}
 @media(max-width:960px){.jf-grid{grid-template-columns:1fr 1fr 1fr}.jf-brand{grid-column:1/-1}}
 @media(max-width:560px){.jf-grid{grid-template-columns:1fr 1fr;gap:26px}.jf-footer{padding:42px 18px 22px}}
 </style>
@@ -60,6 +64,10 @@
                 <li><a href="{{ route('legal.disclaimer') }}">Disclaimer</a></li>
             </ul>
         </div>
+    </div>
+    <div class="jf-verify" role="note" aria-label="Reader verification notice">
+        <p>JanNayaks does not independently verify the factual information, claims, qualifications, achievements or statements provided by profile owners. Readers should independently verify relevant details before relying on them for personal, matrimonial, professional or commercial purposes.</p>
+        <p class="jf-verify-ml" lang="ml">പ്രൊഫൈൽ ഉടമകൾ നൽകുന്ന വസ്തുതാപരമായ വിവരങ്ങൾ, അവകാശവാദങ്ങൾ, യോഗ്യതകൾ, നേട്ടങ്ങൾ അല്ലെങ്കിൽ പ്രസ്താവനകൾ JanNayaks സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല. വ്യക്തിപരമോ വിവാഹപരമോ തൊഴിൽപരമോ വാണിജ്യപരമോ ആയ ആവശ്യങ്ങൾക്ക് അവയെ ആശ്രയിക്കുന്നതിന് മുമ്പ് വായനക്കാർ ബന്ധപ്പെട്ട വിവരങ്ങൾ സ്വതന്ത്രമായി പരിശോധിക്കേണ്ടതാണ്.</p>
     </div>
     <div class="jf-bottom">
         <span>© {{ date('Y') }} JanNayaks™ · Vintara Digiventures LLP</span>

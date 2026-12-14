@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Application;
+use App\Models\ConsentRecord;
 use App\Models\User;
 use App\Support\IndiaMobile;
 use Filament\Facades\Filament;
@@ -267,7 +268,12 @@ class Phase7AuthJourneyTest extends TestCase
             ->assertStatus(422);
     }
 
-    public function test_unpaid_upload_post_is_blocked(): void
+    /**
+     * Material uploads stay open before payment: an unpaid applicant may
+     * upload legitimate material as part of the initial application, with the
+     * bilingual accuracy declaration recorded against this application.
+     */
+    public function test_unpaid_upload_post_is_permitted_before_payment(): void
     {
         Storage::fake('private_uploads');
         $user = User::factory()->create(['email_verified_at' => now()]);
@@ -281,7 +287,14 @@ class Phase7AuthJourneyTest extends TestCase
         $this->actingAs($user)->postJson(route('applications.upload.material', $app), [
             'material' => $file,
             'material_type' => 'biography',
+            'accuracy_confirmed' => true,
         ])->assertCreated();
+
+        // The accuracy declaration is recorded against this application even
+        // though the application has not been paid yet.
+        $this->assertSame(1, ConsentRecord::query()
+            ->where('consent_key', \App\Services\ConsentRecordingService::accuracyDeclarationKey($app))
+            ->count());
     }
 
     public function test_forged_application_payment_status_paid_without_payment_row_does_not_unlock(): void

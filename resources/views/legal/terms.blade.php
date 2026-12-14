@@ -73,6 +73,8 @@
 
 <h3>12. Disclaimer and limitation of liability</h3>
 <p>Profiles are prepared from information supplied by applicants and are editorially reviewed. Editorial review and publication do not constitute independent verification, certification, recommendation or endorsement by JanNayaks of the profile owner's qualifications, achievements, statements or affiliations.</p>
+<p>JanNayaks does not independently verify the factual information, claims, qualifications, achievements or statements provided by profile owners. Readers should independently verify relevant details before relying on them for personal, matrimonial, professional or commercial purposes.</p>
+<p>JanNayaks shall not be responsible for any loss, damage, claim or other consequences arising from any person's reliance on information published on this platform without independently verifying its accuracy and relevance.</p>
 <p>Visitors should independently verify information before relying on it. Nothing in these Terms excludes liability or obligations that cannot lawfully be excluded under applicable law.</p>
 <p>To the extent permitted by law, the total liability of Vintara Digiventures LLP to you for any claim arising from the service is limited to the amount you have actually paid to JanNayaks. This does not limit any liability that cannot lawfully be limited, including liability for fraud or wilful misconduct.</p>
 
@@ -161,6 +163,8 @@
 
 <h3 lang="ml">12. Disclaimer-ഉം ഉത്തരവാദിത്തപരിധിയും</h3>
 <p lang="ml">അപേക്ഷകർ നൽകുന്ന വിവരങ്ങളുടെ അടിസ്ഥാനത്തിലാണ് പ്രൊഫൈലുകൾ തയ്യാറാക്കുന്നത്; തുടർന്ന് എഡിറ്റോറിയൽ പരിശോധന നടത്തുന്നു. എഡിറ്റോറിയൽ പരിശോധനയും പ്രസിദ്ധീകരണവും പ്രൊഫൈൽ ഉടമയുടെ യോഗ്യതകൾ, നേട്ടങ്ങൾ, പ്രസ്താവനകൾ, ബന്ധങ്ങൾ എന്നിവ JanNayaks സ്വതന്ത്രമായി സ്ഥിരീകരിച്ചതോ സാക്ഷ്യപ്പെടുത്തിയതോ ശുപാർശ ചെയ്തതോ അംഗീകരിച്ചതോ ആണെന്ന് അർത്ഥമാക്കുന്നില്ല.</p>
+<p lang="ml">പ്രൊഫൈൽ ഉടമകൾ നൽകുന്ന വസ്തുതാപരമായ വിവരങ്ങൾ, അവകാശവാദങ്ങൾ, യോഗ്യതകൾ, നേട്ടങ്ങൾ അല്ലെങ്കിൽ പ്രസ്താവനകൾ JanNayaks സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല. വ്യക്തിപരമോ വിവാഹപരമോ തൊഴിൽപരമോ വാണിജ്യപരമോ ആയ ആവശ്യങ്ങൾക്ക് അവയെ ആശ്രയിക്കുന്നതിന് മുമ്പ് വായനക്കാർ ബന്ധപ്പെട്ട വിവരങ്ങൾ സ്വതന്ത്രമായി പരിശോധിക്കേണ്ടതാണ്.</p>
+<p lang="ml">ഈ പ്ലാറ്റ്‌ഫോമിൽ പ്രസിദ്ധീകരിച്ച വിവരങ്ങളുടെ കൃത്യതയും പ്രസക്തിയും സ്വതന്ത്രമായി പരിശോധിക്കാതെ അവയെ ആശ്രയിക്കുന്നതിലൂടെ ഏതെങ്കിലും വ്യക്തിക്കുണ്ടാകുന്ന നഷ്ടം, നാശനഷ്ടം, അവകാശവാദം അല്ലെങ്കിൽ മറ്റ് പ്രത്യാഘാതങ്ങൾക്കായി JanNayaks ഉത്തരവാദിയായിരിക്കില്ല.</p>
 <p lang="ml">പ്രൊഫൈലിലെ വിവരങ്ങൾ ആശ്രയിക്കുന്നതിന് മുമ്പ് സന്ദർശകർ സ്വതന്ത്രമായി പരിശോധിക്കണം. ബാധകമായ നിയമപ്രകാരം ഒഴിവാക്കാനാവാത്ത ഉത്തരവാദിത്തങ്ങളെയോ ബാധ്യതകളെയോ ഈ നിബന്ധനകൾ ഒഴിവാക്കുന്നില്ല.</p>
 <p lang="ml">നിയമം അനുവദിക്കുന്ന പരിധിയിൽ, സേവനവുമായി ബന്ധപ്പെട്ട ഏതൊരു അവകാശവാദത്തിലും Vintara Digiventures LLP-യുടെ ആകെ ഉത്തരവാദിത്തം നിങ്ങൾ യഥാർത്ഥത്തിൽ JanNayaks-ന് അടച്ച തുകയിൽ പരിമിതപ്പെടുത്തിയിരിക്കുന്നു. തട്ടിപ്പ്, മനഃപൂർവമായ ദുരാചരണം എന്നിവ ഉൾപ്പെടെ നിയമപരമായി പരിമിതപ്പെടുത്താനാകാത്ത ഉത്തരവാദിത്തങ്ങളെ ഇത് പരിമിതപ്പെടുത്തുന്നില്ല.</p>
 

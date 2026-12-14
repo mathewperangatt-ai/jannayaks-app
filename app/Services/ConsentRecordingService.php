@@ -36,6 +36,63 @@ class ConsentRecordingService
     public const SOLICITATION_DECLARATION_VERSION = 'v1';
 
     /**
+     * Version of the applicant accuracy declaration wording presented at
+     * submission (Online Interview and Direct Submission material upload).
+     * The wording itself is pinned below in ACCURACY_NOTICE_WORDINGS; any
+     * future wording change must be added there under a NEW version
+     * identifier — never by editing an existing entry in place.
+     */
+    public const ACCURACY_DECLARATION_VERSION = 'v1';
+
+    /**
+     * Immutable, source-controlled record of the exact bilingual accuracy
+     * declaration wording presented to applicants, by version. Historical
+     * rows reference the version recorded at acceptance time.
+     */
+    public const ACCURACY_NOTICE_WORDINGS = [
+        'v1' => [
+            'en' => 'I confirm that the information and material I am providing are true and accurate to the best of my knowledge, and that I have the right to share them. I understand that JanNayaks does not independently verify them and that I am responsible for their accuracy.',
+            'ml' => 'ഞാൻ സമർപ്പിക്കുന്ന വിവരങ്ങളും രേഖകളും എന്റെ അറിവിലും വിശ്വാസത്തിലും സത്യവും കൃത്യവുമാണെന്ന് ഇതിനാൽ സ്ഥിരീകരിക്കുന്നു. ഈ വിവരങ്ങളും രേഖകളും സമർപ്പിക്കുന്നതിനും പ്രസിദ്ധീകരണത്തിനായി ഉപയോഗിക്കുന്നതിനും എനിക്ക് ആവശ്യമായ അവകാശമുണ്ടെന്നും സ്ഥിരീകരിക്കുന്നു. JanNayaks ഈ വിവരങ്ങൾ സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ലെന്നും അവയുടെ കൃത്യതയുടെ ഉത്തരവാദിത്തം എനിക്കാണെന്നും ഞാൻ മനസ്സിലാക്കുന്നു.',
+        ],
+    ];
+
+    /** Retrieve the exact bilingual wording recorded for a notice version. */
+    public static function accuracyNoticeWording(string $version): ?array
+    {
+        return self::ACCURACY_NOTICE_WORDINGS[$version] ?? null;
+    }
+
+    /** The accuracy declaration consent key is scoped per application. */
+    public static function accuracyDeclarationKey(Application $application): string
+    {
+        return self::KEY_ACCURACY_DECLARATION.':'.$application->id;
+    }
+
+    /**
+     * Record the applicant accuracy declaration made at submission, scoped
+     * per application so a returning applicant's new application always
+     * receives its own consent record. Append-only and idempotent within
+     * the application-scoped key; historical v1 rows (recorded with the
+     * unscoped interview key) are preserved untouched.
+     */
+    public function recordAccuracyDeclaration(
+        Application $application,
+        User $member,
+        ?string $ipAddress = null,
+        ?string $userAgent = null,
+    ): ConsentRecord {
+        return $this->recordOnce(
+            $member,
+            self::accuracyDeclarationKey($application),
+            $ipAddress,
+            $userAgent,
+            $application,
+            null,
+            self::ACCURACY_DECLARATION_VERSION,
+        );
+    }
+
+    /**
      * Record the applicant's professional/business solicitation declaration
      * made on the application form, associated with the application it
      * relates to (the consent key is scoped per application, so a fresh
