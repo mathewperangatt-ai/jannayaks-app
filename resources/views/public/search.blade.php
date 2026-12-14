@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
-@section('title', ($q !== '' ? 'Search: '.$q.' — ' : '').'Search — Jannayaks')
-@section('seoDescription', 'Search published Jannayaks profiles by name, area or PIN code.')
+@section('title', ($q !== '' ? 'Search: '.$q.' — ' : '').'Search — JanNayaks')
+@section('seoDescription', 'Search published JanNayaks profiles by name, area or PIN code.')
 @section('seoCanonical', route('search.index'))
 
 @section('content')

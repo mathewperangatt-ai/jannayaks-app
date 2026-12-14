@@ -2,8 +2,8 @@
      forgot/reset password): approved logo linked to the homepage and a
      route back to the public website. Self-contained styles. --}}
 <div class="auth-brand">
-    <a class="auth-brand-logo" href="{{ route('home') }}" aria-label="Jannayaks home">
-        <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=5' }}" alt="Jannayaks — Lives That Inspire">
+    <a class="auth-brand-logo" href="{{ route('home') }}" aria-label="JanNayaks home">
+        <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=6' }}" alt="JanNayaks — Lives That Inspire">
     </a>
     <a class="auth-brand-back" href="{{ route('home') }}">&larr; Back to jannayaks.in</a>
 </div>

@@ -9,9 +9,9 @@
         <a class="btn ghost" style="padding:8px 12px;min-height:36px;font-size:14px" href="{{ route('applications.show', $application) }}">← Back to dashboard</a>
     </div>
 
-    <h1>Your Jannayaks URL</h1>
+    <h1>Your JanNayaks URL</h1>
     <p class="lead" style="margin:0">
-        {{ \App\Support\PricingAmounts::isLivingTier((string) $tier) ? 'Jannayaks Profile' : ucfirst((string) $tier) }}.
+        {{ \App\Support\PricingAmounts::isLivingTier((string) $tier) ? 'JanNayaks Profile' : ucfirst((string) $tier) }}.
         @if($isPublished)
             Your public profile URL is active.
         @else

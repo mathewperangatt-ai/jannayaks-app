@@ -157,7 +157,7 @@ class PublicProfilePresentationService
             return (string) $profile->display_name;
         }
 
-        return (string) ($profile->full_name ?: 'Jannayaks profile');
+        return (string) ($profile->full_name ?: 'JanNayaks profile');
     }
 
     /**

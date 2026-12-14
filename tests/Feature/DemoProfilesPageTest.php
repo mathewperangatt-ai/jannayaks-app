@@ -115,7 +115,7 @@ class DemoProfilesPageTest extends TestCase
         $this->assertStringNotContainsString('← Back to Gallery', $demoPage);
         $this->assertStringNotContainsString('"name":"Gallery","item":"'.route('gallery.index').'"', $demoPage);
         $this->assertStringContainsString(
-            'Fictional demonstration profile — created to show how a Jannayaks profile reads.',
+            'Fictional demonstration profile — created to show how a JanNayaks profile reads.',
             $demoPage
         );
         $this->assertStringContainsString('DEMO — Fictional Profile', $demoPage);
@@ -140,7 +140,7 @@ class DemoProfilesPageTest extends TestCase
             $genuinePage
         );
         $this->assertStringNotContainsString(
-            'Fictional demonstration profile — created to show how a Jannayaks profile reads.',
+            'Fictional demonstration profile — created to show how a JanNayaks profile reads.',
             $genuinePage
         );
     }
@@ -173,7 +173,7 @@ class DemoProfilesPageTest extends TestCase
             $page
         );
         $this->assertStringNotContainsString(
-            'Fictional demonstration profile — created to show how a Jannayaks profile reads.',
+            'Fictional demonstration profile — created to show how a JanNayaks profile reads.',
             $page
         );
     }

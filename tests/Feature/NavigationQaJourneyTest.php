@@ -53,7 +53,7 @@ class NavigationQaJourneyTest extends TestCase
             ->assertSee('/login', false);
 
         $loginPage = $this->get(route('login'));
-        $loginPage->assertOk()->assertSee('Sign in to Jannayaks');
+        $loginPage->assertOk()->assertSee('Sign in to JanNayaks');
 
         $user = User::factory()->create(['email_verified_at' => now(), 'password' => 'correct-horse-42']);
         $this->post(route('login'), [
@@ -77,12 +77,12 @@ class NavigationQaJourneyTest extends TestCase
             ->getContent();
         $this->assertStringContainsString(route('login', ['return' => route('apply')]), $guest);
 
-        // Authenticated: the single Jannayaks Profile application form renders
+        // Authenticated: the single JanNayaks Profile application form renders
         // directly, with no tier-selection step.
         $user = User::factory()->create(['email_verified_at' => now()]);
         $this->actingAs($user)->get(route('apply'))
             ->assertOk()
-            ->assertSee('Jannayaks Profile', false)
+            ->assertSee('JanNayaks Profile', false)
             ->assertDontSee('Continue to sign in');
     }
 
@@ -179,14 +179,14 @@ class NavigationQaJourneyTest extends TestCase
         $user = User::factory()->create(['email_verified_at' => now()]);
         $tiersPage = $this->actingAs($user)->get(route('apply'))->assertOk();
 
-        $tiersPage->assertSee('Jannayaks Profile', false);
+        $tiersPage->assertSee('JanNayaks Profile', false);
         $tiersPage->assertSee('₹5,000.00', false);
         foreach (['ജനകീയർ', 'ജനസമ്മതർ', 'പ്രഗൽഭർ', 'അംഗീകരിക്കപ്പെട്ടവർ', 'പ്രശസ്തർ', 'വിശിഷ്ടർ', 'പ്രമുഖർ'] as $removed) {
             $tiersPage->assertDontSee($removed, false);
         }
 
         $faq = $this->get(route('faq-charges'))->assertOk();
-        $faq->assertSee('Jannayaks Profile', false);
+        $faq->assertSee('JanNayaks Profile', false);
         $faq->assertDontSee('പ്രഗൽഭർ', false);
         $faq->assertDontSee('പ്രമുഖർ', false);
         $faq->assertDontSee('പ്രശസ്തർ', false);

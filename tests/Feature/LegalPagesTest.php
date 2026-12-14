@@ -66,7 +66,7 @@ class LegalPagesTest extends TestCase
     {
         $this->get('/terms')
             ->assertOk()
-            ->assertSee('Jannayaks is used as a trademark of Vintara Digiventures LLP.', false)
+            ->assertSee('JanNayaks is used as a trademark of Vintara Digiventures LLP.', false)
             ->assertDontSee('Any trademark application or registration statement must accurately reflect its actual status.', false)
             ->assertSee('You must be at least 18 years old', false)
             ->assertDontSee('IconsHerald', false)
@@ -84,12 +84,12 @@ class LegalPagesTest extends TestCase
             ->assertSee('If the annual hosting renewal fee is not paid by its due date, the profile will be taken down seven days after the due date.', false)
             ->assertSee('Renewal fees are used to meet hosting and infrastructure costs and are not refundable.', false)
             // Seven-day refund window counted from the dashboard date.
-            ->assertSee('A refund request is permitted only before publication and must reach Jannayaks within seven days from the date the completed profile is made available in the applicant\'s dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date.', false)
+            ->assertSee('A refund request is permitted only before publication and must reach JanNayaks within seven days from the date the completed profile is made available in the applicant\'s dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date.', false)
             // The seven days do not replace approval.
             ->assertSee('The seven-day period only determines when refund eligibility ends. It does not replace the applicant\'s approval. A profile is published only after the applicant has confirmed approval through the approval checkbox.', false)
             // Liability limit.
             ->assertSee('Disclaimer and limitation of liability', false)
-            ->assertSee('To the extent permitted by law, the total liability of Vintara Digiventures LLP to you for any claim arising from the service is limited to the amount you have actually paid to Jannayaks.', false)
+            ->assertSee('To the extent permitted by law, the total liability of Vintara Digiventures LLP to you for any claim arising from the service is limited to the amount you have actually paid to JanNayaks.', false)
             // English version prevails.
             ->assertSee('These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.', false)
             ->assertSee('ഈ പേജുകൾ ഇംഗ്ലീഷിലും മലയാളത്തിലും ലഭ്യമാണ്. രണ്ട് പതിപ്പുകൾക്കിടയിൽ എന്തെങ്കിലും വ്യത്യാസമുണ്ടെങ്കിൽ ഇംഗ്ലീഷ് പതിപ്പിനായിരിക്കും പ്രാബല്യം.', false)
@@ -123,7 +123,7 @@ class LegalPagesTest extends TestCase
     {
         $this->get('/refund-policy')
             ->assertOk()
-            ->assertSee('A refund request is permitted only before publication and must reach Jannayaks within seven days from the date the completed profile is made available in the applicant\'s dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date.', false)
+            ->assertSee('A refund request is permitted only before publication and must reach JanNayaks within seven days from the date the completed profile is made available in the applicant\'s dashboard. A notification is also sent by email or WhatsApp, but the seven days are counted from the dashboard date.', false)
             ->assertSee('The seven-day period only determines when refund eligibility ends. It does not replace the applicant\'s approval. A profile is published only after the applicant has confirmed approval through the approval checkbox.', false)
             ->assertSee('Annual hosting renewal fees are not refundable.', false)
             ->assertSee('Renewal fees', false)
@@ -150,11 +150,11 @@ class LegalPagesTest extends TestCase
     {
         $this->get('/disclaimer')
             ->assertOk()
-            ->assertSee('Information on Jannayaks', false)
+            ->assertSee('Information on JanNayaks', false)
             ->assertSee('It is not an official certificate, professional licence, award, recommendation or guarantee.', false)
             ->assertSee('does not independently verify every statement', false)
             ->assertSee('Grievance Redressal page', false)
-            ->assertSee('Jannayaks-ലെ വിവരങ്ങളെക്കുറിച്ച്', false)
+            ->assertSee('JanNayaks-ലെ വിവരങ്ങളെക്കുറിച്ച്', false)
             ->assertSee('അത് ഔദ്യോഗിക സർട്ടിഫിക്കറ്റോ Professional Licence-ഓ Award-ഓ ശുപാർശയോ ഉറപ്പോ അല്ല.', false)
             ->assertSee('These pages are provided in English and Malayalam. If there is any difference between the two versions, the English version prevails.', false);
     }
@@ -164,7 +164,7 @@ class LegalPagesTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Editorial and Information Notice', false)
-            ->assertSee('If Jannayaks declines an application before publication, the full amount paid, including applicable taxes, will be refunded.', false)
+            ->assertSee('If JanNayaks declines an application before publication, the full amount paid, including applicable taxes, will be refunded.', false)
             ->assertSee('Editorial, വിവര അറിയിപ്പ്', false)
             ->assertSee('<a href="'.route('legal.disclaimer').'"', false);
     }

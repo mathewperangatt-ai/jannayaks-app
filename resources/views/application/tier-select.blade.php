@@ -8,7 +8,7 @@
 <section class="card stack">
     <div>
         <span class="tag">STEP 1 OF 3</span>
-        <span class="list-pill">Jannayaks Profile</span>
+        <span class="list-pill">JanNayaks Profile</span>
         <span style="float:right" role="navigation" aria-label="Language">
             @if($ml)
                 <a class="list-pill" style="text-decoration:none" href="{{ request()->fullUrlWithQuery(['lang' => 'en']) }}" lang="en">English</a>
@@ -24,7 +24,7 @@
         <div class="warnbox" role="alert">{{ $emailNotice }}</div>
     @endif
     <p class="sub">
-        {{ $ml ? 'ഒരു Jannayaks Profile മാത്രമേയുള്ളൂ. എല്ലാവരും ഒരേ ഓൺലൈൻ അഭിമുഖത്തിന് ഉത്തരം നൽകുന്നു.' : 'There is one Jannayaks Profile. Everyone answers the same Online Interview.' }}
+        {{ $ml ? 'ഒരു JanNayaks Profile മാത്രമേയുള്ളൂ. എല്ലാവരും ഒരേ ഓൺലൈൻ അഭിമുഖത്തിന് ഉത്തരം നൽകുന്നു.' : 'There is one JanNayaks Profile. Everyone answers the same Online Interview.' }}
     </p>
 
     @php($standardQuote = \App\Support\PricingAmounts::forStandardProfile())
@@ -94,7 +94,7 @@
                 <input id="preferred_slug" name="preferred_slug" type="text" pattern="^[a-z0-9]+(?:[.\-][a-z0-9]+)*$" maxlength="128" value="{{ old('preferred_slug') }}" placeholder="e.g. arun.kumar">
                 <div class="hint" id="slug-preview" style="display:none">{{ $ml ? 'നിങ്ങളുടെ പ്രൊഫൈൽ URL:' : 'Your profile URL:' }} <b class="mono">jannayaks.in/<span id="slug-preview-value"></span></b></div>
                 <div id="slug-suggestions" class="hint" style="display:none"></div>
-                <div class="hint">{{ $ml ? 'ഇത് ഓപ്ഷണലാണ്. നിങ്ങൾ നൽകുന്ന ഇഷ്ടപ്പെട്ട പേര്, ലഭ്യതയ്ക്കും URL ഫോർമാറ്റിനും വിധേയമായി, നിങ്ങളുടെ വ്യക്തിഗത Jannayaks പ്രൊഫൈൽ ലിങ്ക് സൃഷ്ടിക്കാൻ ഉപയോഗിക്കുന്നു. നിങ്ങൾ സ്വയം ഒരു username സൃഷ്ടിക്കേണ്ടതില്ല. പ്രൊഫൈൽ പ്രസിദ്ധീകരിച്ചുകഴിഞ്ഞാൽ അതിന്റെ URL മാറ്റാൻ കഴിയില്ല.' : 'Optional. Your preferred name is used to create your personalised Jannayaks profile URL, subject to availability and URL formatting requirements. You do not invent a username. Once your profile is published, its URL cannot be changed.' }}</div>
+                <div class="hint">{{ $ml ? 'ഇത് ഓപ്ഷണലാണ്. നിങ്ങൾ നൽകുന്ന ഇഷ്ടപ്പെട്ട പേര്, ലഭ്യതയ്ക്കും URL ഫോർമാറ്റിനും വിധേയമായി, നിങ്ങളുടെ വ്യക്തിഗത JanNayaks പ്രൊഫൈൽ ലിങ്ക് സൃഷ്ടിക്കാൻ ഉപയോഗിക്കുന്നു. നിങ്ങൾ സ്വയം ഒരു username സൃഷ്ടിക്കേണ്ടതില്ല. പ്രൊഫൈൽ പ്രസിദ്ധീകരിച്ചുകഴിഞ്ഞാൽ അതിന്റെ URL മാറ്റാൻ കഴിയില്ല.' : 'Optional. Your preferred name is used to create your personalised JanNayaks profile URL, subject to availability and URL formatting requirements. You do not invent a username. Once your profile is published, its URL cannot be changed.' }}</div>
                 @error('preferred_slug')<div class="hint" style="color:#7a1414">{{ $message }}</div>@enderror
             </div>
             <div class="field">
@@ -112,20 +112,20 @@
                 <label for="contact_whatsapp">{{ $ml ? 'വാട്ട്സ്ആപ്പ് നമ്പർ (ഓപ്ഷണൽ)' : 'WhatsApp number (optional)' }}</label>
                 <input id="contact_whatsapp" name="contact_whatsapp" type="tel" maxlength="32" value="{{ old('contact_whatsapp') }}" autocomplete="tel">
                 @error('contact_whatsapp')<div class="hint" style="color:#7a1414">{{ $message }}</div>@enderror
-                <div class="hint">{{ $ml ? 'നിങ്ങളുമായി അപേക്ഷയെയും പ്രൊഫൈലിനെയും സംബന്ധിച്ച് ആശയവിനിമയം നടത്തുന്നതിനായി മാത്രമാണ് ഫോൺ നമ്പറും WhatsApp നമ്പറും ശേഖരിക്കുന്നത്. ഈ നമ്പറുകൾ നിങ്ങളുടെ Jannayaks പൊതുപ്രൊഫൈലിൽ പ്രദർശിപ്പിക്കുന്നതല്ല.' : 'Your phone and WhatsApp numbers are collected solely for communication with you regarding your application and profile. They will not be displayed on your public Jannayaks profile.' }}</div>
+                <div class="hint">{{ $ml ? 'നിങ്ങളുമായി അപേക്ഷയെയും പ്രൊഫൈലിനെയും സംബന്ധിച്ച് ആശയവിനിമയം നടത്തുന്നതിനായി മാത്രമാണ് ഫോൺ നമ്പറും WhatsApp നമ്പറും ശേഖരിക്കുന്നത്. ഈ നമ്പറുകൾ നിങ്ങളുടെ JanNayaks പൊതുപ്രൊഫൈലിൽ പ്രദർശിപ്പിക്കുന്നതല്ല.' : 'Your phone and WhatsApp numbers are collected solely for communication with you regarding your application and profile. They will not be displayed on your public JanNayaks profile.' }}</div>
             </div>
         </div>
 
         <div class="missbox" role="note" id="contactNote" style="margin-top:14px">
-            {{ $ml ? 'വിശ്വസനീയമായ ഒരു ബന്ധപ്പെടൽ മാർഗമെങ്കിലും (ഇമെയിൽ അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ) നൽകുക. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി Jannayaks നിങ്ങളുമായി ബന്ധപ്പെടും.' : 'Provide at least one reliable contact method (email or mobile). Jannayaks will contact you for editorial review and to confirm the finished profile.' }}
+            {{ $ml ? 'വിശ്വസനീയമായ ഒരു ബന്ധപ്പെടൽ മാർഗമെങ്കിലും (ഇമെയിൽ അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ) നൽകുക. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി JanNayaks നിങ്ങളുമായി ബന്ധപ്പെടും.' : 'Provide at least one reliable contact method (email or mobile). JanNayaks will contact you for editorial review and to confirm the finished profile.' }}
         </div>
 
         <label class="field" style="display:flex;gap:10px;align-items:flex-start;margin-top:16px">
             <input type="checkbox" name="solicitation_declaration" value="1" required style="margin-top:3px">
             @if($ml)
-                <span lang="ml" style="font-size:12.5px;line-height:1.8">Jannayaks വ്യക്തിപരവും തൊഴിൽപരവുമായ നേട്ടങ്ങൾ രേഖപ്പെടുത്തുന്നതിനുള്ള ഡിജിറ്റൽ ഗാലറിയാണെന്നും പ്രൊഫഷണൽ സേവനങ്ങളുടെ പരസ്യത്തിനോ ഉപഭോക്താക്കളെ ആകർഷിക്കുന്നതിനോ ബിസിനസ് പ്രചാരണത്തിനോ ഉള്ള വേദിയല്ലെന്നും ഞാൻ മനസ്സിലാക്കുന്നു. എന്റെ പ്രൊഫൈലിലോ സമർപ്പിക്കുന്ന ഉള്ളടക്കത്തിലോ ഇത്തരം പരസ്യങ്ങളോ പ്രചാരണങ്ങളോ ഉൾപ്പെടുത്തില്ലെന്ന് ഞാൻ സമ്മതിക്കുന്നു. അത്തരം ഉള്ളടക്കം ഉൾപ്പെട്ടിട്ടുണ്ടെങ്കിൽ അത് നീക്കം ചെയ്യാൻ Jannayaks-ന് ഞാൻ അനുമതി നൽകുന്നു.</span>
+                <span lang="ml" style="font-size:12.5px;line-height:1.8">JanNayaks വ്യക്തിപരവും തൊഴിൽപരവുമായ നേട്ടങ്ങൾ രേഖപ്പെടുത്തുന്നതിനുള്ള ഡിജിറ്റൽ ഗാലറിയാണെന്നും പ്രൊഫഷണൽ സേവനങ്ങളുടെ പരസ്യത്തിനോ ഉപഭോക്താക്കളെ ആകർഷിക്കുന്നതിനോ ബിസിനസ് പ്രചാരണത്തിനോ ഉള്ള വേദിയല്ലെന്നും ഞാൻ മനസ്സിലാക്കുന്നു. എന്റെ പ്രൊഫൈലിലോ സമർപ്പിക്കുന്ന ഉള്ളടക്കത്തിലോ ഇത്തരം പരസ്യങ്ങളോ പ്രചാരണങ്ങളോ ഉൾപ്പെടുത്തില്ലെന്ന് ഞാൻ സമ്മതിക്കുന്നു. അത്തരം ഉള്ളടക്കം ഉൾപ്പെട്ടിട്ടുണ്ടെങ്കിൽ അത് നീക്കം ചെയ്യാൻ JanNayaks-ന് ഞാൻ അനുമതി നൽകുന്നു.</span>
             @else
-                <span style="font-size:12.5px;line-height:1.7">I understand that Jannayaks is a digital gallery for documenting personal and professional achievements, not a platform for advertising professional services, soliciting clients or promoting businesses. I agree not to include advertisements, business solicitations or promotional material in my profile or submitted content. I authorise Jannayaks to remove such content if included.</span>
+                <span style="font-size:12.5px;line-height:1.7">I understand that JanNayaks is a digital gallery for documenting personal and professional achievements, not a platform for advertising professional services, soliciting clients or promoting businesses. I agree not to include advertisements, business solicitations or promotional material in my profile or submitted content. I authorise JanNayaks to remove such content if included.</span>
             @endif
         </label>
         @error('solicitation_declaration')<div class="hint" style="color:#7a1414">{{ $message }}</div>@enderror
@@ -151,8 +151,8 @@
         note.style.background = ok ? '#eef7f1' : '#fbefee';
         note.style.color = ok ? '#0e4a23' : '#5a0b0b';
         note.textContent = ok
-            ? @json($ml ? 'ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ രേഖപ്പെടുത്തി. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി Jannayaks നിങ്ങളുമായി ബന്ധപ്പെടും.' : 'Contact information captured. You can add more or update them later in the application dashboard.')
-            : @json($ml ? 'വിശ്വസനീയമായ ഒരു ബന്ധപ്പെടൽ മാർഗമെങ്കിലും (ഇമെയിൽ അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ) നൽകുക. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി Jannayaks നിങ്ങളുമായി ബന്ധപ്പെടും.' : 'Provide at least one reliable contact method (email or mobile). Jannayaks will contact you for editorial review and to confirm the finished profile.');
+            ? @json($ml ? 'ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ രേഖപ്പെടുത്തി. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി JanNayaks നിങ്ങളുമായി ബന്ധപ്പെടും.' : 'Contact information captured. You can add more or update them later in the application dashboard.')
+            : @json($ml ? 'വിശ്വസനീയമായ ഒരു ബന്ധപ്പെടൽ മാർഗമെങ്കിലും (ഇമെയിൽ അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ) നൽകുക. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി JanNayaks നിങ്ങളുമായി ബന്ധപ്പെടും.' : 'Provide at least one reliable contact method (email or mobile). JanNayaks will contact you for editorial review and to confirm the finished profile.');
     }
     if (email) email.addEventListener('input', syncContact);
     document.querySelectorAll('button.slug-suggestion').forEach(function(btn){

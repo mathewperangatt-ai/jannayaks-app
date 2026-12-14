@@ -1,9 +1,9 @@
 @extends('layouts.public')
 
-@section('title', 'Gallery — Jannayaks')
-@section('seoDescription', 'Browse published Jannayaks profiles — editorially prepared profiles of people in public life.')
+@section('title', 'Gallery — JanNayaks')
+@section('seoDescription', 'Browse published JanNayaks profiles — editorially prepared profiles of people in public life.')
 @section('seoCanonical', route('gallery.index'))
-@section('schemaJson', app(\App\Services\StructuredDataService::class)->encode(app(\App\Services\StructuredDataService::class)->webPageGraph(route('gallery.index'), 'Gallery — Jannayaks')))
+@section('schemaJson', app(\App\Services\StructuredDataService::class)->encode(app(\App\Services\StructuredDataService::class)->webPageGraph(route('gallery.index'), 'Gallery — JanNayaks')))
 
 @section('content')
 <p class="eyebrow">Public gallery</p>

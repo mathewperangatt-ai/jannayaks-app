@@ -22,7 +22,7 @@ class GoogleOnlyResetNoticeMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Jannayaks account signs in with Google',
+            subject: 'Your JanNayaks account signs in with Google',
         );
     }
 

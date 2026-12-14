@@ -3,7 +3,7 @@
 @push('head')
 <meta name="robots" content="noindex, nofollow">
 @endpush
-@section('title', 'Something went wrong — Jannayaks')
+@section('title', 'Something went wrong — JanNayaks')
 
 @push('head')
 <style>
@@ -23,7 +23,7 @@
     <p class="e500-code">Error 500</p>
     <h1 class="e500-title">Something went wrong on our side.</h1>
     <p class="e500-text">
-        Jannayaks encountered a temporary problem and could not complete your request.
+        JanNayaks encountered a temporary problem and could not complete your request.
         Please try again in a little while.
     </p>
     <div class="e500-actions">

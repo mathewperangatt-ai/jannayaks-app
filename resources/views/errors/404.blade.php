@@ -3,7 +3,7 @@
 @push('head')
 <meta name="robots" content="noindex, nofollow">
 @endpush
-@section('title', 'Page not found — Jannayaks')
+@section('title', 'Page not found — JanNayaks')
 
 @push('head')
 <style>
@@ -25,7 +25,7 @@
     <p class="e404-code">Error 404</p>
     <h1 class="e404-title">This page could not be found.</h1>
     <p class="e404-text">
-        The address you followed does not match a page on Jannayaks. It may have been
+        The address you followed does not match a page on JanNayaks. It may have been
         renamed, retired, or typed incorrectly.
     </p>
     <div class="e404-actions">

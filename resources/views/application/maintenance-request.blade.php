@@ -22,7 +22,7 @@
     <h1 class="maint-title">Request a profile update</h1>
 
     <p class="maint-lead">
-        Your published profile is maintained by the Jannayaks editorial team — it is never edited
+        Your published profile is maintained by the JanNayaks editorial team — it is never edited
         directly by you or published without your approval. Describe <b>all the changes you would
         like together in this one request</b>: factual corrections, biography or designation changes,
         additions or removals, and photograph replacement. Photograph replacement is part of this
@@ -51,7 +51,7 @@
             <b>Substantial rewriting is quoted before work begins.</b> This profile's complimentary update for the current
             3-month cycle has already been used. You may still submit this request. This form does not
             collect payment. Typographical and factual corrections are always free. If substantial
-            rewriting is needed, the Jannayaks team will assess it individually, quote the work, and
+            rewriting is needed, the JanNayaks team will assess it individually, quote the work, and
             contact you for approval before any work begins. The next complimentary window opens
             {{ $eligibility['next_eligible_on']->format('d M Y') }}.
         @endif

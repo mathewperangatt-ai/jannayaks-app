@@ -61,7 +61,7 @@ class StructuredDataTest extends TestCase
 
         $this->assertArrayHasKey('WebSite', $nodes);
         $site = $nodes['WebSite'];
-        $this->assertSame('Jannayaks', $site['name']);
+        $this->assertSame('JanNayaks', $site['name']);
         $this->assertSame(url('/'), $site['url']);
         $this->assertStringContainsString('A Digital Gallery of Notable People Across All Fields', $site['description']);
 
@@ -130,10 +130,10 @@ class StructuredDataTest extends TestCase
     public function test_static_pages_have_webpage_schema_and_faq_has_no_faqpage(): void
     {
         foreach ([
-            '/gallery' => 'Gallery — Jannayaks',
-            '/recommend' => 'Recommend Someone You May Know — Jannayaks',
-            '/request-invitation' => 'Request an Invitation — Jannayaks',
-            '/faq-charges' => 'FAQ & Charges — Jannayaks',
+            '/gallery' => 'Gallery — JanNayaks',
+            '/recommend' => 'Recommend Someone You May Know — JanNayaks',
+            '/request-invitation' => 'Request an Invitation — JanNayaks',
+            '/faq-charges' => 'FAQ & Charges — JanNayaks',
         ] as $path => $name) {
             $nodes = $this->nodesByType($path);
 

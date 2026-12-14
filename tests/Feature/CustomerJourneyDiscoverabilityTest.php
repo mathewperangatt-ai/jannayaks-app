@@ -69,7 +69,7 @@ class CustomerJourneyDiscoverabilityTest extends TestCase
         $this->actingAs($member)->get(route('applications.media', $application))
             ->assertOk()
             ->assertSee('You may upload up to 3 photographs for your profile, separately from the Online Interview.', false)
-            ->assertSee('any enhanced version stays private unless Jannayaks approves it', false);
+            ->assertSee('any enhanced version stays private unless JanNayaks approves it', false);
 
         $application->refresh();
         $this->assertNotNull($application->profile_id);

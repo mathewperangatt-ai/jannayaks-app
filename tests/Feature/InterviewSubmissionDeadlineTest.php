@@ -28,9 +28,9 @@ class InterviewSubmissionDeadlineTest extends TestCase
 
     private const INTRO_ML_DELETION = 'പതിനൊന്നാം ദിവസം സ്ഥിരമായി ഇല്ലാതാക്കുന്നതാണ്. നിങ്ങളുടെ അക്കൗണ്ട് സജീവമായി തുടരും.';
 
-    private const PREPARATION_EN = 'for the Jannayaks team to prepare and review your profile before sharing it with you for your approval.';
+    private const PREPARATION_EN = 'for the JanNayaks team to prepare and review your profile before sharing it with you for your approval.';
 
-    private const PREPARATION_ML = 'Jannayaks ടീമിന് <b>72 മണിക്കൂർ വരെ</b> സമയം അനുവദിക്കുക.';
+    private const PREPARATION_ML = 'JanNayaks ടീമിന് <b>72 മണിക്കൂർ വരെ</b> സമയം അനുവദിക്കുക.';
 
     private const REMINDER_EN = 'from the day you first started this questionnaire — submit by the end of';
 

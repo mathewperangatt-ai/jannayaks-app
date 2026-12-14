@@ -284,13 +284,13 @@ class ProfileUrlService
             $profile->loadMissing('application');
             $application = $profile->application;
             if ($application instanceof Application && $application->memberDirectEditsLocked()) {
-                throw new InvalidArgumentException('Your profile URL is locked after approval. Contact Jannayaks if a correction is required.');
+                throw new InvalidArgumentException('Your profile URL is locked after approval. Contact JanNayaks if a correction is required.');
             }
             if ($profile->status === 'published' || $profile->published_at !== null) {
-                throw new InvalidArgumentException('Published profile URLs cannot be changed directly. Contact Jannayaks if a correction is required.');
+                throw new InvalidArgumentException('Published profile URLs cannot be changed directly. Contact JanNayaks if a correction is required.');
             }
             if ($this->hasPermanentPersonalSlug($profile) && $this->normalizePersonalSlug((string) $profile->slug) !== $this->normalizePersonalSlug($rawSlug)) {
-                throw new InvalidArgumentException('Your personal URL is permanent once chosen. Contact Jannayaks if a correction is required.');
+                throw new InvalidArgumentException('Your personal URL is permanent once chosen. Contact JanNayaks if a correction is required.');
             }
         }
 

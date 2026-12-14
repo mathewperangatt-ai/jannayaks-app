@@ -47,7 +47,7 @@ class GoogleController extends Controller
 
         $googleId = (string) $googleUser->getId();
         $email = $googleUser->getEmail();
-        $name = $googleUser->getName() ?: 'Jannayaks Member';
+        $name = $googleUser->getName() ?: 'JanNayaks Member';
 
         if (! is_string($email) || trim($email) === '') {
             return redirect()->route('login')->withErrors([

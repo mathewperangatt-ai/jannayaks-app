@@ -1,12 +1,12 @@
 @extends('layouts.public', ['htmlLang' => $language === 'ml' ? 'ml' : 'en', 'nav' => 'gallery'])
 
-@section('title', 'Customer preview — Jannayaks')
+@section('title', 'Customer preview — JanNayaks')
 
 @php
     $malayalamShown = $malayalam && filled($malayalam->body);
     $consentText = $malayalamShown
-        ? 'എന്റെ അംഗീകാരത്തിനായി സമർപ്പിച്ചിട്ടുള്ള പൂർത്തിയായ പ്രൊഫൈൽ, അതിൽ എന്റെ പരിശോധനയ്ക്കായി ലഭ്യമാക്കിയിട്ടുള്ള English കൂടാതെ/അല്ലെങ്കിൽ Malayalam പതിപ്പുകൾ ഉൾപ്പെടെ, ഞാൻ പരിശോധിച്ചിട്ടുണ്ടെന്ന് സ്ഥിരീകരിക്കുന്നു. എനിക്ക് പരിശോധനയ്ക്കായി നൽകിയിട്ടുള്ള പതിപ്പുകളിലെ ഉള്ളടക്കം അംഗീകരിക്കുകയും അവ Jannayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നതിന് സമ്മതം നൽകുകയും ചെയ്യുന്നു.'
-        : 'I confirm that I have reviewed the completed profile submitted to me for approval, including the English and/or Malayalam version(s) made available for my review. I approve the content of the version(s) presented to me and consent to their publication on Jannayaks.';
+        ? 'എന്റെ അംഗീകാരത്തിനായി സമർപ്പിച്ചിട്ടുള്ള പൂർത്തിയായ പ്രൊഫൈൽ, അതിൽ എന്റെ പരിശോധനയ്ക്കായി ലഭ്യമാക്കിയിട്ടുള്ള English കൂടാതെ/അല്ലെങ്കിൽ Malayalam പതിപ്പുകൾ ഉൾപ്പെടെ, ഞാൻ പരിശോധിച്ചിട്ടുണ്ടെന്ന് സ്ഥിരീകരിക്കുന്നു. എനിക്ക് പരിശോധനയ്ക്കായി നൽകിയിട്ടുള്ള പതിപ്പുകളിലെ ഉള്ളടക്കം അംഗീകരിക്കുകയും അവ JanNayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നതിന് സമ്മതം നൽകുകയും ചെയ്യുന്നു.'
+        : 'I confirm that I have reviewed the completed profile submitted to me for approval, including the English and/or Malayalam version(s) made available for my review. I approve the content of the version(s) presented to me and consent to their publication on JanNayaks.';
 @endphp
 
 @section('content')
@@ -52,9 +52,9 @@
         @if($maintenanceActive && isset($canApproveMaintenance) && $canApproveMaintenance)
             <div style="margin-top:18px">
                 <h3 style="font:600 13.5px var(--fb, sans-serif);color:var(--navy,#214d68);margin:0 0 4px">Your updated profile is ready for approval</h3>
-                <p style="margin:0 0 10px;font-size:13px;color:#6B7280">The editorial team has prepared your updated profile. Review it above, then approve it, or request minor corrections. It becomes public only after Jannayaks publishes it.</p>
+                <p style="margin:0 0 10px;font-size:13px;color:#6B7280">The editorial team has prepared your updated profile. Review it above, then approve it, or request minor corrections. It becomes public only after JanNayaks publishes it.</p>
 
-                <form method="POST" action="{{ route('applications.maintenance.approve', $application) }}" style="margin:0 0 16px" onsubmit="return confirm('Approve this updated profile? Jannayaks will then complete the publication.');">
+                <form method="POST" action="{{ route('applications.maintenance.approve', $application) }}" style="margin:0 0 16px" onsubmit="return confirm('Approve this updated profile? JanNayaks will then complete the publication.');">
                     @csrf
                     <input type="hidden" name="english_editorial_content_id" value="{{ $english->id }}">
                     @error('maintenance_approval')
@@ -85,13 +85,13 @@
             <p style="margin:14px 0 0;font-size:13px;background:#FFFBEB;border:1px solid #f2e2bd;border-radius:8px;padding:10px 12px">Your correction request is with the editorial team. The corrected profile will return here for your approval.</p>
         @elseif($maintenanceActive && isset($maintenanceApproved) && $maintenanceApproved)
             <p style="margin:14px 0 0;font-size:13px;background:#F0FDF4;border:1px solid #d4e8da;border-radius:8px;padding:10px 12px">
-                <b>Customer approved — ready for final Jannayaks publication.</b> Your updated profile was approved{{ $application->customer_approved_at ? ' on '.$application->customer_approved_at->format('d M Y') : '' }}. Jannayaks staff completes the publication.
+                <b>Customer approved — ready for final JanNayaks publication.</b> Your updated profile was approved{{ $application->customer_approved_at ? ' on '.$application->customer_approved_at->format('d M Y') : '' }}. JanNayaks staff completes the publication.
             </p>
         @elseif($canApprove)
             <div style="margin-top:18px">
                 <h3 style="font:600 13.5px var(--fb, sans-serif);color:var(--navy,#214d68);margin:0 0 4px">Approve for publication</h3>
-                <p style="margin:0 0 10px;font-size:13px;color:#6B7280">By approving, you consent to this profile — exactly as presented above — being published on Jannayaks. Approval does not publish it by itself — Jannayaks staff completes publication.</p>
-                <form method="POST" action="{{ route('applications.preview.approve', $application) }}" onsubmit="return confirm('Approve this profile, exactly as presented above, for publication on Jannayaks?');">
+                <p style="margin:0 0 10px;font-size:13px;color:#6B7280">By approving, you consent to this profile — exactly as presented above — being published on JanNayaks. Approval does not publish it by itself — JanNayaks staff completes publication.</p>
+                <form method="POST" action="{{ route('applications.preview.approve', $application) }}" onsubmit="return confirm('Approve this profile, exactly as presented above, for publication on JanNayaks?');">
                     @csrf
                     <input type="hidden" name="english_editorial_content_id" value="{{ $english->id }}">
                     <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px">

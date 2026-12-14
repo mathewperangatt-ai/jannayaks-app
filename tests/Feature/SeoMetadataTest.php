@@ -35,7 +35,7 @@ class SeoMetadataTest extends TestCase
         $this->assertStringNotContainsString('noindex', $content);
 
         // OG + Twitter.
-        $this->assertStringContainsString('property="og:site_name" content="Jannayaks"', $content);
+        $this->assertStringContainsString('property="og:site_name" content="JanNayaks"', $content);
         $this->assertMatchesRegularExpression('#<meta property="og:title" content="[^"]+">#i', $content);
         $this->assertMatchesRegularExpression('#<meta property="og:description" content="[^"]+">#i', $content);
         $this->assertMatchesRegularExpression('#<meta property="og:url" content="[^"]+">#i', $content);
@@ -112,7 +112,7 @@ class SeoMetadataTest extends TestCase
         // OG matches the profile; canonical/og:url agree.
         $this->assertMatchesRegularExpression('#<meta property="og:url" content="[^"]+/t\.gopalakrishnan">#i', $content);
         $this->assertMatchesRegularExpression('#<link rel="canonical" href="[^"]+/t\.gopalakrishnan">#i', $content);
-        $this->assertMatchesRegularExpression('#<meta property="og:title" content="T\. Gopalakrishnan — Jannayaks">#i', $content);
+        $this->assertMatchesRegularExpression('#<meta property="og:title" content="T\. Gopalakrishnan — JanNayaks">#i', $content);
         $this->assertStringContainsString('property="og:type" content="profile"', $content);
 
         // Twitter card present; noindex unchanged.
@@ -123,10 +123,10 @@ class SeoMetadataTest extends TestCase
     public function test_static_pages_have_descriptions_and_social_tags(): void
     {
         foreach ([
-            '/gallery' => 'Browse published Jannayaks profiles',
+            '/gallery' => 'Browse published JanNayaks profiles',
             '/recommend' => 'Recommend someone whose life',
-            '/request-invitation' => 'Request an invitation to create a Jannayaks profile',
-            '/faq-charges' => 'Jannayaks Profile charges',
+            '/request-invitation' => 'Request an invitation to create a JanNayaks profile',
+            '/faq-charges' => 'JanNayaks Profile charges',
         ] as $path => $fragment) {
             $response = $this->get($path);
             $response->assertOk();
@@ -147,9 +147,9 @@ class SeoMetadataTest extends TestCase
         $response->assertOk();
         $content = $response->getContent();
 
-        $this->assertStringContainsString('name="description" content="Search published Jannayaks profiles by name, area or PIN code."', $content);
+        $this->assertStringContainsString('name="description" content="Search published JanNayaks profiles by name, area or PIN code."', $content);
         $this->assertStringNotContainsString('Gopalakrishnan" name="description"', $content);
         $this->assertStringNotContainsString('noindex', $content);
-        $this->assertMatchesRegularExpression('#<title>Search: Gopalakrishnan — Search — Jannayaks</title>#i', $content);
+        $this->assertMatchesRegularExpression('#<title>Search: Gopalakrishnan — Search — JanNayaks</title>#i', $content);
     }
 }

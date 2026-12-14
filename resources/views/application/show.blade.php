@@ -2,7 +2,7 @@
 
 @section('content')
 <style>
-    /* Dashboard card — public Jannayaks design tokens (sage/blue/saffron) */
+    /* Dashboard card — public JanNayaks design tokens (sage/blue/saffron) */
     .dash-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 10.5px/1.2 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c77e2e}
     .dash-eyebrow .tag{letter-spacing:.02em;text-transform:none}
     .dash-name{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(26px,4vw,36px);line-height:1.12;color:#214d68;margin:0 0 14px;letter-spacing:-.01em}
@@ -79,7 +79,7 @@
                     <span class="dash-pill dash-ref">Ref&nbsp;<b>{{ $application->profile->reference_code }}</b></span>
                 @endif
                 @if($isLivingProfile)
-                    <span class="dash-pill">Jannayaks Profile</span>
+                    <span class="dash-pill">JanNayaks Profile</span>
                     <span class="dash-pill">{{ $standardQuote['amount_incl_formatted'] }} (incl. GST)</span>
                 @endif
                 <span class="dash-pill">Started {{ $application->intake_started_at ? $application->intake_started_at->format('d M Y') : '—' }}</span>
@@ -147,7 +147,7 @@
         @php
             $editorialStage = match ($application->status) {
                 \App\Models\Application::STATUS_IN_EDITORIAL_REVIEW => 'Editorial review is underway.',
-                \App\Models\Application::STATUS_EDITORIAL_APPROVED => 'Editorial review is complete. Waiting for Jannayaks to release your profile preview.',
+                \App\Models\Application::STATUS_EDITORIAL_APPROVED => 'Editorial review is complete. Waiting for JanNayaks to release your profile preview.',
                 default => 'Profile preparation is underway.',
             };
         @endphp
@@ -158,7 +158,7 @@
                     @if($canPreview)
                         Your Online Interview is complete. Review your finished profile when ready, request included revisions if needed, then approve for publication.
                     @else
-                        Your Online Interview has been submitted. Please wait for the Jannayaks editorial team to contact you.
+                        Your Online Interview has been submitted. Please wait for the JanNayaks editorial team to contact you.
                         {{ $editorialStage }} You will review and approve your profile here before publication.
                     @endif
                 </p>

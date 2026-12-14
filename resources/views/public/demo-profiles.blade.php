@@ -5,8 +5,8 @@
     $cardLanguage = $ml ? 'ml' : null;
 @endphp
 
-@section('title', 'Demo Profiles — Jannayaks')
-@section('seoDescription', 'Fictional demonstration profiles showing how finished Jannayaks pages read in English and Malayalam.')
+@section('title', 'Demo Profiles — JanNayaks')
+@section('seoDescription', 'Fictional demonstration profiles showing how finished JanNayaks pages read in English and Malayalam.')
 @section('seoCanonical', route('demo-profiles.index'))
 
 @push('head')
@@ -41,8 +41,8 @@
     </div>
     <p class="lede">
         {{ $ml
-            ? 'പൂർത്തിയായ Jannayaks പേജുകൾ ഇംഗ്ലീഷിലും മലയാളത്തിലും എങ്ങനെ കാണപ്പെടുന്നുവെന്ന് കാണിക്കാൻ തയ്യാറാക്കിയ ജനനായക പ്രൊഫൈലുകളും സ്മരണാ രേഖകളും.'
-            : 'Profiles prepared to show how finished Jannayaks pages read, in English and Malayalam.' }}
+            ? 'പൂർത്തിയായ JanNayaks പേജുകൾ ഇംഗ്ലീഷിലും മലയാളത്തിലും എങ്ങനെ കാണപ്പെടുന്നുവെന്ന് കാണിക്കാൻ തയ്യാറാക്കിയ ജനനായക പ്രൊഫൈലുകളും സ്മരണാ രേഖകളും.'
+            : 'Profiles prepared to show how finished JanNayaks pages read, in English and Malayalam.' }}
     </p>
     <p class="dp-note">
         <b>{{ $ml ? 'ഡെമോ' : 'Demo' }}</b>

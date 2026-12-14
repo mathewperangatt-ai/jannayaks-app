@@ -207,7 +207,7 @@
         </div>
     @elseif ($isWaived)
         <div class="warnbox" style="border-left-color:#2e8b57;background:#f1faf4">
-            <div style="color:#0d4721"><b>{{ $ml ? 'ഈ അപേക്ഷയുടെ പേയ്‌മെൻ്റ് Jannayaks ഒഴിവാക്കിയിരിക്കുന്നു. നിങ്ങൾ പണമടയ്ക്കേണ്ടതില്ല.' : 'Payment waived. Jannayaks has waived the payment for this application. No payment is required.' }}</b></div>
+            <div style="color:#0d4721"><b>{{ $ml ? 'ഈ അപേക്ഷയുടെ പേയ്‌മെൻ്റ് JanNayaks ഒഴിവാക്കിയിരിക്കുന്നു. നിങ്ങൾ പണമടയ്ക്കേണ്ടതില്ല.' : 'Payment waived. JanNayaks has waived the payment for this application. No payment is required.' }}</b></div>
             <div style="margin-top:4px;color:#0d4721;font-size:13px">{{ $ml ? 'നിങ്ങളുടെ അപേക്ഷ സാധാരണ എഡിറ്റോറിയൽ പ്രക്രിയയിലൂടെ മുന്നോട്ട് പോകും.' : 'Your application continues through the normal editorial process.' }}</div>
         </div>
         <div class="actions">

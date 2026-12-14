@@ -27,8 +27,8 @@ class PhotoReplacementDecisionMail extends Mailable implements ShouldQueue
     {
         return new Envelope(
             subject: $this->approved
-                ? 'Jannayaks — Your replacement photograph has been published'
-                : 'Jannayaks — Your replacement photograph request',
+                ? 'JanNayaks — Your replacement photograph has been published'
+                : 'JanNayaks — Your replacement photograph request',
         );
     }
 

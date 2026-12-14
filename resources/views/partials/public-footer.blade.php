@@ -1,4 +1,4 @@
-{{-- Shared public footer — Jannayaks.
+{{-- Shared public footer — JanNayaks.
      Typographic, no logo block; grouped Platform/Support/Legal columns.
      Platform and legal links are live routes. ABOUT destinations and Help
      Centre are pending their own pages (kept per the approved footer
@@ -27,7 +27,7 @@
 <div class="jf-inner">
     <div class="jf-grid">
         <div class="jf-brand">
-            <img class="jf-logo" src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=5' }}" alt="Jannayaks — Lives That Inspire">
+            <img class="jf-logo" src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=6' }}" alt="JanNayaks — Lives That Inspire">
             <ul class="jf-contact">
                 <li><a href="mailto:{{ config('jannayaks.contact.public_email') }}">{{ config('jannayaks.contact.public_email') }}</a></li>
                 <li>Founder: <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a></li>
@@ -62,7 +62,7 @@
         </div>
     </div>
     <div class="jf-bottom">
-        <span>© {{ date('Y') }} Jannayaks™ · Vintara Digiventures LLP</span>
+        <span>© {{ date('Y') }} JanNayaks™ · Vintara Digiventures LLP</span>
     </div>
 </div>
 </footer>

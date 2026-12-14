@@ -58,7 +58,7 @@
 <header class="site-nav">
     <div class="nav-inner">
         <a class="nav-logo" href="{{ route('home') }}">
-            <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=5' }}" alt="Jannayaks — Lives That Inspire">
+            <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=6' }}" alt="JanNayaks — Lives That Inspire">
         </a>
         <button type="button" class="nav-menu-btn" id="publicNavBtn" aria-expanded="false" aria-controls="publicNavLinks" aria-label="Open menu">☰</button>
         <ul class="nav-links" id="publicNavLinks">

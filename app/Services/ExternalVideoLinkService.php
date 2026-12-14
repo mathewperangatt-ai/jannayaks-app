@@ -46,7 +46,7 @@ class ExternalVideoLinkService
             && ! $profile->isPubliclyListed()) {
             // After approval but before publication: no direct member video mutations.
             throw ValidationException::withMessages([
-                'url' => 'This profile has been approved. Video link changes must be handled by Jannayaks editorial staff.',
+                'url' => 'This profile has been approved. Video link changes must be handled by JanNayaks editorial staff.',
             ]);
         }
 

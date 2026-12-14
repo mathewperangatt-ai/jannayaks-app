@@ -979,7 +979,7 @@ class RazorpayPaymentService
             'currency' => $amounts['currency'],
             'accept_partial' => false,
             'reference_id' => (string) $payment->transaction_reference,
-            'description' => mb_substr('Jannayaks '.$amounts['label'].' — '.$name, 0, 255),
+            'description' => mb_substr('JanNayaks '.$amounts['label'].' — '.$name, 0, 255),
             'notify' => [
                 'sms' => isset($customer['contact']),
                 'email' => isset($customer['email']),
@@ -1036,7 +1036,7 @@ class RazorpayPaymentService
             'currency' => $amounts['currency'],
             'accept_partial' => false,
             'reference_id' => (string) $payment->transaction_reference,
-            'description' => mb_substr('Jannayaks '.$amounts['label'].' — '.$name, 0, 255),
+            'description' => mb_substr('JanNayaks '.$amounts['label'].' — '.$name, 0, 255),
             'notify' => [
                 'sms' => false,
                 'email' => isset($customer['email']),

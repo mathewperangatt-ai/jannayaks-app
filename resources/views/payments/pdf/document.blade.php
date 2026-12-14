@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>{{ $document['document_title'] }} — Jannayaks</title>
+<title>{{ $document['document_title'] }} — JanNayaks</title>
 <style>
     @page{margin:46px 48px;}
     body{font-family:'DejaVu Sans',sans-serif;color:#1f2924;font-size:12px;line-height:1.55;}
@@ -53,7 +53,7 @@
                 @if(!empty($document['seller_state']))State: {{ $document['seller_state'] }}@endif
             @else
                 <span class="lbl">Issued by</span>
-                Vintara Digiventures LLP — Jannayaks
+                Vintara Digiventures LLP — JanNayaks
             @endif
         </td>
     </tr>
@@ -110,7 +110,7 @@
 </table>
 
 <div class="footer">
-    Jannayaks™ is used as a trademark of Vintara Digiventures LLP. A trademark application has been filed and is pending.<br>
+    JanNayaks™ is used as a trademark of Vintara Digiventures LLP. A trademark application has been filed and is pending.<br>
     This document is generated from a payment confirmed through the payment gateway's server-side verification. It is not an independently verified statement about any profile subject.<br>
     Questions? <span class="tagline">{{ $document['seller_support_email'] ?? 'founder@jannayaks.in' }}</span>
 </div>

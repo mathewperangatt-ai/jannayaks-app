@@ -27,9 +27,9 @@ class CustomerApprovalPublicationTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const MALAYALAM_CONSENT = 'എന്റെ അംഗീകാരത്തിനായി സമർപ്പിച്ചിട്ടുള്ള പൂർത്തിയായ പ്രൊഫൈൽ, അതിൽ എന്റെ പരിശോധനയ്ക്കായി ലഭ്യമാക്കിയിട്ടുള്ള English കൂടാതെ/അല്ലെങ്കിൽ Malayalam പതിപ്പുകൾ ഉൾപ്പെടെ, ഞാൻ പരിശോധിച്ചിട്ടുണ്ടെന്ന് സ്ഥിരീകരിക്കുന്നു. എനിക്ക് പരിശോധനയ്ക്കായി നൽകിയിട്ടുള്ള പതിപ്പുകളിലെ ഉള്ളടക്കം അംഗീകരിക്കുകയും അവ Jannayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നതിന് സമ്മതം നൽകുകയും ചെയ്യുന്നു.';
+    private const MALAYALAM_CONSENT = 'എന്റെ അംഗീകാരത്തിനായി സമർപ്പിച്ചിട്ടുള്ള പൂർത്തിയായ പ്രൊഫൈൽ, അതിൽ എന്റെ പരിശോധനയ്ക്കായി ലഭ്യമാക്കിയിട്ടുള്ള English കൂടാതെ/അല്ലെങ്കിൽ Malayalam പതിപ്പുകൾ ഉൾപ്പെടെ, ഞാൻ പരിശോധിച്ചിട്ടുണ്ടെന്ന് സ്ഥിരീകരിക്കുന്നു. എനിക്ക് പരിശോധനയ്ക്കായി നൽകിയിട്ടുള്ള പതിപ്പുകളിലെ ഉള്ളടക്കം അംഗീകരിക്കുകയും അവ JanNayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നതിന് സമ്മതം നൽകുകയും ചെയ്യുന്നു.';
 
-    private const ENGLISH_CONSENT = 'I confirm that I have reviewed the completed profile submitted to me for approval, including the English and/or Malayalam version(s) made available for my review. I approve the content of the version(s) presented to me and consent to their publication on Jannayaks.';
+    private const ENGLISH_CONSENT = 'I confirm that I have reviewed the completed profile submitted to me for approval, including the English and/or Malayalam version(s) made available for my review. I approve the content of the version(s) presented to me and consent to their publication on JanNayaks.';
 
     private User $admin;
 

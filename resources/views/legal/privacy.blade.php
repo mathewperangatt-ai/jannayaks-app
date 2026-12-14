@@ -1,7 +1,7 @@
 @extends('legal.base', ['legalActive' => 'privacy', 'legalEffectiveDate' => '10 November 2026'])
 
-@section('title', 'Privacy Policy — Jannayaks')
-@section('seoDescription', 'How Jannayaks processes personal data through jannayaks.in under the Digital Personal Data Protection Act, 2023: what we collect, why, processors, retention, your rights and grievances.')
+@section('title', 'Privacy Policy — JanNayaks')
+@section('seoDescription', 'How JanNayaks processes personal data through jannayaks.in under the Digital Personal Data Protection Act, 2023: what we collect, why, processors, retention, your rights and grievances.')
 @section('seoCanonical', route('legal.privacy'))
 @section('legal_heading', 'Privacy Policy')
 @section('legal_intro', 'This Policy is our notice to you about personal data processed through jannayaks.in. It is written to meet the requirements of the Digital Personal Data Protection Act, 2023 (“DPDP Act”) and the Rules made under it, as they come into force.')
@@ -10,16 +10,16 @@
 <h2>English</h2>
 
 <h3>1. Who is responsible</h3>
-<p>Jannayaks (jannayaks.in) is operated by Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. Vintara Digiventures LLP determines the purposes and means of processing personal data through the platform and is the Data Fiduciary for the purposes of the Digital Personal Data Protection Act, 2023, to the extent applicable. In this Policy, “you” means the individual whose personal data is processed.</p>
+<p>JanNayaks (jannayaks.in) is operated by Vintara Digiventures LLP, operating from 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. Vintara Digiventures LLP determines the purposes and means of processing personal data through the platform and is the Data Fiduciary for the purposes of the Digital Personal Data Protection Act, 2023, to the extent applicable. In this Policy, “you” means the individual whose personal data is processed.</p>
 
 <h3>2. Personal data we process</h3>
-<p>Depending on how you use Jannayaks, we may process:</p>
+<p>Depending on how you use JanNayaks, we may process:</p>
 <ul>
     <li>Account and contact information, such as your name, email address, optional telephone number, login details and account preferences.</li>
     <li>Profile and editorial information, such as biography, education, employment, public roles, achievements, dates, affiliations, questionnaire responses, statements, references, links and corrections.</li>
     <li>Location details you provide, including district, local body, ward, state or country.</li>
     <li>Photographs and documents you choose to submit.</li>
-    <li>Transaction information, such as payment status, order and invoice details, transaction identifiers and refund records. Card, UPI and bank authentication details are handled by the payment provider and are not requested or stored by Jannayaks.</li>
+    <li>Transaction information, such as payment status, order and invoice details, transaction identifiers and refund records. Card, UPI and bank authentication details are handled by the payment provider and are not requested or stored by JanNayaks.</li>
     <li>Technical and security information, such as IP address, device and browser details, timestamps, access logs, session information and security events.</li>
     <li>Communications, consent records, support requests, rights requests and grievance submissions.</li>
 </ul>
@@ -35,11 +35,11 @@
 
 <h3>5. Publication and public information</h3>
 <p>A profile becomes public only after the required review, approval and publication steps have been completed. Public information may include the approved biography, selected photographs, professional information and links.</p>
-<p>Information appearing on a published profile can be viewed, indexed, cached, quoted or copied by search engines and other third parties. Removing a profile from Jannayaks cannot guarantee the removal of copies independently held by third parties.</p>
+<p>Information appearing on a published profile can be viewed, indexed, cached, quoted or copied by search engines and other third parties. Removing a profile from JanNayaks cannot guarantee the removal of copies independently held by third parties.</p>
 <p>Private application materials are not automatically part of the public profile. Telephone and WhatsApp contact details are not displayed publicly as part of a profile unless their publication has been expressly authorised. Contact information supplied for application and administrative purposes may be retained for the period reasonably required to provide the service, communicate with you, resolve disputes and meet legal obligations.</p>
 
 <h3>6. Service providers and data locations</h3>
-<p>Jannayaks uses third-party service providers for hosting, databases, network delivery, security, file storage, payment processing, email and AI-assisted profile preparation. These may include Railway, Cloudflare, Razorpay, email providers and AI service providers.</p>
+<p>JanNayaks uses third-party service providers for hosting, databases, network delivery, security, file storage, payment processing, email and AI-assisted profile preparation. These may include Railway, Cloudflare, Razorpay, email providers and AI service providers.</p>
 <p>Some providers may process or store information outside India. We share information only to the extent reasonably necessary for the relevant service, and do not rent private contact information to third parties for their marketing.</p>
 <p>Information may also be disclosed where required by law, a court order or a competent authority, or where reasonably necessary to protect users, the public, the platform or our legal rights.</p>
 
@@ -66,10 +66,10 @@
 <p>For complaints, use the <a href="{{ route('legal.grievance') }}">Grievance Redressal</a> page. You may approach the relevant statutory authority where the applicable law and its complaint mechanism permit.</p>
 
 <h3>10. Age restriction</h3>
-<p>Jannayaks is intended for individuals aged 18 and above. We do not knowingly accept profile applications for persons under 18. If we become aware that personal data of a person under 18 has been submitted contrary to this restriction, we will take appropriate steps in accordance with applicable law.</p>
+<p>JanNayaks is intended for individuals aged 18 and above. We do not knowingly accept profile applications for persons under 18. If we become aware that personal data of a person under 18 has been submitted contrary to this restriction, we will take appropriate steps in accordance with applicable law.</p>
 
 <h3>11. Cookies and similar technologies</h3>
-<p>Jannayaks may use essential cookies and similar technologies needed for login sessions, security and basic website functions. Third-party services used by the website may also use their own technologies. We will provide appropriate information and obtain consent where required by applicable law.</p>
+<p>JanNayaks may use essential cookies and similar technologies needed for login sessions, security and basic website functions. Third-party services used by the website may also use their own technologies. We will provide appropriate information and obtain consent where required by applicable law.</p>
 
 <h3>12. Language</h3>
 <p>This Privacy Policy is provided in English and Malayalam. Both versions are intended to communicate the same policy. If there is any difference between the two versions, the English version prevails.</p>
@@ -83,16 +83,16 @@
 <h2 lang="ml">മലയാളം</h2>
 
 <h3 lang="ml">1. ഉത്തരവാദിത്തമുള്ള സ്ഥാപനം</h3>
-<p lang="ml">Jannayaks (jannayaks.in) പ്രവർത്തിപ്പിക്കുന്നത് Vintara Digiventures LLP ആണ്. സ്ഥാപനത്തിന്റെ വിലാസം: 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. പ്ലാറ്റ്‌ഫോമിലൂടെ വ്യക്തിഗത വിവരങ്ങൾ എന്തിനും എങ്ങനെയും പ്രോസസ്സ് ചെയ്യണമെന്ന് തീരുമാനിക്കുന്ന സ്ഥാപനമാണ് Vintara Digiventures LLP. ബാധകമായ പരിധിയിൽ Digital Personal Data Protection Act, 2023 പ്രകാരമുള്ള Data Fiduciary എന്ന നിലയിലാണ് സ്ഥാപനം പ്രവർത്തിക്കുന്നത്. ഈ നയത്തിൽ “നിങ്ങൾ” എന്നത് വ്യക്തിഗത വിവരങ്ങൾ പ്രോസസ്സ് ചെയ്യപ്പെടുന്ന വ്യക്തിയെ സൂചിപ്പിക്കുന്നു.</p>
+<p lang="ml">JanNayaks (jannayaks.in) പ്രവർത്തിപ്പിക്കുന്നത് Vintara Digiventures LLP ആണ്. സ്ഥാപനത്തിന്റെ വിലാസം: 3-532A, Manchadi Jn, Moongode P.O., Thiruvananthapuram, Kerala 695573, India. പ്ലാറ്റ്‌ഫോമിലൂടെ വ്യക്തിഗത വിവരങ്ങൾ എന്തിനും എങ്ങനെയും പ്രോസസ്സ് ചെയ്യണമെന്ന് തീരുമാനിക്കുന്ന സ്ഥാപനമാണ് Vintara Digiventures LLP. ബാധകമായ പരിധിയിൽ Digital Personal Data Protection Act, 2023 പ്രകാരമുള്ള Data Fiduciary എന്ന നിലയിലാണ് സ്ഥാപനം പ്രവർത്തിക്കുന്നത്. ഈ നയത്തിൽ “നിങ്ങൾ” എന്നത് വ്യക്തിഗത വിവരങ്ങൾ പ്രോസസ്സ് ചെയ്യപ്പെടുന്ന വ്യക്തിയെ സൂചിപ്പിക്കുന്നു.</p>
 
 <h3 lang="ml">2. ഞങ്ങൾ പ്രോസസ്സ് ചെയ്യുന്ന വ്യക്തിഗത വിവരങ്ങൾ</h3>
-<p lang="ml">നിങ്ങൾ Jannayaks ഉപയോഗിക്കുന്ന രീതിയെ ആശ്രയിച്ച് താഴെപ്പറയുന്ന വിവരങ്ങൾ പ്രോസസ്സ് ചെയ്യാം:</p>
+<p lang="ml">നിങ്ങൾ JanNayaks ഉപയോഗിക്കുന്ന രീതിയെ ആശ്രയിച്ച് താഴെപ്പറയുന്ന വിവരങ്ങൾ പ്രോസസ്സ് ചെയ്യാം:</p>
 <ul>
     <li lang="ml">അക്കൗണ്ടും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും: പേര്, ഇമെയിൽ വിലാസം, ഐച്ഛിക ടെലിഫോൺ നമ്പർ, ലോഗിൻ വിവരങ്ങൾ, അക്കൗണ്ട് മുൻഗണനകൾ.</li>
     <li lang="ml">പ്രൊഫൈലും എഡിറ്റോറിയൽ വിവരങ്ങളും: ജീവചരിത്രം, വിദ്യാഭ്യാസം, തൊഴിൽ, പൊതുപദവികൾ, നേട്ടങ്ങൾ, തീയതികൾ, സംഘടനാ ബന്ധങ്ങൾ, ചോദ്യാവലി ഉത്തരങ്ങൾ, പ്രസ്താവനകൾ, റഫറൻസുകൾ, ലിങ്കുകൾ, തിരുത്തലുകൾ.</li>
     <li lang="ml">നിങ്ങൾ നൽകുന്ന സ്ഥലവിവരങ്ങൾ: ജില്ല, തദ്ദേശസ്ഥാപനം, വാർഡ്, സംസ്ഥാനം, രാജ്യം തുടങ്ങിയവ.</li>
     <li lang="ml">നിങ്ങൾ സമർപ്പിക്കുന്ന ഫോട്ടോകളും രേഖകളും.</li>
-    <li lang="ml">പണമിടപാട് വിവരങ്ങൾ: Payment Status, Order, Invoice വിവരങ്ങൾ, Transaction ID, Refund രേഖകൾ. കാർഡ്, UPI, ബാങ്ക് Authentication വിവരങ്ങൾ Payment Provider കൈകാര്യം ചെയ്യുന്നതാണ്; Jannayaks അവ ആവശ്യപ്പെടുകയോ സൂക്ഷിക്കുകയോ ചെയ്യുന്നില്ല.</li>
+    <li lang="ml">പണമിടപാട് വിവരങ്ങൾ: Payment Status, Order, Invoice വിവരങ്ങൾ, Transaction ID, Refund രേഖകൾ. കാർഡ്, UPI, ബാങ്ക് Authentication വിവരങ്ങൾ Payment Provider കൈകാര്യം ചെയ്യുന്നതാണ്; JanNayaks അവ ആവശ്യപ്പെടുകയോ സൂക്ഷിക്കുകയോ ചെയ്യുന്നില്ല.</li>
     <li lang="ml">സാങ്കേതികവും സുരക്ഷയുമായി ബന്ധപ്പെട്ടതുമായ വിവരങ്ങൾ: IP Address, ഉപകരണം, Browser വിവരങ്ങൾ, സമയരേഖകൾ, Access Logs, Session വിവരങ്ങൾ, Security Events.</li>
     <li lang="ml">ആശയവിനിമയങ്ങൾ, സമ്മതരേഖകൾ, സഹായ അഭ്യർത്ഥനകൾ, അവകാശങ്ങൾ സംബന്ധിച്ച അഭ്യർത്ഥനകൾ, പരാതികൾ.</li>
 </ul>
@@ -108,11 +108,11 @@
 
 <h3 lang="ml">5. പ്രൊഫൈൽ പ്രസിദ്ധീകരണവും പൊതുവിവരങ്ങളും</h3>
 <p lang="ml">ആവശ്യമായ പരിശോധന, അംഗീകാരം, പ്രസിദ്ധീകരണം എന്നീ നടപടികൾ പൂർത്തിയായശേഷം മാത്രമാണ് ഒരു പ്രൊഫൈൽ പൊതുജനങ്ങൾക്ക് ലഭ്യമാകുന്നത്. അംഗീകരിച്ച ജീവചരിത്രം, തിരഞ്ഞെടുത്ത ഫോട്ടോകൾ, തൊഴിൽപരമായ വിവരങ്ങൾ, ലിങ്കുകൾ എന്നിവ പൊതുപ്രൊഫൈലിൽ ഉൾപ്പെട്ടേക്കാം.</p>
-<p lang="ml">പ്രസിദ്ധീകരിച്ച വിവരങ്ങൾ Search Engines-ലൂടെ കണ്ടെത്താനോ Cache ചെയ്യപ്പെടാനോ ഉദ്ധരിക്കപ്പെടാനോ മൂന്നാം കക്ഷികൾ പകർത്താനോ സാധ്യതയുണ്ട്. Jannayaks-ൽ നിന്ന് പ്രൊഫൈൽ നീക്കം ചെയ്താലും മൂന്നാം കക്ഷികളുടെ കൈവശമുള്ള പകർപ്പുകൾ നീക്കം ചെയ്യപ്പെടുമെന്ന് ഉറപ്പുനൽകാനാവില്ല.</p>
+<p lang="ml">പ്രസിദ്ധീകരിച്ച വിവരങ്ങൾ Search Engines-ലൂടെ കണ്ടെത്താനോ Cache ചെയ്യപ്പെടാനോ ഉദ്ധരിക്കപ്പെടാനോ മൂന്നാം കക്ഷികൾ പകർത്താനോ സാധ്യതയുണ്ട്. JanNayaks-ൽ നിന്ന് പ്രൊഫൈൽ നീക്കം ചെയ്താലും മൂന്നാം കക്ഷികളുടെ കൈവശമുള്ള പകർപ്പുകൾ നീക്കം ചെയ്യപ്പെടുമെന്ന് ഉറപ്പുനൽകാനാവില്ല.</p>
 <p lang="ml">സ്വകാര്യ അപേക്ഷാ വിവരങ്ങൾ സ്വമേധയാ പൊതുപ്രൊഫൈലിന്റെ ഭാഗമാകില്ല. ടെലിഫോൺ, WhatsApp ബന്ധപ്പെടൽ വിവരങ്ങൾ വ്യക്തമായി പ്രസിദ്ധീകരിക്കാൻ അനുമതി നൽകിയിട്ടില്ലെങ്കിൽ പൊതുപ്രൊഫൈലിൽ പ്രദർശിപ്പിക്കില്ല. അപേക്ഷയ്ക്കും ഭരണപരമായ ആവശ്യങ്ങൾക്കുമായി നൽകിയ ബന്ധപ്പെടൽ വിവരങ്ങൾ സേവനം നൽകാനും നിങ്ങളുമായി ആശയവിനിമയം നടത്താനും തർക്കങ്ങൾ പരിഹരിക്കാനും നിയമപരമായ ബാധ്യതകൾ നിറവേറ്റാനും ആവശ്യമായ കാലയളവിൽ സൂക്ഷിച്ചേക്കാം.</p>
 
 <h3 lang="ml">6. സേവനദാതാക്കളും വിവരങ്ങൾ സൂക്ഷിക്കുന്ന സ്ഥലങ്ങളും</h3>
-<p lang="ml">Hosting, Database, Network Delivery, Security, File Storage, Payment Processing, Email, AI-assisted Profile Preparation എന്നിവയ്ക്കായി Jannayaks മൂന്നാം കക്ഷി സേവനദാതാക്കളെ ഉപയോഗിക്കുന്നു. ഇവയിൽ Railway, Cloudflare, Razorpay, Email Providers, AI Service Providers എന്നിവ ഉൾപ്പെട്ടേക്കാം.</p>
+<p lang="ml">Hosting, Database, Network Delivery, Security, File Storage, Payment Processing, Email, AI-assisted Profile Preparation എന്നിവയ്ക്കായി JanNayaks മൂന്നാം കക്ഷി സേവനദാതാക്കളെ ഉപയോഗിക്കുന്നു. ഇവയിൽ Railway, Cloudflare, Razorpay, Email Providers, AI Service Providers എന്നിവ ഉൾപ്പെട്ടേക്കാം.</p>
 <p lang="ml">ചില സേവനദാതാക്കൾ ഇന്ത്യയ്ക്ക് പുറത്തുള്ള Server-കളിൽ വിവരങ്ങൾ പ്രോസസ്സ് ചെയ്യുകയോ സൂക്ഷിക്കുകയോ ചെയ്തേക്കാം. ബന്ധപ്പെട്ട സേവനത്തിന് ആവശ്യമായ പരിധിയിൽ മാത്രമാണ് വിവരങ്ങൾ പങ്കിടുന്നത്. സ്വകാര്യ ബന്ധപ്പെടൽ വിവരങ്ങൾ മൂന്നാം കക്ഷികൾക്ക് അവരുടെ Marketing ആവശ്യങ്ങൾക്കായി വാടകയ്ക്ക് നൽകുന്നില്ല.</p>
 <p lang="ml">നിയമം, കോടതി ഉത്തരവ്, അധികാരപ്പെട്ട സ്ഥാപനത്തിന്റെ നിർദേശം എന്നിവ ആവശ്യപ്പെടുമ്പോഴും ഉപയോക്താക്കളുടെയും പൊതുജനങ്ങളുടെയും പ്ലാറ്റ്‌ഫോമിന്റെയും നിയമപരമായ അവകാശങ്ങളുടെയും സംരക്ഷണത്തിന് ന്യായമായി ആവശ്യമായ സാഹചര്യങ്ങളിലും വിവരങ്ങൾ വെളിപ്പെടുത്താം.</p>
 
@@ -139,10 +139,10 @@
 <p lang="ml">പരാതികൾക്കായി Grievance Redressal പേജ് ഉപയോഗിക്കുക. ബാധകമായ നിയമവും പരാതിസംവിധാനവും അനുവദിക്കുന്നിടത്ത് ബന്ധപ്പെട്ട നിയമാധികാരിയെ സമീപിക്കാം.</p>
 
 <h3 lang="ml">10. പ്രായപരിധി</h3>
-<p lang="ml">18 വയസ്സും അതിൽ കൂടുതലുമുള്ളവർക്കായാണ് Jannayaks ഉദ്ദേശിച്ചിരിക്കുന്നത്. 18 വയസ്സിൽ താഴെയുള്ളവർക്കായി പ്രൊഫൈൽ അപേക്ഷകൾ ഞങ്ങൾ അറിഞ്ഞുകൊണ്ട് സ്വീകരിക്കുന്നില്ല. ഈ നിയന്ത്രണത്തിന് വിരുദ്ധമായി 18 വയസ്സിൽ താഴെയുള്ള വ്യക്തിയുടെ വിവരങ്ങൾ സമർപ്പിച്ചതായി അറിഞ്ഞാൽ ബാധകമായ നിയമപ്രകാരം ആവശ്യമായ നടപടികൾ സ്വീകരിക്കും.</p>
+<p lang="ml">18 വയസ്സും അതിൽ കൂടുതലുമുള്ളവർക്കായാണ് JanNayaks ഉദ്ദേശിച്ചിരിക്കുന്നത്. 18 വയസ്സിൽ താഴെയുള്ളവർക്കായി പ്രൊഫൈൽ അപേക്ഷകൾ ഞങ്ങൾ അറിഞ്ഞുകൊണ്ട് സ്വീകരിക്കുന്നില്ല. ഈ നിയന്ത്രണത്തിന് വിരുദ്ധമായി 18 വയസ്സിൽ താഴെയുള്ള വ്യക്തിയുടെ വിവരങ്ങൾ സമർപ്പിച്ചതായി അറിഞ്ഞാൽ ബാധകമായ നിയമപ്രകാരം ആവശ്യമായ നടപടികൾ സ്വീകരിക്കും.</p>
 
 <h3 lang="ml">11. Cookies-ഉം സമാന സാങ്കേതികവിദ്യകളും</h3>
-<p lang="ml">Login Sessions, Security, Website-ന്റെ അടിസ്ഥാന പ്രവർത്തനങ്ങൾ എന്നിവയ്ക്കായി ആവശ്യമായ Cookies-ഉം സമാന സാങ്കേതികവിദ്യകളും Jannayaks ഉപയോഗിച്ചേക്കാം. Website ഉപയോഗിക്കുന്ന മൂന്നാം കക്ഷി സേവനങ്ങളും അവയുടെ സ്വന്തം സാങ്കേതികവിദ്യകൾ ഉപയോഗിച്ചേക്കാം. ബാധകമായ നിയമം ആവശ്യപ്പെടുന്നിടത്ത് ആവശ്യമായ വിവരങ്ങൾ നൽകുകയും സമ്മതം നേടുകയും ചെയ്യും.</p>
+<p lang="ml">Login Sessions, Security, Website-ന്റെ അടിസ്ഥാന പ്രവർത്തനങ്ങൾ എന്നിവയ്ക്കായി ആവശ്യമായ Cookies-ഉം സമാന സാങ്കേതികവിദ്യകളും JanNayaks ഉപയോഗിച്ചേക്കാം. Website ഉപയോഗിക്കുന്ന മൂന്നാം കക്ഷി സേവനങ്ങളും അവയുടെ സ്വന്തം സാങ്കേതികവിദ്യകൾ ഉപയോഗിച്ചേക്കാം. ബാധകമായ നിയമം ആവശ്യപ്പെടുന്നിടത്ത് ആവശ്യമായ വിവരങ്ങൾ നൽകുകയും സമ്മതം നേടുകയും ചെയ്യും.</p>
 
 <h3 lang="ml">12. ഭാഷ</h3>
 <p lang="ml">ഈ Privacy Policy ഇംഗ്ലീഷിലും മലയാളത്തിലും ലഭ്യമാണ്. രണ്ട് പതിപ്പുകളും ഒരേ നയം വ്യക്തമാക്കുന്നതിനാണ്. രണ്ട് പതിപ്പുകൾക്കിടയിൽ എന്തെങ്കിലും വ്യത്യാസമുണ്ടെങ്കിൽ ഇംഗ്ലീഷ് പതിപ്പിനായിരിക്കും പ്രാബല്യം.</p>

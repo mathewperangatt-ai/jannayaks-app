@@ -197,7 +197,7 @@ return [
     | approved full logo (JN orbital emblem + wordmark + tagline).
     */
     'seo' => [
-        'site_name' => 'Jannayaks',
+        'site_name' => 'JanNayaks',
         'share_image' => 'branding/jannayaks-logo-lives-that-inspire.png',
         'twitter_card' => 'summary',
     ],

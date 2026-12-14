@@ -21,7 +21,7 @@
 
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
         <div>
-            <div class="note-safe">Supplier (Jannayaks)</div>
+            <div class="note-safe">Supplier (JanNayaks)</div>
             @if (!empty($document['seller_details_configured']))
                 <div style="font-weight:600">{{ $document['seller_legal_name'] ?? '—' }}</div>
                 <div class="note-safe">GSTIN: {{ $document['seller_gstin'] ?? 'Pending configuration' }}</div>

@@ -1,4 +1,4 @@
-Jannayaks — your replacement photograph request
+JanNayaks — your replacement photograph request
 @if($approved)
 Dear {{ $request->member?->name ?? 'profile owner' }},
 
@@ -22,4 +22,4 @@ Your published profile remains unchanged. You are welcome to submit a new photog
 Submission reference: #{{ $request->id }}
 Submitted: {{ $request->created_at?->timezone('Asia/Kolkata')->format('Y-m-d H:i') }} IST
 
-— Jannayaks editorial security team
+— JanNayaks editorial security team

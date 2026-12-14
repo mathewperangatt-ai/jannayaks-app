@@ -3,7 +3,7 @@
 @push('head')
 <meta name="robots" content="noindex, nofollow">
 @endpush
-@section('title', 'Request method not allowed — Jannayaks')
+@section('title', 'Request method not allowed — JanNayaks')
 
 @push('head')
 <style>

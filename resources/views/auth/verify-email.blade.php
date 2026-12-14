@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Verify your email — {{ config('app.name', 'Jannayaks') }}</title>
+    <title>Verify your email — {{ config('app.name', 'JanNayaks') }}</title>
     <style>
         body{margin:0;font-family:ui-sans-serif,system-ui,sans-serif;background:#FDFDFC;color:#1B1B18}
         .wrap{max-width:460px;margin:0 auto;padding:40px 18px}

@@ -3,7 +3,7 @@
      $locale — all optional with config/request defaults. Outputs meta
      description + Open Graph + Twitter card. Indexing directives are NOT
      handled here: the construction-stage noindex stays in each shell's head. --}}
-@php($seoTitle = trim((string) ($title ?? '')) !== '' ? trim((string) $title) : (string) config('app.name', 'Jannayaks'))
+@php($seoTitle = trim((string) ($title ?? '')) !== '' ? trim((string) $title) : (string) config('app.name', 'JanNayaks'))
 @php($seoDescription = trim((string) ($description ?? '')))
 @php($seoUrl = trim((string) ($canonical ?? '')) !== '' ? $canonical : url()->current())
 {{-- The partial is the ONLY canonical emitter (SEO-2): one self-referencing
@@ -15,7 +15,7 @@
 @php($seoType = trim((string) ($type ?? '')) !== '' ? $type : 'website')
 @php($seoLocale = trim((string) ($locale ?? '')) !== '' ? $locale : 'en_IN')
 @if($seoDescription !== '')<meta name="description" content="{{ $seoDescription }}">
-@endif<meta property="og:site_name" content="{{ (string) config('jannayaks.seo.site_name', 'Jannayaks') }}">
+@endif<meta property="og:site_name" content="{{ (string) config('jannayaks.seo.site_name', 'JanNayaks') }}">
 <meta property="og:title" content="{{ $seoTitle }}">
 @if($seoDescription !== '')<meta property="og:description" content="{{ $seoDescription }}">
 @endif<meta property="og:url" content="{{ $seoUrl }}">

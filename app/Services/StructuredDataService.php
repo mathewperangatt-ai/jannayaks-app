@@ -36,7 +36,7 @@ class StructuredDataService
             '@type' => 'WebSite',
             '@id' => $url.'#website',
             'url' => $url,
-            'name' => (string) config('jannayaks.seo.site_name', 'Jannayaks'),
+            'name' => (string) config('jannayaks.seo.site_name', 'JanNayaks'),
             'description' => $description,
         ];
 

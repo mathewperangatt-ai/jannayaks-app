@@ -1,9 +1,9 @@
 @extends('layouts.public', ['nav' => ''])
 
-@section('title', 'Recommend Someone You May Know — Jannayaks')
-@section('seoDescription', 'Recommend someone whose life, work or public contribution deserves to be recorded in the Jannayaks archive.')
+@section('title', 'Recommend Someone You May Know — JanNayaks')
+@section('seoDescription', 'Recommend someone whose life, work or public contribution deserves to be recorded in the JanNayaks archive.')
 @section('seoCanonical', route('recommend.show'))
-@section('schemaJson', app(\App\Services\StructuredDataService::class)->encode(app(\App\Services\StructuredDataService::class)->webPageGraph(route('recommend.show'), 'Recommend Someone You May Know — Jannayaks')))
+@section('schemaJson', app(\App\Services\StructuredDataService::class)->encode(app(\App\Services\StructuredDataService::class)->webPageGraph(route('recommend.show'), 'Recommend Someone You May Know — JanNayaks')))
 
 @push('head')
 <style>
@@ -29,7 +29,7 @@
     <p class="eyebrow">Recommendations</p>
     <h1 class="rc-title">Recommend Someone You May Know</h1>
     <p class="rc-lede">
-        Know someone whose life or contribution deserves to be recorded? Jannayaks welcomes
+        Know someone whose life or contribution deserves to be recorded? JanNayaks welcomes
         suggestions of people whose lives, work or public contribution may be appropriate for inclusion.
     </p>
 
@@ -51,14 +51,14 @@
 
         <p class="rc-draft-note">
             Your email application will open with this message ready for you to review.
-            Jannayaks does not send the email. You must press Send yourself.
+            JanNayaks does not send the email. You must press Send yourself.
         </p>
 
         <button class="rc-submit" type="button" id="openEmailDraft">Open email draft</button>
     </form>
 
     <ul class="rc-notes">
-        <li>Recommendation does not guarantee inclusion — Jannayaks editorial selection applies.</li>
+        <li>Recommendation does not guarantee inclusion — JanNayaks editorial selection applies.</li>
         <li>Inclusion is not an electoral or political endorsement.</li>
         <li>No profile is created unless the person applies.</li>
         <li>This is not an application by the person themselves — for that, use <a href="{{ route('invitation-request.show') }}">Request an Invitation</a> or <a href="{{ route('apply') }}">Create Profile</a>.</li>
@@ -90,10 +90,10 @@
             return;
         }
         var body = 'Hi ' + recommended + ',\n\n'
-            + recommender + ' wanted to introduce you to Jannayaks, a digital gallery celebrating Malayalees who have made a mark in various fields.\n\n'
-            + 'You can visit the Jannayaks website at ' + website + '\n';
+            + recommender + ' wanted to introduce you to JanNayaks, a digital gallery celebrating Malayalees who have made a mark in various fields.\n\n'
+            + 'You can visit the JanNayaks website at ' + website + '\n';
         window.location.href = 'mailto:' + email
-            + '?subject=' + encodeURIComponent('Jannayaks')
+            + '?subject=' + encodeURIComponent('JanNayaks')
             + '&body=' + encodeURIComponent(body);
     });
 

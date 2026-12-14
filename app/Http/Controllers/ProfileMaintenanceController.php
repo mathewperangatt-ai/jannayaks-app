@@ -94,7 +94,7 @@ class ProfileMaintenanceController extends Controller
 
         return redirect()
             ->route('applications.preview', $application)
-            ->with('status', 'Thank you — your approval has been recorded. Jannayaks will complete the publication of your updated profile.');
+            ->with('status', 'Thank you — your approval has been recorded. JanNayaks will complete the publication of your updated profile.');
     }
 
     public function correction(Request $request, Application $application): RedirectResponse

@@ -9,10 +9,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('branding/favicon-16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('branding/favicon-180.png') }}">
     <link rel="icon" href="{{ asset('branding/favicon.ico') }}">
-    <title>@yield('title', config('app.name', 'Jannayaks'))</title>
+    <title>@yield('title', config('app.name', 'JanNayaks'))</title>
     {{-- SEO-1: page metadata via sections; indexing directives unchanged above. --}}
     @include('partials.seo-meta', [
-        'title' => trim((string) $__env->yieldContent('title')) ?: (string) config('app.name', 'Jannayaks'),
+        'title' => trim((string) $__env->yieldContent('title')) ?: (string) config('app.name', 'JanNayaks'),
         // Inline @section values arrive escaped by Blade; decode once here so
         // the partial escapes exactly once at output.
         'description' => htmlspecialchars_decode((string) $__env->yieldContent('seoDescription'), ENT_QUOTES),

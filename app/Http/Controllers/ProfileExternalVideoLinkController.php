@@ -49,7 +49,7 @@ class ProfileExternalVideoLinkController extends Controller
         }
 
         $message = $link->replaces_link_id
-            ? 'Video link change requested. The current public link stays active until Jannayaks approves the change.'
+            ? 'Video link change requested. The current public link stays active until JanNayaks approves the change.'
             : 'Video link submitted for review.';
 
         return redirect()

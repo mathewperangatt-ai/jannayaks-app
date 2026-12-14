@@ -231,7 +231,7 @@
                     <span class="jk-urlpill">{{ $canonicalUrl }}</span>
                     <span style="display:inline-flex;gap:8px">
                         <button type="button" class="jk-copy" data-copy="{{ $canonicalUrl }}">Copy link</button>
-                        <button type="button" class="jk-copy" style="background:transparent;color:var(--jk-blue)" data-share="{{ $canonicalUrl }}" data-share-title="{{ $displayName }} — Jannayaks">Share</button>
+                        <button type="button" class="jk-copy" style="background:transparent;color:var(--jk-blue)" data-share="{{ $canonicalUrl }}" data-share-title="{{ $displayName }} — JanNayaks">Share</button>
                     </span>
                     @if($malayalam)
                         <span class="jk-lang" role="navigation" aria-label="Language">
@@ -273,7 +273,7 @@
             @endif
 
             @if($isDemonstration)
-                <p class="jk-demo-note">DEMO — Fictional Profile. Fictional demonstration profile — created to show how a Jannayaks profile reads. It does not describe a real person. The photographs on this page are AI-generated illustrations, not photographs of real people.</p>
+                <p class="jk-demo-note">DEMO — Fictional Profile. Fictional demonstration profile — created to show how a JanNayaks profile reads. It does not describe a real person. The photographs on this page are AI-generated illustrations, not photographs of real people.</p>
             @endif
         </div>
     </section>
@@ -383,7 +383,7 @@
                         <p class="jk-privacy">Your name and broad location may be visible to the profile owner. Your phone number and email are never shared because of a reaction.</p>
                     @else
                         <a class="jk-react-login" href="{{ route('login', ['return' => url()->current()]) }}">Sign in to Like or Applaud →</a>
-                        <p class="jk-privacy">A lightweight sign-in (Jannayaks account or Google) is required, so profile owners see genuine well-wishers only.</p>
+                        <p class="jk-privacy">A lightweight sign-in (JanNayaks account or Google) is required, so profile owners see genuine well-wishers only.</p>
                     @endif
                 </div>
 

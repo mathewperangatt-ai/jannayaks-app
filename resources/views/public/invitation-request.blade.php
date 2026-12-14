@@ -1,9 +1,9 @@
 @extends('layouts.public', ['nav' => ''])
 
-@section('title', 'Request an Invitation — Jannayaks')
-@section('seoDescription', 'Request an invitation to create a Jannayaks profile through the editorial process.')
+@section('title', 'Request an Invitation — JanNayaks')
+@section('seoDescription', 'Request an invitation to create a JanNayaks profile through the editorial process.')
 @section('seoCanonical', route('invitation-request.show'))
-@section('schemaJson', app(\App\Services\StructuredDataService::class)->encode(app(\App\Services\StructuredDataService::class)->webPageGraph(route('invitation-request.show'), 'Request an Invitation — Jannayaks')))
+@section('schemaJson', app(\App\Services\StructuredDataService::class)->encode(app(\App\Services\StructuredDataService::class)->webPageGraph(route('invitation-request.show'), 'Request an Invitation — JanNayaks')))
 
 @push('head')
 <style>
@@ -33,7 +33,7 @@
     <p class="eyebrow">Invitations</p>
     <h1 class="iv-title">Request an Invitation</h1>
     <p class="iv-lede">
-        Jannayaks profiles are prepared through an editorial process. If you believe your own life,
+        JanNayaks profiles are prepared through an editorial process. If you believe your own life,
         work or public contribution may be appropriate for inclusion, you may request an invitation
         to create a profile.
     </p>
@@ -41,7 +41,7 @@
     @if(session('invitation_status') === 'received')
         <div class="iv-status" role="status">
             <strong>Thank you.</strong> Your request has been received and will be reviewed editorially.
-            If it is taken forward, Jannayaks will contact you using the details you provided.
+            If it is taken forward, JanNayaks will contact you using the details you provided.
         </div>
     @endif
 
@@ -84,7 +84,7 @@
 
         <label class="iv-terms">
             <input type="checkbox" name="acknowledged_terms" value="1" required @checked(old('acknowledged_terms'))>
-            <span>I understand that requesting an invitation does not guarantee inclusion, and that Jannayaks
+            <span>I understand that requesting an invitation does not guarantee inclusion, and that JanNayaks
             editorial selection applies. Inclusion is not an electoral or political endorsement.</span>
         </label>
 

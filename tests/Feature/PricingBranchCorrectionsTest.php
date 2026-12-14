@@ -890,8 +890,8 @@ class PricingBranchCorrectionsTest extends TestCase
         $user = User::factory()->create(['email_verified_at' => now()]);
         $this->actingAs($user)->get(route('apply', ['lang' => 'en']))
             ->assertOk()
-            ->assertSee('Jannayaks Profile', false)
-            ->assertSee('There is one Jannayaks Profile', false)
+            ->assertSee('JanNayaks Profile', false)
+            ->assertSee('There is one JanNayaks Profile', false)
             ->assertDontSee('Recognised', false)
             ->assertDontSee('Acclaimed', false)
             ->assertDontSee('name="package_tier"', false)

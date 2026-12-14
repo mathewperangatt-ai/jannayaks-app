@@ -18,7 +18,7 @@ use Illuminate\View\View;
 
 class OnlineInterviewController extends Controller
 {
-    public const SUBMITTED_MESSAGE = 'Your Online Interview has been submitted. Please wait for the Jannayaks editorial team to contact you.';
+    public const SUBMITTED_MESSAGE = 'Your Online Interview has been submitted. Please wait for the JanNayaks editorial team to contact you.';
 
     /** P2-15 (Phase 2 QA): server-side cap on a single interview answer. */
     private const MAX_ANSWER_LENGTH = 5000;

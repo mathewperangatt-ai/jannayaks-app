@@ -93,7 +93,7 @@ class ProfileConceptController extends Controller
                     'Parliamentary Secretary for Local Development',
                 ],
                 'labels' => [
-                    'archive' => 'Jannayaks · Biographical Archive',
+                    'archive' => 'JanNayaks · Biographical Archive',
                     'biography' => 'Biography',
                     'career' => 'Career & Responsibilities',
                     'contributions' => 'Public Contributions',
@@ -168,7 +168,7 @@ class ProfileConceptController extends Controller
                     'പാർലമെന്ററി സെക്രട്ടറി ചുമതല',
                 ],
                 'labels' => [
-                    'archive' => 'Jannayaks · ജീവചരിത്ര ശേഖരം',
+                    'archive' => 'JanNayaks · ജീവചരിത്ര ശേഖരം',
                     'biography' => 'ജീവചരിത്രം',
                     'career' => 'കരിയറും ചുമതലകളും',
                     'contributions' => 'പൊതുസംഭാവനകൾ',

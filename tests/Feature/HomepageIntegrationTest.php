@@ -44,17 +44,17 @@ class HomepageIntegrationTest extends TestCase
         // detailed transactional pricing is intentionally not repeated here.
         $response->assertSee('Charges &amp; FAQs', false);
         $response->assertDontSee('id="pricing"', false);
-        $response->assertDontSee('Jannayaks Profile: ₹5,000', false);
+        $response->assertDontSee('JanNayaks Profile: ₹5,000', false);
         $response->assertDontSee('US$50', false);
         $response->assertDontSee('₹1,500', false);
         $response->assertDontSee('GST @ 18%', false);
         $response->assertSee('href="'.route('faq-charges').'"', false);
-        // Emotional message within Why Jannayaks.
+        // Emotional message within Why JanNayaks.
         $response->assertSee('Your achievements deserve to be remembered — not just by the world, but by you.', false);
         $response->assertSee('href="'.route('faq-charges').'"', false);
         $response->assertSee('nav-menu-btn', false);
         $response->assertSee('Open menu', false);
-        $response->assertSee('branding/jannayaks-logo-lives-that-inspire.webp?v=5', false);
+        $response->assertSee('branding/jannayaks-logo-lives-that-inspire.webp?v=6', false);
         $html = $response->getContent();
         // Anchor to hero markup, not the headline text — the approved wording
         // also appears in <head> meta and structured data.
@@ -104,8 +104,8 @@ class HomepageIntegrationTest extends TestCase
         $response->assertSeeInOrder([
             'Achievements are more than milestones. They represent years of dedication, professional accomplishments, personal journeys and contributions to society.',
             'നേട്ടങ്ങൾ വെറും നാഴികക്കല്ലുകളല്ല. വർഷങ്ങളുടെ അധ്വാനവും, തൊഴിൽരംഗത്തെ മികവും, ജീവിതയാത്രകളും, സമൂഹത്തിനുള്ള സംഭാവനകളുമാണ് അവ.',
-            'Jannayaks™ gives these achievements a lasting digital presence.',
-            'ആ നേട്ടങ്ങൾക്ക് Jannayaks™ ദീർഘകാലം നിലനിൽക്കുന്ന ഒരു ഡിജിറ്റൽ ഇടം നൽകുന്നു.',
+            'JanNayaks™ gives these achievements a lasting digital presence.',
+            'ആ നേട്ടങ്ങൾക്ക് JanNayaks™ ദീർഘകാലം നിലനിൽക്കുന്ന ഒരു ഡിജിറ്റൽ ഇടം നൽകുന്നു.',
             'Identity',
             'നിങ്ങളുടെ കഥ',
             'Document your professional journey, experiences and accomplishments in one place, at jannayaks.in/your.name*',
@@ -133,7 +133,7 @@ class HomepageIntegrationTest extends TestCase
             'ചോദ്യങ്ങളുണ്ടോ? Questions?',
         ], false);
         // The retired intro paragraphs must not linger.
-        $response->assertDontSee('Jannayaks is a digital gallery that documents the contributions and achievements of individuals.', false);
+        $response->assertDontSee('JanNayaks is a digital gallery that documents the contributions and achievements of individuals.', false);
         $response->assertDontSee('Whichever field you are in, have a record of yourself which you can be proud of.', false);
         $response->assertDontSee('An English-only profile is also available for those who prefer it.', false);
         $response->assertDontSee('ഓരോ പ്രൊഫൈലും പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് വ്യക്തിപരമായി പരിശോധിക്കുന്നു.', false);
@@ -244,7 +244,7 @@ class HomepageIntegrationTest extends TestCase
 
         $this->assertStringContainsString('See What Your Profile Could Look Like', $section);
         $this->assertStringContainsString('നിങ്ങളുടെ പ്രൊഫൈൽ എങ്ങനെയായിരിക്കുമെന്ന് കാണൂ', $section);
-        $this->assertStringContainsString('വ്യക്തികളുടെ നേട്ടങ്ങളും ജീവിതകഥകളും Jannayaks എങ്ങനെ അവതരിപ്പിക്കുന്നുവെന്ന് അറിയാൻ മാതൃകാ പ്രൊഫൈലുകൾ കാണൂ.', $section);
+        $this->assertStringContainsString('വ്യക്തികളുടെ നേട്ടങ്ങളും ജീവിതകഥകളും JanNayaks എങ്ങനെ അവതരിപ്പിക്കുന്നുവെന്ന് അറിയാൻ മാതൃകാ പ്രൊഫൈലുകൾ കാണൂ.', $section);
         $this->assertStringContainsString('href="'.route('demo-profiles.index').'">View the complete Demo Profiles collection →</a>', $section);
         $this->assertStringContainsString('href="'.route('faq-charges').'">View Charges &amp; FAQs →</a>', $section);
         $this->assertLessThan(
@@ -257,7 +257,7 @@ class HomepageIntegrationTest extends TestCase
         $this->assertStringNotContainsString('class="demo-card"', $section);
         $this->assertStringNotContainsString('class="demo-grid"', $section);
         $this->assertStringNotContainsString('<img', $section);
-        $this->assertStringNotContainsString('Explore sample profiles to see how Jannayaks presents individual achievements and life stories.', $section);
+        $this->assertStringNotContainsString('Explore sample profiles to see how JanNayaks presents individual achievements and life stories.', $section);
 
         $this->assertStringContainsString('id="search"', $html, 'The separate Search section stays.');
     }

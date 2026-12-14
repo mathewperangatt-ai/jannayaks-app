@@ -7,7 +7,7 @@
             <span class="tag">PROFILE MEDIA</span>
             <h1 style="margin-top:8px">Photographs &amp; video</h1>
             <p class="lead" style="margin:0">
-                {{ \App\Support\PricingAmounts::isLivingTier((string) $tier) ? 'Jannayaks Profile' : ucfirst((string) $tier) }} —
+                {{ \App\Support\PricingAmounts::isLivingTier((string) $tier) ? 'JanNayaks Profile' : ucfirst((string) $tier) }} —
                 {{ $count }} of {{ $limit }} photograph{{ $limit === 1 ? '' : 's' }} used.
             </p>
         </div>
@@ -32,11 +32,11 @@
     <h2 style="font-size:16px;margin-top:8px">Upload photographs</h2>
     <p class="lead" style="margin:0">
         JPEG, PNG, or WebP only. Maximum {{ $maxKb }} KB before optimization.
-        Photographs are resized server-side and stay <b>pending review</b> until Jannayaks approves them —
+        Photographs are resized server-side and stay <b>pending review</b> until JanNayaks approves them —
         they do not appear on a published profile until approved.
         You may upload up to {{ $limit }} photograph{{ $limit === 1 ? '' : 's' }} for your profile, separately from the Online Interview.
         Select up to <b>{{ $remaining }}</b> photograph{{ $remaining === 1 ? '' : 's' }} together in one upload{{ $count > 0 ? ' (you already have '.$count.')' : '' }}.
-        Jannayaks may prepare an enhanced version for its own review; any enhanced version stays private unless Jannayaks approves it.
+        JanNayaks may prepare an enhanced version for its own review; any enhanced version stays private unless JanNayaks approves it.
     </p>
     @include('partials.panel-guidance', ['key' => 'photos'])
 
@@ -159,8 +159,8 @@
     @if ($allowsVideo)
         <h2 style="font-size:16px;margin-top:22px">External video link</h2>
         <p class="lead" style="margin:0">
-            Jannayaks does not host video. Submit an HTTPS link (for example YouTube or Vimeo).
-            After publication, changes require Jannayaks approval and do not replace the live link until approved.
+            JanNayaks does not host video. Submit an HTTPS link (for example YouTube or Vimeo).
+            After publication, changes require JanNayaks approval and do not replace the live link until approved.
         </p>
         <form method="post" action="{{ route('applications.media.video.store', $application) }}" class="stack">
             @csrf

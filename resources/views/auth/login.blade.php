@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in — {{ config('app.name', 'Jannayaks') }}</title>
+    <title>Sign in — {{ config('app.name', 'JanNayaks') }}</title>
     <style>
         body{margin:0;font-family:ui-sans-serif,system-ui,sans-serif;background:#FDFDFC;color:#1B1B18}
         .wrap{max-width:420px;margin:0 auto;padding:40px 18px}
@@ -27,8 +27,8 @@
 @include('partials.auth-brand')
 <div class="wrap">
     <div class="card">
-        <h1>Sign in to Jannayaks</h1>
-        <p class="sub">Use your Jannayaks username and password.</p>
+        <h1>Sign in to JanNayaks</h1>
+        <p class="sub">Use your JanNayaks username and password.</p>
 
         @if (session('status'))
             <div class="status">{{ session('status') }}</div>
@@ -58,7 +58,7 @@
         <div class="divider">or</div>
         <a class="btn" href="{{ route('auth.google') }}">Continue with Google</a>
 
-        <div class="register">New to Jannayaks? <a href="{{ route('register') }}">Create an account</a></div>
+        <div class="register">New to JanNayaks? <a href="{{ route('register') }}">Create an account</a></div>
     </div>
 </div>
 </body>

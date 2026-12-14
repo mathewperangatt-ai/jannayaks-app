@@ -46,7 +46,7 @@ class ApplicationIntakeLanguageTest extends TestCase
             ->assertSee('ബന്ധപ്പെടാനുള്ള മൊബൈൽ നമ്പർ (ഓപ്ഷണൽ)')
             ->assertSee('പിന്നോട്ട്')
             ->assertSee('തുടരുക →')
-            ->assertSee(json_encode('ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ രേഖപ്പെടുത്തി. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി Jannayaks നിങ്ങളുമായി ബന്ധപ്പെടും.', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT), false)
+            ->assertSee(json_encode('ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ രേഖപ്പെടുത്തി. എഡിറ്റോറിയൽ പരിശോധനയ്ക്കും തയ്യാറാക്കിയ പ്രൊഫൈൽ സ്ഥിരീകരിക്കുന്നതിനുമായി JanNayaks നിങ്ങളുമായി ബന്ധപ്പെടും.', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT), false)
             ->assertSee(route('apply', ['lang' => 'en']), false)
             ->assertDontSee('Intake source')
             ->assertDontSee('Continue →');

@@ -84,7 +84,7 @@ class RegisteredUserController extends Controller
         if ($request->session()->has('apply.intent')) {
             return app(\App\Http\Controllers\ApplicationController::class)
                 ->continueFromIntent($request)
-                ->with('status', 'Welcome to Jannayaks! Your account has been created — complete payment to continue. Please also verify your email address.');
+                ->with('status', 'Welcome to JanNayaks! Your account has been created — complete payment to continue. Please also verify your email address.');
         }
 
         return redirect()->route('verification.notice')

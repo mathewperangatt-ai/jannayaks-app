@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&display=swap" rel="stylesheet">
-    <title>{{ config('app.name', 'Jannayaks') }} — Online Interview</title>
+    <title>{{ config('app.name', 'JanNayaks') }} — Online Interview</title>
     <style>
         <?php
             $path = base_path('resources/css/app.css');
@@ -34,7 +34,7 @@
             --bad:#7a1414;
         }
         *{box-sizing:border-box}
-        /* Page background = standard Jannayaks sage (public site --off #f3f8f0) */
+        /* Page background = standard JanNayaks sage (public site --off #f3f8f0) */
         html,body{margin:0;padding:0;background:#f3f8f0;color:var(--ink);font-family:Inter,"Noto Sans Malayalam","Instrument Sans",ui-sans-serif,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
         a{color:var(--brand)}
         :focus-visible{outline:3px solid rgba(33,77,104,.35);outline-offset:2px;border-radius:6px}
@@ -134,8 +134,8 @@
 <div class="skip"><a href="#main">Skip to content</a></div>
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="{{ route('home') }}" class="logo" aria-label="Jannayaks home">
-            <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=5' }}" alt="Jannayaks — Lives That Inspire">
+        <a href="{{ route('home') }}" class="logo" aria-label="JanNayaks home">
+            <img src="{{ asset('branding/jannayaks-logo-lives-that-inspire.webp') . '?v=6' }}" alt="JanNayaks — Lives That Inspire">
         </a>
         <nav class="topbar-nav" aria-label="Primary">
             <a class="topbar-link" href="{{ route('home') }}">Home</a>

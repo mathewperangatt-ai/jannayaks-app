@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Create an account — {{ config('app.name', 'Jannayaks') }}</title>
+    <title>Create an account — {{ config('app.name', 'JanNayaks') }}</title>
     <style>
         body{margin:0;font-family:ui-sans-serif,system-ui,sans-serif;background:#FDFDFC;color:#1B1B18}
         .wrap{max-width:460px;margin:0 auto;padding:40px 18px}
@@ -25,7 +25,7 @@
 @include('partials.auth-brand')
 <div class="wrap">
     <div class="card">
-        <h1>Create your Jannayaks account</h1>
+        <h1>Create your JanNayaks account</h1>
         <p class="sub">Continue with Google, or create an account using a username and password. Either gives you sign-in to the customer dashboard.</p>
 
         @if ($errors->any())

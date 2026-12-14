@@ -23,7 +23,7 @@ class PaymentDocumentMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Jannayaks payment documents ('.$this->payment->invoice_number.')',
+            subject: 'Your JanNayaks payment documents ('.$this->payment->invoice_number.')',
         );
     }
 

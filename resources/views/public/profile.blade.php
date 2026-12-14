@@ -2,7 +2,7 @@
 @php($listingUrl = $isDemonstration ? route('demo-profiles.index') : route('gallery.index'))
 @php($listingLabel = $isDemonstration ? 'Demo Profiles' : 'Gallery')
 
-@section('title', $displayName.' — Jannayaks')
+@section('title', $displayName.' — JanNayaks')
 
 @php($seoSource = trim((string) ($activeEditorial?->summary ?: $headline ?: $profession)))
 @php($seoFirstSentence = preg_match('/^(.{40,}?[.!?])(\s|$)/us', $seoSource, $seoMatch) === 1 ? $seoMatch[1] : $seoSource)

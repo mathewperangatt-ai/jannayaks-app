@@ -1,7 +1,7 @@
 @extends('legal.base', ['legalActive' => 'grievance', 'legalEffectiveDate' => '10 November 2026'])
 
-@section('title', 'Grievance Redressal — Jannayaks')
-@section('seoDescription', 'How to raise a complaint with Jannayaks about an account, a published profile, personal data, intellectual property or impersonation, and how we respond and act.')
+@section('title', 'Grievance Redressal — JanNayaks')
+@section('seoDescription', 'How to raise a complaint with JanNayaks about an account, a published profile, personal data, intellectual property or impersonation, and how we respond and act.')
 @section('seoCanonical', route('legal.grievance'))
 @section('legal_heading', 'Grievance, Complaints and Takedown Policy')
 @section('legal_intro', 'This Policy explains how to raise a concern about an account, a published profile, your personal data, intellectual property, impersonation, unlawful content or our conduct on jannayaks.in.')
@@ -11,7 +11,7 @@
 
 <h3>1. Where to send a complaint</h3>
 <p>Email <a href="mailto:founder@jannayaks.in">founder@jannayaks.in</a> with the subject line “Grievance / Profile Complaint”. Include your name and valid contact details, the profile URL or application reference, the nature of the complaint, the specific material concerned and the action you request.</p>
-<p>Complaints should ordinarily include the complainant's name and valid contact details. Anonymous complaints may not ordinarily be acted upon. However, Jannayaks reserves the right to examine an anonymous complaint where the information provided appears prima facie credible and indicates a genuine concern.</p>
+<p>Complaints should ordinarily include the complainant's name and valid contact details. Anonymous complaints may not ordinarily be acted upon. However, JanNayaks reserves the right to examine an anonymous complaint where the information provided appears prima facie credible and indicates a genuine concern.</p>
 <p>For copyright, trademark, privacy or impersonation complaints, identify the right or interest affected and provide enough information for us to assess the claim. Do not send passwords, OTPs or unnecessary sensitive personal data.</p>
 
 <h3>2. Personal data requests and complaints</h3>
@@ -48,7 +48,7 @@
 
 <h3 lang="ml">1. പരാതി സമർപ്പിക്കേണ്ട വിലാസം</h3>
 <p lang="ml">“Grievance / Profile Complaint” എന്ന Subject സഹിതം founder@jannayaks.in എന്ന വിലാസത്തിലേക്ക് Email അയയ്ക്കുക. നിങ്ങളുടെ പേര്, സാധുവായ ബന്ധപ്പെടൽ വിവരങ്ങൾ, Profile URL അല്ലെങ്കിൽ Application Reference, പരാതിയുടെ സ്വഭാവം, പരാതിയിലുള്ള പ്രത്യേക ഉള്ളടക്കം, നിങ്ങൾ ആവശ്യപ്പെടുന്ന നടപടി എന്നിവ ഉൾപ്പെടുത്തുക.</p>
-<p lang="ml">പരാതിയിൽ സാധാരണയായി പരാതിക്കാരന്റെ പേരും സാധുവായ ബന്ധപ്പെടൽ വിവരങ്ങളും ഉണ്ടായിരിക്കണം. പേരോ ബന്ധപ്പെടൽ വിവരങ്ങളോ ഇല്ലാത്ത പരാതികളിൽ സാധാരണയായി നടപടി സ്വീകരിക്കണമെന്നില്ല. എന്നാൽ, ലഭിച്ച വിവരങ്ങൾ പ്രാഥമികമായി വിശ്വസനീയമാണെന്നും യഥാർത്ഥമായ ആശങ്ക സൂചിപ്പിക്കുന്നുവെന്നും തോന്നുന്നുവെങ്കിൽ അജ്ഞാത പരാതിയും പരിശോധിക്കാനുള്ള അധികാരം Jannayaks-ൽ നിക്ഷിപ്തമാണ്.</p>
+<p lang="ml">പരാതിയിൽ സാധാരണയായി പരാതിക്കാരന്റെ പേരും സാധുവായ ബന്ധപ്പെടൽ വിവരങ്ങളും ഉണ്ടായിരിക്കണം. പേരോ ബന്ധപ്പെടൽ വിവരങ്ങളോ ഇല്ലാത്ത പരാതികളിൽ സാധാരണയായി നടപടി സ്വീകരിക്കണമെന്നില്ല. എന്നാൽ, ലഭിച്ച വിവരങ്ങൾ പ്രാഥമികമായി വിശ്വസനീയമാണെന്നും യഥാർത്ഥമായ ആശങ്ക സൂചിപ്പിക്കുന്നുവെന്നും തോന്നുന്നുവെങ്കിൽ അജ്ഞാത പരാതിയും പരിശോധിക്കാനുള്ള അധികാരം JanNayaks-ൽ നിക്ഷിപ്തമാണ്.</p>
 <p lang="ml">Copyright, Trademark, Privacy, Impersonation എന്നിവയുമായി ബന്ധപ്പെട്ട പരാതികളിൽ ബാധിക്കപ്പെട്ട അവകാശമോ താൽപര്യമോ വ്യക്തമാക്കുകയും പരാതി വിലയിരുത്താൻ ആവശ്യമായ വിവരങ്ങൾ നൽകുകയും ചെയ്യുക. Password, OTP, ആവശ്യമില്ലാത്ത Sensitive Personal Data എന്നിവ അയയ്ക്കരുത്.</p>
 
 <h3 lang="ml">2. വ്യക്തിഗത വിവരങ്ങൾ സംബന്ധിച്ച അഭ്യർത്ഥനകളും പരാതികളും</h3>

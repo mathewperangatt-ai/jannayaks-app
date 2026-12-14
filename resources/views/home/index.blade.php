@@ -8,15 +8,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('branding/favicon-180.png') }}">
 <link rel="icon" href="{{ asset('branding/favicon.ico') }}">
 <link rel="preload" as="image" type="image/webp" href="{{ asset('images/jannayaks-hero-2.webp') }}" imagesrcset="{{ asset('images/jannayaks-hero-2-800.webp') }} 800w, {{ asset('images/jannayaks-hero-2.webp') }} 1600w" imagesizes="(max-width: 899px) 100vw, 800px" fetchpriority="high">
-<title>Jannayaks™ — A Digital Gallery of Notable People Across All Fields</title>
+<title>JanNayaks™ — A Digital Gallery of Notable People Across All Fields</title>
 @php($schemaJson = app(\App\Services\StructuredDataService::class)->encode(app(\App\Services\StructuredDataService::class)->websiteGraph(
-    'A Digital Gallery of Notable People Across All Fields. Jannayaks presents editorially prepared biographical profiles in English and Malayalam.',
+    'A Digital Gallery of Notable People Across All Fields. JanNayaks presents editorially prepared biographical profiles in English and Malayalam.',
     url('/search'),
 )))
 @include('partials.schema-ld', ['json' => $schemaJson])
 @include('partials.seo-meta', [
-    'title' => 'Jannayaks™ — A Digital Gallery of Notable People Across All Fields',
-    'description' => 'A Digital Gallery of Notable People Across All Fields. Jannayaks presents editorially prepared biographical profiles — കർമ്മപഥങ്ങളിൽ ശ്രദ്ധേയരായ വ്യക്തിത്വങ്ങളുടെ ഡിജിറ്റൽ ഗാലറി.',
+    'title' => 'JanNayaks™ — A Digital Gallery of Notable People Across All Fields',
+    'description' => 'A Digital Gallery of Notable People Across All Fields. JanNayaks presents editorially prepared biographical profiles — കർമ്മപഥങ്ങളിൽ ശ്രദ്ധേയരായ വ്യക്തിത്വങ്ങളുടെ ഡിജിറ്റൽ ഗാലറി.',
     'canonical' => url('/'),
 ])
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Approved Jannayaks homepage palette: soft sage ground, near-white warm
+  /* Approved JanNayaks homepage palette: soft sage ground, near-white warm
      surfaces, greenish-charcoal text, muted Ashoka-Chakra blue primary,
      restrained saffron secondary, subtle hairline borders. */
   --navy:#214d68;--saffron:#C0762E;--white:#FDFDFB;--off:#FAF6EE;
@@ -376,8 +376,8 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
     <div class="intro-explain">
       <p class="intro-text-en">Achievements are more than milestones. They represent years of dedication, professional accomplishments, personal journeys and contributions to society.</p>
       <p class="intro-text-ml" lang="ml">നേട്ടങ്ങൾ വെറും നാഴികക്കല്ലുകളല്ല. വർഷങ്ങളുടെ അധ്വാനവും, തൊഴിൽരംഗത്തെ മികവും, ജീവിതയാത്രകളും, സമൂഹത്തിനുള്ള സംഭാവനകളുമാണ് അവ.</p>
-      <p class="intro-text-en">Jannayaks™ gives these achievements a lasting digital presence.</p>
-      <p class="intro-text-ml" lang="ml">ആ നേട്ടങ്ങൾക്ക് Jannayaks™ ദീർഘകാലം നിലനിൽക്കുന്ന ഒരു ഡിജിറ്റൽ ഇടം നൽകുന്നു.</p>
+      <p class="intro-text-en">JanNayaks™ gives these achievements a lasting digital presence.</p>
+      <p class="intro-text-ml" lang="ml">ആ നേട്ടങ്ങൾക്ക് JanNayaks™ ദീർഘകാലം നിലനിൽക്കുന്ന ഒരു ഡിജിറ്റൽ ഇടം നൽകുന്നു.</p>
     </div>
 
     <ul class="intro-tiles">
@@ -433,7 +433,7 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
     </h2>
     <p class="demo-more demo-more-top"><a href="{{ route('demo-profiles.index') }}">View the complete Demo Profiles collection →</a></p>
     <p class="section-sub">
-      <span class="section-title-ml" lang="ml">വ്യക്തികളുടെ നേട്ടങ്ങളും ജീവിതകഥകളും Jannayaks എങ്ങനെ അവതരിപ്പിക്കുന്നുവെന്ന് അറിയാൻ മാതൃകാ പ്രൊഫൈലുകൾ കാണൂ.</span>
+      <span class="section-title-ml" lang="ml">വ്യക്തികളുടെ നേട്ടങ്ങളും ജീവിതകഥകളും JanNayaks എങ്ങനെ അവതരിപ്പിക്കുന്നുവെന്ന് അറിയാൻ മാതൃകാ പ്രൊഫൈലുകൾ കാണൂ.</span>
     </p>
   </div>
   <p class="demo-more demo-more-bottom"><a href="{{ route('faq-charges') }}">View Charges &amp; FAQs →</a></p>
@@ -441,9 +441,9 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 <!-- WHY JANNAYAKS -->
 <section class="url-section" id="why">
   <div class="section-hd">
-    <span class="section-eyebrow">Why Jannayaks? / എന്തുകൊണ്ട് Jannayaks?</span>
-    <h2 class="section-title">Why Jannayaks?
-      <span class="section-title-ml">എന്തുകൊണ്ട് Jannayaks?</span>
+    <span class="section-eyebrow">Why JanNayaks? / എന്തുകൊണ്ട് JanNayaks?</span>
+    <h2 class="section-title">Why JanNayaks?
+      <span class="section-title-ml">എന്തുകൊണ്ട് JanNayaks?</span>
     </h2>
   </div>
   <div class="why-grid">
@@ -467,16 +467,16 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
       <span class="why-icon" aria-hidden="true">🔗</span>
       <h3 class="why-hd">Your Own Profile Link</h3>
       <span class="why-hd-ml" lang="ml">നിങ്ങളുടെ സ്വന്തം Profile Link</span>
-      <p class="why-text">Share your Jannayaks profile with friends, family, colleagues and professional contacts through your personal profile URL.
-        <span class="why-text-ml" lang="ml">നിങ്ങളുടെ വ്യക്തിഗത Profile URL വഴി സുഹൃത്തുക്കൾക്കും കുടുംബാംഗങ്ങൾക്കും സഹപ്രവർത്തകർക്കും മറ്റുള്ളവർക്കും നിങ്ങളുടെ Jannayaks പ്രൊഫൈൽ പങ്കുവയ്ക്കാം.</span>
+      <p class="why-text">Share your JanNayaks profile with friends, family, colleagues and professional contacts through your personal profile URL.
+        <span class="why-text-ml" lang="ml">നിങ്ങളുടെ വ്യക്തിഗത Profile URL വഴി സുഹൃത്തുക്കൾക്കും കുടുംബാംഗങ്ങൾക്കും സഹപ്രവർത്തകർക്കും മറ്റുള്ളവർക്കും നിങ്ങളുടെ JanNayaks പ്രൊഫൈൽ പങ്കുവയ്ക്കാം.</span>
       </p>
     </div>
   </div>
   <div class="why-remember">
     <p class="why-remember-hd">Your achievements deserve to be remembered — not just by the world, but by you.</p>
     <p class="why-remember-hd-ml" lang="ml">നിങ്ങളുടെ നേട്ടങ്ങൾ ഓർമ്മിക്കപ്പെടണം — ലോകം മാത്രമല്ല, നിങ്ങളും.</p>
-    <p class="why-remember-text">Your Jannayaks profile gives you a place to revisit your journey, remember how far you have come, and take pride in what you have accomplished.</p>
-    <p class="why-remember-text-ml" lang="ml">നിങ്ങൾ പിന്നിട്ട വഴികൾ വീണ്ടും കാണാനും, എത്ര ദൂരം മുന്നേറിയെന്ന് ഓർക്കാനും, നേടിയെടുത്തവയിൽ അഭിമാനിക്കാനും നിങ്ങളുടെ Jannayaks പ്രൊഫൈൽ ഒരിടം നൽകുന്നു.</p>
+    <p class="why-remember-text">Your JanNayaks profile gives you a place to revisit your journey, remember how far you have come, and take pride in what you have accomplished.</p>
+    <p class="why-remember-text-ml" lang="ml">നിങ്ങൾ പിന്നിട്ട വഴികൾ വീണ്ടും കാണാനും, എത്ര ദൂരം മുന്നേറിയെന്ന് ഓർക്കാനും, നേടിയെടുത്തവയിൽ അഭിമാനിക്കാനും നിങ്ങളുടെ JanNayaks പ്രൊഫൈൽ ഒരിടം നൽകുന്നു.</p>
   </div>
 </section>
 <!-- SEARCH -->
@@ -500,10 +500,10 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
     <div class="url-title">Your Personal Profile, URL and QR Code</div>
     <span class="url-title-ml">നിങ്ങളുടെ വ്യക്തിഗത പ്രൊഫൈൽ, URL, QR കോഡ്</span>
     <div class="url-note">
-      Your preferred name is used to create your personalised Jannayaks profile URL, subject to availability and URL formatting requirements. A short number is added only when that address is already taken. The address stays permanent; public hosting follows an active membership.
-      <span class="url-note-ml">നിങ്ങൾ നൽകുന്ന ഇഷ്ടപ്പെട്ട പേര്, ലഭ്യതയ്ക്കും URL ഫോർമാറ്റിനും വിധേയമായി, നിങ്ങളുടെ വ്യക്തിഗത Jannayaks പ്രൊഫൈൽ ലിങ്ക് സൃഷ്ടിക്കാൻ ഉപയോഗിക്കുന്നു. ആ വിലാസം മറ്റൊരാൾക്കുള്ളതാണെങ്കിൽ മാത്രം ഒരു ചെറിയ സംഖ്യ ചേർക്കും. വിലാസം സ്ഥിരമായിരിക്കും; പൊതു ഹോസ്റ്റിംഗ് സജീവ അംഗത്വത്തെ ആശ്രയിച്ചിരിക്കും.</span>
-      Every published Jannayaks Profile also comes with its own downloadable QR code. You can download and share this QR code with family, friends, colleagues and others, so they can access your profile simply by scanning it.
-      <span class="url-note-ml" lang="ml">പ്രസിദ്ധീകരിക്കുന്ന ഓരോ Jannayaks പ്രൊഫൈലിനും സ്വന്തമായ ഡൗൺലോഡ് ചെയ്യാവുന്ന QR കോഡും ഉണ്ടായിരിക്കും. ഈ QR കോഡ് ഡൗൺലോഡ് ചെയ്ത് കുടുംബാംഗങ്ങൾക്കും സുഹൃത്തുക്കൾക്കും സഹപ്രവർത്തകർക്കും മറ്റുള്ളവർക്കും പങ്കുവെക്കാം. അവർക്ക് QR കോഡ് സ്കാൻ ചെയ്ത് നിങ്ങളുടെ പ്രൊഫൈൽ എളുപ്പത്തിൽ സന്ദർശിക്കാം.</span>
+      Your preferred name is used to create your personalised JanNayaks profile URL, subject to availability and URL formatting requirements. A short number is added only when that address is already taken. The address stays permanent; public hosting follows an active membership.
+      <span class="url-note-ml">നിങ്ങൾ നൽകുന്ന ഇഷ്ടപ്പെട്ട പേര്, ലഭ്യതയ്ക്കും URL ഫോർമാറ്റിനും വിധേയമായി, നിങ്ങളുടെ വ്യക്തിഗത JanNayaks പ്രൊഫൈൽ ലിങ്ക് സൃഷ്ടിക്കാൻ ഉപയോഗിക്കുന്നു. ആ വിലാസം മറ്റൊരാൾക്കുള്ളതാണെങ്കിൽ മാത്രം ഒരു ചെറിയ സംഖ്യ ചേർക്കും. വിലാസം സ്ഥിരമായിരിക്കും; പൊതു ഹോസ്റ്റിംഗ് സജീവ അംഗത്വത്തെ ആശ്രയിച്ചിരിക്കും.</span>
+      Every published JanNayaks Profile also comes with its own downloadable QR code. You can download and share this QR code with family, friends, colleagues and others, so they can access your profile simply by scanning it.
+      <span class="url-note-ml" lang="ml">പ്രസിദ്ധീകരിക്കുന്ന ഓരോ JanNayaks പ്രൊഫൈലിനും സ്വന്തമായ ഡൗൺലോഡ് ചെയ്യാവുന്ന QR കോഡും ഉണ്ടായിരിക്കും. ഈ QR കോഡ് ഡൗൺലോഡ് ചെയ്ത് കുടുംബാംഗങ്ങൾക്കും സുഹൃത്തുക്കൾക്കും സഹപ്രവർത്തകർക്കും മറ്റുള്ളവർക്കും പങ്കുവെക്കാം. അവർക്ക് QR കോഡ് സ്കാൻ ചെയ്ത് നിങ്ങളുടെ പ്രൊഫൈൽ എളുപ്പത്തിൽ സന്ദർശിക്കാം.</span>
     </div>
     <div class="url-examples">
       <div class="url-example">
@@ -577,8 +577,8 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
           <div class="step-title">Publication
             <span class="step-title-ml">പ്രസിദ്ധീകരണം</span>
           </div>
-          <div class="step-text">Your approved profile is published on Jannayaks with its own shareable link.
-            <span class="step-title-ml" lang="ml">നിങ്ങൾ അംഗീകരിച്ച പ്രൊഫൈൽ സ്വന്തമായി പങ്കുവയ്ക്കാവുന്ന ലിങ്കോടെ Jannayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നു.</span>
+          <div class="step-text">Your approved profile is published on JanNayaks with its own shareable link.
+            <span class="step-title-ml" lang="ml">നിങ്ങൾ അംഗീകരിച്ച പ്രൊഫൈൽ സ്വന്തമായി പങ്കുവയ്ക്കാവുന്ന ലിങ്കോടെ JanNayaks-ൽ പ്രസിദ്ധീകരിക്കുന്നു.</span>
           </div>
         </div>
       </div>
@@ -594,8 +594,8 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
     </h2>
   </div>
   <div class="care-box">
-    <p class="care-text">Every Jannayaks profile is prepared from information submitted by the individual concerned. Editing assisted by artificial intelligence (AI) and editorial review help us present that information clearly and professionally. The profile owner reviews and approves the final content before publication.
-      <span class="care-text-ml" lang="ml">ഓരോ Jannayaks പ്രൊഫൈലും ബന്ധപ്പെട്ട വ്യക്തി നേരിട്ട് നൽകുന്ന വിവരങ്ങളുടെ അടിസ്ഥാനത്തിലാണ് തയ്യാറാക്കുന്നത്. AI സഹായത്തോടെയുള്ള Editing-ഉം Editorial Review-വും വിവരങ്ങൾ വ്യക്തമായും പ്രൊഫഷണലായും അവതരിപ്പിക്കാൻ സഹായിക്കുന്നു. പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് പ്രൊഫൈൽ ഉടമ അന്തിമ ഉള്ളടക്കം പരിശോധിച്ച് അംഗീകരിക്കുന്നു.</span>
+    <p class="care-text">Every JanNayaks profile is prepared from information submitted by the individual concerned. Editing assisted by artificial intelligence (AI) and editorial review help us present that information clearly and professionally. The profile owner reviews and approves the final content before publication.
+      <span class="care-text-ml" lang="ml">ഓരോ JanNayaks പ്രൊഫൈലും ബന്ധപ്പെട്ട വ്യക്തി നേരിട്ട് നൽകുന്ന വിവരങ്ങളുടെ അടിസ്ഥാനത്തിലാണ് തയ്യാറാക്കുന്നത്. AI സഹായത്തോടെയുള്ള Editing-ഉം Editorial Review-വും വിവരങ്ങൾ വ്യക്തമായും പ്രൊഫഷണലായും അവതരിപ്പിക്കാൻ സഹായിക്കുന്നു. പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് പ്രൊഫൈൽ ഉടമ അന്തിമ ഉള്ളടക്കം പരിശോധിച്ച് അംഗീകരിക്കുന്നു.</span>
     </p>
   </div>
 </section>
@@ -608,8 +608,8 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
     </h2>
   </div>
   <div class="rec-box">
-    <p class="rec-text">Know someone whose achievements deserve recognition? Recommend them for Jannayaks.
-      <span class="rec-text-ml" lang="ml">നേട്ടങ്ങൾ ശ്രദ്ധിക്കപ്പെടേണ്ട ഒരാളെ നിങ്ങൾക്കറിയാമോ? Jannayaks-ലേക്ക് നിർദ്ദേശിക്കൂ.</span>
+    <p class="rec-text">Know someone whose achievements deserve recognition? Recommend them for JanNayaks.
+      <span class="rec-text-ml" lang="ml">നേട്ടങ്ങൾ ശ്രദ്ധിക്കപ്പെടേണ്ട ഒരാളെ നിങ്ങൾക്കറിയാമോ? JanNayaks-ലേക്ക് നിർദ്ദേശിക്കൂ.</span>
     </p>
     <a class="rec-btn" href="{{ route('recommend.show') }}">Recommend Someone
       <span class="cta-ml" lang="ml">ഒരാളെ നിർദ്ദേശിക്കൂ</span>
@@ -621,8 +621,8 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
   <h2 class="final-hd">Your Story Deserves to Be Told
     <span class="final-hd-ml" lang="ml">നിങ്ങളുടെ നേട്ടങ്ങൾ ലോകമറിയട്ടെ</span>
   </h2>
-  <p class="final-text">Create your professionally prepared Jannayaks profile and share your achievements with the world.
-    <span class="final-text-ml" lang="ml">നിങ്ങളുടെ നേട്ടങ്ങൾ പ്രൊഫഷണലായി തയ്യാറാക്കിയ Jannayaks പ്രൊഫൈലിലൂടെ ലോകവുമായി പങ്കുവയ്ക്കൂ.</span>
+  <p class="final-text">Create your professionally prepared JanNayaks profile and share your achievements with the world.
+    <span class="final-text-ml" lang="ml">നിങ്ങളുടെ നേട്ടങ്ങൾ പ്രൊഫഷണലായി തയ്യാറാക്കിയ JanNayaks പ്രൊഫൈലിലൂടെ ലോകവുമായി പങ്കുവയ്ക്കൂ.</span>
   </p>
   <a class="final-btn" href="{{ route('apply') }}">Create Your Profile
     <span class="cta-ml" lang="ml">നിങ്ങളുടെ പ്രൊഫൈൽ സൃഷ്ടിക്കൂ</span>
@@ -632,9 +632,9 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 <section style="border-top:1.5px solid var(--border);margin:34px auto 0;padding:18px 18px 6px;max-width:860px;">
   <div style="font-size:11.5px;color:var(--gray);line-height:1.65;text-align:center;">
     <strong style="display:block;color:var(--charcoal);font-size:12px;letter-spacing:.04em;margin-bottom:6px;">Editorial and Information Notice</strong>
-    Jannayaks profiles are prepared from information and material supplied directly by the profile owners. Our editorial team uses artificial intelligence to assist with editing and reviews each profile for editorial quality and suitability. We do not independently verify every factual statement. Visitors should check information before relying on it. All applications are subject to editorial acceptance. If Jannayaks declines an application before publication, the full amount paid, including applicable taxes, will be refunded.
+    JanNayaks profiles are prepared from information and material supplied directly by the profile owners. Our editorial team uses artificial intelligence to assist with editing and reviews each profile for editorial quality and suitability. We do not independently verify every factual statement. Visitors should check information before relying on it. All applications are subject to editorial acceptance. If JanNayaks declines an application before publication, the full amount paid, including applicable taxes, will be refunded.
     <strong style="display:block;color:var(--charcoal);font-size:12px;letter-spacing:.04em;margin:10px 0 6px;font-family:var(--fm);">Editorial, വിവര അറിയിപ്പ്</strong>
-    <span style="font-family:var(--fm);">Jannayaks-ലെ പ്രൊഫൈലുകൾ അതത് വ്യക്തികൾ നേരിട്ട് നൽകുന്ന വിവരങ്ങളുടെയും രേഖകളുടെയും അടിസ്ഥാനത്തിലാണ് തയ്യാറാക്കുന്നത്. ഞങ്ങളുടെ Editorial Team, Artificial Intelligence (AI) യുടെ സഹായത്തോടെ പ്രൊഫൈലുകൾ എഡിറ്റ് ചെയ്യുകയും പ്രസിദ്ധീകരണത്തിന് മുമ്പ് അവയുടെ ഗുണനിലവാരവും അനുയോജ്യതയും പരിശോധിക്കുകയും ചെയ്യുന്നു. എന്നാൽ എല്ലാ വസ്തുതകളും ഞങ്ങൾ സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല. വിവരങ്ങൾ ആശ്രയിക്കുന്നതിന് മുമ്പ് സന്ദർശകർ അവയുടെ കൃത്യത പരിശോധിക്കേണ്ടതാണ്. എല്ലാ അപേക്ഷകളും Editorial Acceptance-ന് വിധേയമാണ്. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് Jannayaks ഒരു അപേക്ഷ നിരസിക്കുന്ന പക്ഷം, അടച്ച മുഴുവൻ തുകയും ബാധകമായ നികുതികൾ ഉൾപ്പെടെ തിരികെ നൽകുന്നതാണ്.</span>
+    <span style="font-family:var(--fm);">JanNayaks-ലെ പ്രൊഫൈലുകൾ അതത് വ്യക്തികൾ നേരിട്ട് നൽകുന്ന വിവരങ്ങളുടെയും രേഖകളുടെയും അടിസ്ഥാനത്തിലാണ് തയ്യാറാക്കുന്നത്. ഞങ്ങളുടെ Editorial Team, Artificial Intelligence (AI) യുടെ സഹായത്തോടെ പ്രൊഫൈലുകൾ എഡിറ്റ് ചെയ്യുകയും പ്രസിദ്ധീകരണത്തിന് മുമ്പ് അവയുടെ ഗുണനിലവാരവും അനുയോജ്യതയും പരിശോധിക്കുകയും ചെയ്യുന്നു. എന്നാൽ എല്ലാ വസ്തുതകളും ഞങ്ങൾ സ്വതന്ത്രമായി സ്ഥിരീകരിക്കുന്നില്ല. വിവരങ്ങൾ ആശ്രയിക്കുന്നതിന് മുമ്പ് സന്ദർശകർ അവയുടെ കൃത്യത പരിശോധിക്കേണ്ടതാണ്. എല്ലാ അപേക്ഷകളും Editorial Acceptance-ന് വിധേയമാണ്. പ്രസിദ്ധീകരണത്തിന് മുമ്പ് JanNayaks ഒരു അപേക്ഷ നിരസിക്കുന്ന പക്ഷം, അടച്ച മുഴുവൻ തുകയും ബാധകമായ നികുതികൾ ഉൾപ്പെടെ തിരികെ നൽകുന്നതാണ്.</span>
     <a href="{{ route('legal.disclaimer') }}" style="display:inline-block;margin-top:8px;color:var(--gray);font-weight:600;">Read the full Disclaimer →</a>
   </div>
 </section>

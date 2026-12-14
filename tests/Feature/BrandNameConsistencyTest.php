@@ -35,7 +35,7 @@ class BrandNameConsistencyTest extends TestCase
                 );
             }
 
-            $this->assertStringContainsString('Jannayaks', $content);
+            $this->assertStringContainsString('JanNayaks', $content);
         }
     }
 

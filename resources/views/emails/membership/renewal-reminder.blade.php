@@ -1,7 +1,7 @@
 <x-mail::message>
 # [PROVISIONAL COPY — NOT FINAL]
 
-This is a **draft / placeholder** membership lifecycle email for Jannayaks Phase 15.
+This is a **draft / placeholder** membership lifecycle email for JanNayaks Phase 15.
 
 Final wording will be decided later. Do not treat this text as approved product copy.
 

@@ -32,7 +32,7 @@ class PublicSiteQaCorrectionsTest extends TestCase
             $content = $this->get($url)->getContent();
 
             $this->assertStringContainsString(
-                'branding/jannayaks-logo-lives-that-inspire.webp?v=5',
+                'branding/jannayaks-logo-lives-that-inspire.webp?v=6',
                 $content,
                 $url.' must load the optimised WebP logo.'
             );
@@ -120,7 +120,7 @@ class PublicSiteQaCorrectionsTest extends TestCase
         foreach (['/login', '/register', '/forgot-password', '/reset-password/sample-token'] as $url) {
             $content = $this->get($url)->getContent();
 
-            $this->assertStringContainsString('lives-that-inspire.webp?v=5', $content, $url.' must display the approved logo.');
+            $this->assertStringContainsString('lives-that-inspire.webp?v=6', $content, $url.' must display the approved logo.');
             $this->assertStringContainsString('href="'.route('home').'"', $content, $url.' logo must link to the homepage.');
             $this->assertStringContainsString('Back to jannayaks.in', $content, $url.' must offer a route back.');
         }
