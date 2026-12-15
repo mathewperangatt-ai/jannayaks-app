@@ -37,7 +37,10 @@ class LegalPagesTest extends TestCase
             ->assertSee('<h1>'.$heading.'</h1>', false)
             ->assertSee('Vintara Digiventures LLP', false)
             ->assertSee('Effective date: 10 November 2026', false)
-            ->assertSee('mailto:founder@jannayaks.in', false)
+            // The compact footer contact block keeps hello@ only — the founder
+            // contact line was removed from the footer (legal page content may
+            // still legitimately reference founder@ where relevant).
+            ->assertDontSee('Founder: <a href="mailto:founder@jannayaks.in">', false)
             ->assertSee('<link rel="canonical" href="'.route($routeName).'">', false)
             ->assertSee('jf-footer', false);
 

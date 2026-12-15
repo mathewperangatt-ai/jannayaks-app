@@ -103,8 +103,11 @@ class Phase1CloseoutCorrectionsTest extends TestCase
         $gallery = $this->get(route('gallery.index'))->assertOk()->getContent();
         $this->assertStringContainsString('.pager a,.pager span{min-width:44px;min-height:44px', $gallery);
 
+        // Compact footer: one-line visual spacing, with the clickable area
+        // extended invisibly to a comfortable tap target.
         $home = $this->get(route('home'))->assertOk()->getContent();
-        $this->assertStringContainsString('.jf-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}', $home);
+        $this->assertStringContainsString('.jf-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;min-height:26px;padding:0 2px;position:relative}', $home);
+        $this->assertStringContainsString(".jf-links a::before{content:'';position:absolute;left:-10px;right:-10px;top:-9px;bottom:-9px}", $home);
     }
 
     /**
