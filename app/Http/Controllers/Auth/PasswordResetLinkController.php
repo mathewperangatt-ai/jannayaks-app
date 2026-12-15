@@ -36,14 +36,26 @@ class PasswordResetLinkController extends Controller
             ->first();
 
         if ($user !== null && $user->password !== null) {
-            $status = Password::sendResetLink(['email' => $user->email]);
+            try {
+                $status = Password::sendResetLink(['email' => $user->email]);
+            } catch (\Throwable $mailFailure) {
+                // G-1: a mail-transport outage must not surface as an HTTP 500.
+                // The public response stays generic and identical; the failure
+                // is logged server-side for the operator.
+                report($mailFailure);
+                $status = Password::RESET_LINK_SENT;
+            }
         } elseif ($user !== null) {
             // P2-13 (owner decision): the PUBLIC response must be identical for
             // unknown and Google-only addresses — the form may not disclose
             // account existence or authentication method. The truthful
             // explanation is emailed to the submitted mailbox instead: only the
             // real owner of that mailbox can ever receive it.
-            Mail::to($user->email)->send(new GoogleOnlyResetNoticeMail($user->email));
+            try {
+                Mail::to($user->email)->send(new GoogleOnlyResetNoticeMail($user->email));
+            } catch (\Throwable $mailFailure) {
+                report($mailFailure);
+            }
             $status = Password::RESET_LINK_SENT;
         } else {
             $status = Password::RESET_LINK_SENT;

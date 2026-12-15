@@ -173,6 +173,10 @@ class PhotoReplacementRequestService
                 actor: $actor,
                 altText: 'Portrait of '.($profile->display_name ?? 'Jannayaks profile').' (approved member replacement)',
                 makePrimary: true,
+                // The outgoing primary is exempt from the slot count here: it is
+                // retired within this same transaction once its replacement is
+                // live, so the profile never exceeds the three-photograph limit.
+                exemptMediaId: $oldPrimary?->id,
             );
             $this->media->approve($uploaded->fresh() ?? $uploaded, $actor, 'Approved member photograph replacement (request #'.$lockedRequest->id.').');
             if (! ($uploaded->fresh()?->is_primary ?? false)) {

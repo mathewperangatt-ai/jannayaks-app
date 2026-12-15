@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use App\Notifications\VerifyEmailQueued;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -93,6 +94,16 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmailContr
     public function isStaff(): bool
     {
         return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_EDITOR, self::ROLE_SUPPORT, self::ROLE_SECURITY_ADMIN], true);
+    }
+
+    /**
+     * G-1: queue the verification email on the database queue so a mail
+     * provider outage can never fail the registration request with an HTTP
+     * 500 — undeliverable attempts land in failed_jobs for the operator.
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailQueued);
     }
 
     /**

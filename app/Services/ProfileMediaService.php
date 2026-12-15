@@ -92,6 +92,7 @@ class ProfileMediaService
         User $actor,
         ?string $altText = null,
         bool $makePrimary = false,
+        ?int $exemptMediaId = null,
     ): MediaItem {
         $this->assertOwnedByMemberOrStaff($profile, $actor);
         $this->assertMemberMayMutateProfileContent($profile, $actor);
@@ -131,12 +132,17 @@ class ProfileMediaService
         }
 
         try {
-            $item = DB::transaction(function () use ($profile, $actor, $altText, $makePrimary, $limit, $disk, $processed): MediaItem {
+            $item = DB::transaction(function () use ($profile, $actor, $altText, $makePrimary, $limit, $disk, $processed, $exemptMediaId): MediaItem {
                 $existing = MediaItem::query()
                     ->where('mediable_type', $profile->getMorphClass())
                     ->where('mediable_id', $profile->id)
                     ->where('media_type', MediaItem::TYPE_PROFILE_PHOTO)
                     ->whereIn('review_status', [MediaItem::REVIEW_PENDING, MediaItem::REVIEW_APPROVED])
+                    // Photo-replacement approvals temporarily exempt the outgoing
+                    // primary from the slot count: the replacement is uploaded
+                    // before the old photograph is retired, and the retire step
+                    // runs inside this same transaction.
+                    ->when($exemptMediaId !== null, fn ($query) => $query->where('id', '!=', $exemptMediaId))
                     ->lockForUpdate()
                     ->get();
 
