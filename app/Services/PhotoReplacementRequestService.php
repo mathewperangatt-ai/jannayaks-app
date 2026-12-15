@@ -174,20 +174,23 @@ class PhotoReplacementRequestService
                 altText: 'Portrait of '.($profile->display_name ?? 'Jannayaks profile').' (approved member replacement)',
                 makePrimary: true,
                 // The outgoing primary is exempt from the slot count here: it is
-                // retired within this same transaction once its replacement is
-                // live, so the profile never exceeds the three-photograph limit.
+                // retired within this same transaction (below), so the profile
+                // never exceeds the three-photograph limit.
                 exemptMediaId: $oldPrimary?->id,
             );
+
+            // Retire the replaced primary before approving its replacement so
+            // the approved-photograph cap does not count the outgoing portrait.
+            // Everything above and below runs inside one transaction: if the
+            // upload or the retirement fails, the rollback restores the old
+            // photograph and the replacement never goes live.
+            if ($oldPrimary instanceof MediaItem && (int) $oldPrimary->id !== (int) $uploaded->id) {
+                $this->media->deletePhoto($profile->fresh() ?? $profile, $oldPrimary->fresh() ?? $oldPrimary, $actor);
+            }
+
             $this->media->approve($uploaded->fresh() ?? $uploaded, $actor, 'Approved member photograph replacement (request #'.$lockedRequest->id.').');
             if (! ($uploaded->fresh()?->is_primary ?? false)) {
                 $this->media->setPrimary($profile->fresh() ?? $profile, $uploaded->fresh() ?? $uploaded, $actor);
-            }
-
-            // Retire the replaced primary once its replacement is live. The
-            // media service permits this now: the retired portrait is no
-            // longer the sole live photograph.
-            if ($oldPrimary instanceof MediaItem && (int) $oldPrimary->id !== (int) $uploaded->id) {
-                $this->media->deletePhoto($profile->fresh() ?? $profile, $oldPrimary->fresh() ?? $oldPrimary, $actor);
             }
 
             $lockedRequest->forceFill([
