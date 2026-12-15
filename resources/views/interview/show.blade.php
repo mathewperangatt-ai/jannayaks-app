@@ -164,7 +164,7 @@
                 try { if (window.turnstile) { turnstile.reset(); } } catch (e) { }
                 var el = document.getElementById('jn-turnstile-hint');
                 if (el) {
-                    el.textContent = 'Security check refreshed — please complete it and submit again. സുരക്ഷാ പരീക്ഷണ പുതുക്കി; ദയവായി വീണ്ടും സമര്‍പ്പിക്കുക.';
+                    el.textContent = 'Security check refreshed — please complete it and submit again. സുരക്ഷാ പരിശോധന പുതുക്കി; ദയവായി വീണ്ടും സമര്‍പ്പിക്കുക.';
                     el.style.display = 'block';
                 }
             };
@@ -181,7 +181,7 @@
                         try { window.turnstile.reset(); } catch (e) { }
                         var el = document.getElementById('jn-turnstile-hint');
                         if (el) {
-                            el.textContent = 'Security check is refreshing — please complete it and submit again in a moment. സുരക്ഷാ പരീക്ഷ പുതുക്കുന്നു; കുറച്ചു കഴിഞ്ഞ് വീണ്ടും സമര്‍പ്പിക്കുക.';
+                            el.textContent = 'Security check is refreshing — please complete it and submit again in a moment. സുരക്ഷാ പരിശോധന പുതുക്കുന്നു; കുറച്ചു കഴിഞ്ഞ് വീണ്ടും സമര്‍പ്പിക്കുക.';
                             el.style.display = 'block';
                         }
                     }
