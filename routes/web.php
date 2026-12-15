@@ -133,7 +133,7 @@ Route::get('/apply/email-status', [ApplicationController::class, 'emailStatus'])
 Route::middleware(['auth'])->group(function () {
     Route::get('/email/verify', [\App\Http\Controllers\Auth\EmailVerificationController::class, 'notice'])->name('verification.notice');
     Route::post('/email/verification/send', [\App\Http\Controllers\Auth\EmailVerificationController::class, 'send'])
-        ->middleware('throttle:6,1')->name('verification.send');
+        ->name('verification.send'); // limited in the controller (6/min per account, friendly message)
 });
 Route::get('/email/verify/{id}/{hash}', [\App\Http\Controllers\Auth\EmailVerificationController::class, 'verify'])
     ->middleware(['signed', 'throttle:6,1'])->name('verification.verify');

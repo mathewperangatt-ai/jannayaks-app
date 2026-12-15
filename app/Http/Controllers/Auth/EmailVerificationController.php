@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 
 /**
@@ -44,6 +45,19 @@ class EmailVerificationController extends Controller
 
         if ($user->hasVerifiedEmail()) {
             return redirect()->route('verification.notice');
+        }
+
+        // Same budget as the previous route middleware (6 per minute), now
+        // keyed to the authenticated account and reported in plain language
+        // instead of a bare 429 page. The request is only ACCEPTED and queued
+        // here (G-1) — delivery is attempted by the worker, so this response
+        // must not claim that an email has been delivered.
+        if (! RateLimiter::attempt('verification-send:'.$user->id, 6, fn () => true, 60)) {
+            return back()->with(
+                'send_error',
+                'Please wait about a minute before requesting another verification email. '
+                .'മറ്റൊരു ലിങ്ക് ചോദിക്കുന്നതിന് മുമ്പ് ഏകദേശം ഒരു മിനിറ്റ് കാക്കുക.'
+            );
         }
 
         $user->sendEmailVerificationNotification();

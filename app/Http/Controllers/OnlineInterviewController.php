@@ -222,7 +222,7 @@ class OnlineInterviewController extends Controller
             if ($request->expectsJson()) {
                 return response()->json([
                     'ok' => false,
-                    'error' => 'Security verification failed or expired. Please complete the verification and submit again — your answers are saved.',
+                    'error' => 'Security verification failed or expired. Please complete the verification and submit again — your application has NOT been submitted yet, and your saved answers are retained. നിങ്ങളുടെ അപേക്ഷ ഇതുവരെ സമർപ്പിച്ചിട്ടില്ല; സേവ് ചെയ്ത ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്.',
                     'turnstile_failed' => true,
                 ], 422);
             }
@@ -230,7 +230,7 @@ class OnlineInterviewController extends Controller
             return back()
                 ->withInput()
                 ->withErrors([
-                    'turnstile' => 'Security verification failed or expired. Please complete the verification below and submit again — your answers are saved.',
+                    'turnstile' => 'Security verification failed or expired. Please complete the verification below and submit again — your application has NOT been submitted yet, and your saved answers are retained. സുരക്ഷാ പരിശോധന പരാജയപ്പെട്ടു/കാലഹരണപ്പെട്ടു — നിങ്ങളുടെ അപേക്ഷ ഇതുവരെ സമർപ്പിച്ചിട്ടില്ല; സേവ് ചെയ്ത ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്.',
                 ]);
         }
 

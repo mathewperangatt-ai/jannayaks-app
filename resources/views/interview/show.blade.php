@@ -149,11 +149,45 @@
         @php($turnstile = app(\App\Services\TurnstileService::class))
         @if($turnstile->enabled() && ! $isSubmitted)
             <div style="margin:14px 0 4px">
-                <div class="cf-turnstile" data-sitekey="{{ $turnstile->sitekey() }}" data-theme="auto" data-language="auto"></div>
+                <div class="cf-turnstile" data-sitekey="{{ $turnstile->sitekey() }}" data-theme="auto" data-language="auto" data-expired-callback="jntsExpired" data-error-callback="jntsError"></div>
+                <p class="hint" id="jn-turnstile-hint" style="display:none;color:#7a5100;margin:8px 0 0"></p>
                 @error('turnstile')<p class="hint" style="color:#7a1414;margin:8px 0 0">{{ $message }}</p>@enderror
                 <p class="hint" style="margin:8px 0 0">Security verification protects this submission. Your answers are saved even if verification needs a retry.</p>
             </div>
             <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+            <script>
+            // Turnstile tokens are single-use and expire after a few minutes.
+            // Long interview sessions routinely outlive the first token, so the
+            // widget is reset automatically on expiry/error and before a submit
+            // that has no fresh token. Answers are never affected.
+            window.jntsExpired = function () {
+                try { if (window.turnstile) { turnstile.reset(); } } catch (e) { }
+                var el = document.getElementById('jn-turnstile-hint');
+                if (el) {
+                    el.textContent = 'Security check refreshed — please complete it and submit again. സുരക്ഷാ പരീക്ഷണ പുതുക്കി; ദയവായി വീണ്ടും സമര്‍പ്പിക്കുക.';
+                    el.style.display = 'block';
+                }
+            };
+            window.jntsError = function () { window.jntsExpired(); };
+            document.addEventListener('DOMContentLoaded', function () {
+                var form = document.getElementById('submit-form');
+                if (!form) { return; }
+                form.addEventListener('submit', function (ev) {
+                    if (!window.turnstile) { return; }
+                    var resp = '';
+                    try { resp = window.turnstile.getResponse() || ''; } catch (e) { resp = ''; }
+                    if (!resp) {
+                        ev.preventDefault();
+                        try { window.turnstile.reset(); } catch (e) { }
+                        var el = document.getElementById('jn-turnstile-hint');
+                        if (el) {
+                            el.textContent = 'Security check is refreshing — please complete it and submit again in a moment. സുരക്ഷാ പരീക്ഷ പുതുക്കുന്നു; കുറച്ചു കഴിഞ്ഞ് വീണ്ടും സമര്‍പ്പിക്കുക.';
+                            el.style.display = 'block';
+                        }
+                    }
+                });
+            });
+            </script>
         @endif
 
         <div class="actions">
