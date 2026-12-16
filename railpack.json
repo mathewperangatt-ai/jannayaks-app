@@ -1,6 +1,12 @@
 {
     "$schema": "https://schema.railpack.com",
     "steps": {
+        "build": {
+            "commands": [
+                "...",
+                "php artisan filament:assets"
+            ]
+        },
         "pgdump18": {
             "commands": [
                 "apt-get update -qq",
