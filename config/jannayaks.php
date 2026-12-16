@@ -508,9 +508,14 @@ PROMPT,
                 // Cloudflare Web Insights beacon (B07): the Cloudflare edge injects
                 // beacon.min.js into every proxied HTML page; without these hosts
                 // the browser console shows a blocked-script error on every page.
-                "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.googletagmanager.com https://static.cloudflareinsights.com",
-                "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com",
-                'frame-src https://translate.googleapis.com',
+                // challenges.cloudflare.com is required by the Cloudflare Turnstile
+                // widget on the Online Interview submission page: api.js is loaded
+                // from it, the widget iframe is served from it, and the widget
+                // fetches to it. Without it the widget silently never renders and
+                // every submission fails verification (see docs/security-headers-csp.md).
+                "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+                "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://challenges.cloudflare.com",
+                'frame-src https://translate.googleapis.com https://challenges.cloudflare.com',
             ]),
             // Filament admin panel (Livewire + Alpine): script-src gains
             // 'unsafe-eval', which Alpine's expression evaluation requires under
