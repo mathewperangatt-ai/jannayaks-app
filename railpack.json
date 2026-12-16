@@ -3,6 +3,7 @@
     "steps": {
         "build": {
             "commands": [
+                "...",
                 "php artisan filament:assets"
             ]
         },
