@@ -276,6 +276,14 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 .price-detail-ml{display:block;font-family:var(--fm);font-size:15px;color:var(--gray);line-height:1.85;}
 .price-breakup-compact{font-size:12.5px;color:var(--gray);line-height:1.7;margin:2px auto 10px;max-width:560px;font-variant-numeric:tabular-nums;}
 .price-breakup-compact .bk-sep{margin:0 7px;opacity:.55;}
+/* PRICING SUMMARY — compact centred strip in the cream space above the footer */
+.home-pricing{padding:18px 22px 4px;background:var(--off);text-align:center;}
+.home-pricing-hd{font-family:var(--fd);font-size:clamp(18px,2.4vw,22px);font-weight:700;color:var(--navy);margin:0 0 10px;}
+.home-pricing-line{font-size:14px;color:var(--charcoal);line-height:1.7;margin:0 0 6px;overflow-wrap:anywhere;}
+.home-pricing-line strong{font-weight:700;}
+.home-pricing-faq{color:var(--navy);font-weight:700;text-decoration:underline;}
+.home-pricing-faq:hover{color:var(--saffron);}
+@media(max-width:599px){.home-pricing{padding:14px 16px 2px;}.home-pricing-line{font-size:13.5px;}}
 /* HIW horizontal on desktop */
 @media(min-width:900px){
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
@@ -627,6 +635,13 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
   <a class="final-btn" href="{{ route('apply') }}">Create Your Profile
     <span class="cta-ml" lang="ml">നിങ്ങളുടെ പ്രൊഫൈൽ സൃഷ്ടിക്കൂ</span>
   </a>
+</section>
+<!-- PRICING SUMMARY -->
+<section class="home-pricing" aria-labelledby="home-pricing-hd">
+  <h2 id="home-pricing-hd" class="home-pricing-hd">JanNayaks Pricing</h2>
+  <p class="home-pricing-line">One-time Profile Preparation &amp; Platform Setup — <strong>&#8377;3,000 + applicable taxes</strong></p>
+  <p class="home-pricing-line">Annual Platform Subscription — <strong>&#8377;1,200 + applicable taxes</strong></p>
+  <p class="home-pricing-line">For details, please visit our <a class="home-pricing-faq" href="{{ route('faq-charges') }}">FAQ &amp; Charges</a> page.</p>
 </section>
 <!-- FOOTER -->
 @include('partials.public-footer')
