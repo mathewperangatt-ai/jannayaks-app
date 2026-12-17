@@ -40,6 +40,8 @@ class GoogleController extends Controller
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (Throwable) {
+            \App\Support\SecurityEventLogger::record('auth.oauth', 'failure', null, ['reason' => 'google_exchange_failed']);
+
             return redirect()->route('login')->withErrors([
                 'google' => 'Google sign-in failed. Please try again.',
             ]);
@@ -50,6 +52,8 @@ class GoogleController extends Controller
         $name = $googleUser->getName() ?: 'JanNayaks Member';
 
         if (! is_string($email) || trim($email) === '') {
+            \App\Support\SecurityEventLogger::record('auth.oauth', 'failure', null, ['reason' => 'google_email_missing']);
+
             return redirect()->route('login')->withErrors([
                 'google' => 'Google did not provide an email address. Please use a different Google account.',
             ]);
@@ -78,12 +82,16 @@ class GoogleController extends Controller
             // prove account control with the existing password before the
             // Google identity is linked (password-gated linking form).
             if ($byEmail->email_verified_at === null) {
+                \App\Support\SecurityEventLogger::record('auth.oauth', 'failure', $byEmail->id, ['reason' => 'unverified_account_no_autolink']);
+
                 return redirect()->route('login')->withErrors([
                     'google' => 'This email belongs to an unverified account and cannot be linked automatically. Sign in with the original method or contact support.',
                 ]);
             }
 
             if ($byEmail->google_id !== null && $byEmail->google_id !== '' && $byEmail->google_id !== $googleId) {
+                \App\Support\SecurityEventLogger::record('auth.oauth', 'blocked', $byEmail->id, ['reason' => 'different_google_identity']);
+
                 return redirect()->route('login')->withErrors([
                     'google' => 'This email is already linked to a different Google account. Sign-in was blocked for safety.',
                 ]);
@@ -107,6 +115,8 @@ class GoogleController extends Controller
         // password-based account flow above (password-gated linking) is not
         // affected — there the account password, not the email, is the proof.
         if (($googleUser->user['email_verified'] ?? null) !== true) {
+            \App\Support\SecurityEventLogger::record('auth.oauth', 'failure', null, ['reason' => 'google_email_not_verified']);
+
             return redirect()->route('login')->withErrors([
                 'google' => 'Google did not confirm this email address as verified. Please register with your username and password instead — we will email you a verification link.',
             ]);
@@ -129,10 +139,19 @@ class GoogleController extends Controller
     private function completeLogin(User $user): RedirectResponse
     {
         if (! $user->isActiveAccount()) {
+            \App\Support\SecurityEventLogger::record('auth.oauth', 'blocked', $user->id, ['reason' => 'account_suspended']);
+
             return redirect()->route('login')->withErrors([
                 'google' => 'This account is suspended and cannot sign in. Contact support for assistance.',
             ]);
         }
+
+        // Security-closeout-1 (Workstream A): successful Google sign-in —
+        // covers both existing-account sign-in and first-time Google-created
+        // accounts. The Auth::login() Login event fires below and is recorded
+        // by the framework-event listener as well; this record captures the
+        // OAuth provenance explicitly.
+        \App\Support\SecurityEventLogger::record('auth.oauth', 'success', $user->id, ['reason' => 'google_sign_in']);
 
         // Bounded remember-me: 30 days instead of Laravel's ~5-year default.
         Auth::guard()->setRememberDuration(60 * 24 * 30);

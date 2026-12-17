@@ -67,7 +67,6 @@
         .empty{padding:36px 8px;color:var(--gray);text-align:center}
         @media (max-width:640px){.site{padding:18px 14px 48px}}
     </style>
-    @include('partials.ga4')
     @stack('head')
 </head>
 <body>

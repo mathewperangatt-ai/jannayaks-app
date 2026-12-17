@@ -65,6 +65,10 @@ class GoogleLinkController extends Controller
         if ($password === '' || ! Hash::check($password, (string) $user->password)) {
             RateLimiter::hit($throttleKey, 60);
 
+            // Security-closeout-1 (Workstream A): failed password proof during
+            // account linking is a security-relevant failure.
+            \App\Support\SecurityEventLogger::record('auth.google_link', 'failure', $user->id, ['reason' => 'password_proof_failed']);
+
             throw ValidationException::withMessages([
                 'password' => 'The provided password is incorrect.',
             ]);
@@ -72,6 +76,8 @@ class GoogleLinkController extends Controller
 
         if (! $user->isActiveAccount()) {
             $request->session()->forget('google.link_pending');
+
+            \App\Support\SecurityEventLogger::record('auth.google_link', 'blocked', $user->id, ['reason' => 'account_suspended']);
 
             return redirect()->route('login')->withErrors([
                 'google' => 'This account is suspended and cannot sign in. Contact support for assistance.',
@@ -112,6 +118,8 @@ class GoogleLinkController extends Controller
         if (! $linked) {
             RateLimiter::hit($throttleKey, 60);
 
+            \App\Support\SecurityEventLogger::record('auth.google_link', 'blocked', $user->id, ['reason' => 'identity_conflict']);
+
             throw ValidationException::withMessages([
                 'password' => 'This email is already linked to a different Google account. Sign-in was blocked for safety.',
             ]);
@@ -119,6 +127,11 @@ class GoogleLinkController extends Controller
 
         $request->session()->forget('google.link_pending');
         RateLimiter::clear($throttleKey);
+
+        // Security-closeout-1 (Workstream A): the Google identity is now bound
+        // to this account after password proof. The Auth::login() Login event
+        // below is recorded separately by the framework listener.
+        \App\Support\SecurityEventLogger::record('auth.google_link', 'success', $user->id);
 
         Auth::login($user);
         $request->session()->regenerate();

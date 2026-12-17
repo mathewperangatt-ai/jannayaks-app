@@ -528,7 +528,15 @@ class ProfileMediaService
 
         // Members may not delete a currently public approved photo that is the sole live portrait
         // without staff — they may remove pending/rejected freely. Staff may delete any.
+        // "Staff" here means editorial capability OR published-profile authority
+        // (Security Admin / legacy admin) — the same dual check used by approve()
+        // and setPrimary() in this service. Without the second arm, a Security
+        // Admin approving an authorised photograph replacement on a full
+        // published profile (PhotoReplacementRequestService::approve → the
+        // retire-the-outgoing-primary step) would be wrongly treated as an
+        // ordinary member and blocked, making every such approval fail.
         if (! $actor->canManageEditorial()
+            && ! $actor->canManagePublishedProfiles()
             && $media->review_status === MediaItem::REVIEW_APPROVED
             && $media->privacy === MediaItem::PRIVACY_PUBLIC
             && $profile->isPubliclyListed()) {

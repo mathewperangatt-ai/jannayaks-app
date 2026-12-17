@@ -355,4 +355,58 @@ class PhotoReplacementWorkflowTest extends TestCase
             $this->assertTrue($photo->fresh()->is_primary);
         }
     }
+    /**
+     * Security-closeout (photo-replacement correction): the sole-live-portrait
+     * guard in deletePhoto() must recognise published-profile authority —
+     * before the fix, a Security Admin approving an authorised photograph
+     * replacement (PhotoReplacementRequestService::approve → retire the
+     * outgoing primary, ede59c1) was wrongly treated as an ordinary member
+     * and every such approval failed.
+     *
+     * The positive case is
+     * test_approval_publishes_through_the_authorised_media_workflow
+     * (Security Admin actor, full published profile).
+     */
+
+    public function test_member_cannot_delete_any_photograph_on_a_published_profile(): void
+    {
+        // The member-facing protection on a published profile is even
+        // stronger than the sole-portrait rule: photograph changes on an
+        // approved profile must be handled by staff, so the earlier
+        // published-content gate blocks the member before the sole-portrait
+        // guard is reached. This asserts that protection is intact.
+        ['member' => $member, 'profile' => $profile, 'photo' => $photo] = $this->seedPublishedWithPhoto();
+
+        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        $this->expectExceptionMessage('This profile has been approved. Photograph changes must be handled by Jannayaks editorial staff.');
+
+        app(ProfileMediaService::class)->deletePhoto($profile->fresh(), $photo->fresh(), $member);
+
+        $this->assertNotNull(MediaItem::query()->find($photo->id), 'the photograph must remain');
+    }
+
+    public function test_security_admin_can_retire_a_published_photograph(): void
+    {
+        // The operation the authorised replacement performs: retiring the
+        // published primary. The Security Admin holds published-profile
+        // authority, so this must succeed — including when it is the sole
+        // live portrait (the replacement arrives within the same approval
+        // transaction).
+        ['profile' => $profile, 'photo' => $photo] = $this->seedPublishedWithPhoto();
+        $securityAdmin = User::factory()->create(['role' => User::ROLE_SECURITY_ADMIN]);
+
+        app(ProfileMediaService::class)->deletePhoto($profile->fresh(), $photo->fresh(), $securityAdmin);
+
+        $this->assertNull(MediaItem::query()->find($photo->id));
+        $this->assertSame(0, MediaItem::query()
+            ->where('mediable_type', Profile::class)->where('mediable_id', $profile->id)
+            ->where('media_type', MediaItem::TYPE_PROFILE_PHOTO)->count());
+
+        // The audited action records the Security Admin as the actor.
+        $this->assertTrue(StaffActionLog::query()
+            ->where('action', 'media.profile_photo_deleted')
+            ->where('subject_id', $photo->id)
+            ->where('actor_user_id', $securityAdmin->id)
+            ->exists());
+    }
 }
