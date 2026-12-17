@@ -119,7 +119,12 @@ class EmailVerificationAndGoogleLinkingTest extends TestCase
         $this->assertNotNull($other->fresh()->email_verified_at);
     }
 
-    // 12: resend is rate-limited.
+    // 12: resend is rate-limited. Since 7f8330f the limiter (6/min per
+    // account) is enforced in the controller and exceeding it returns the
+    // friendly bilingual redirect with a send_error message instead of a
+    // bare HTTP 429 page — a deliberate, owner-approved behaviour change.
+    // The protection itself is unchanged: no verification notification is
+    // sent once the budget is exhausted.
     public function test_verification_resend_is_rate_limited(): void
     {
         Notification::fake();
@@ -130,8 +135,17 @@ class EmailVerificationAndGoogleLinkingTest extends TestCase
             $this->post(route('verification.send'))->assertRedirect();
         }
 
-        $this->post(route('verification.send'))->assertStatus(429);
-        Notification::assertSentTimes(VerifyEmail::class, 6);
+        // The 7th request is still a redirect, but it is the REJECTION
+        // branch: the friendly bilingual error is set and NO further
+        // verification notification is queued.
+        $this->post(route('verification.send'))
+            ->assertRedirect()
+            ->assertSessionHas('send_error', function (string $message) {
+                return str_contains($message, 'Please wait about a minute')
+                    && str_contains($message, 'മിനിറ്റ്');
+            });
+
+        Notification::assertSentTimes(\App\Notifications\VerifyEmailQueued::class, 6);
     }
 
     public function test_verified_members_are_not_re_prompted(): void
