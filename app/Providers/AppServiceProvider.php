@@ -75,6 +75,21 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\EditorialContent::observe(\App\Observers\EditorialContentIntegrityObserver::class);
         \App\Models\MediaItem::observe(\App\Observers\MediaItemIntegrityObserver::class);
 
+        // Security-closeout-1 (Workstream A): durable security-event records
+        // for authentication outcomes. See app/Listeners/RecordSecurityEvents.php.
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Auth\Events\Login::class,
+            \App\Listeners\RecordSecurityEvents::class.'@handleLogin',
+        );
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Auth\Events\Failed::class,
+            \App\Listeners\RecordSecurityEvents::class.'@handleFailed',
+        );
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Auth\Events\PasswordReset::class,
+            \App\Listeners\RecordSecurityEvents::class.'@handlePasswordReset',
+        );
+
         // A1 — authed users hitting guest-only pages (e.g. /login) go to
         // their existing application dashboard, never a bare home page.
         \Illuminate\Auth\Middleware\RedirectIfAuthenticated::redirectUsing(function ($request) {

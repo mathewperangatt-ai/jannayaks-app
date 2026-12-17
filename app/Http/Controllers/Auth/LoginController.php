@@ -68,6 +68,18 @@ class LoginController extends Controller
             ->whereRaw('lower(username) = ?', [mb_strtolower(trim((string) $credentials['username']))])
             ->first();
 
+        // Security-closeout-1 (Workstream A): an unknown username never
+        // reaches Auth::attempt (the || below short-circuits), so the
+        // framework's Failed event would not fire for it. Record it here so
+        // unknown-account probing is captured; known-account failures are
+        // recorded by the Failed-event listener — one record per attempt,
+        // never both.
+        if ($user === null) {
+            \App\Support\SecurityEventLogger::record('auth.login', 'failure', null, [
+                'attempted_username' => mb_substr(trim((string) $credentials['username']), 0, 64),
+            ]);
+        }
+
         if ($user === null || ! Auth::attempt([
             'username' => $user->username,
             'password' => $credentials['password'],

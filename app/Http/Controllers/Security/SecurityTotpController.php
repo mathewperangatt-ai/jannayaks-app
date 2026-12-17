@@ -97,10 +97,17 @@ class SecurityTotpController extends Controller
         abort_unless($user instanceof User && $user->isSecurityAdmin(), 403);
 
         if (! $this->totp->confirmEnrollment($user, (string) $validated['code'])) {
+            // Security-closeout-1 (Workstream A): failed enrolment confirmation.
+            // Only the outcome is recorded — never the submitted code or the
+            // TOTP secret.
+            \App\Support\SecurityEventLogger::record('auth.totp_enroll', 'failure', $user->id);
+
             throw ValidationException::withMessages([
                 'code' => 'That code did not match. Check your authenticator clock and try again.',
             ]);
         }
+
+        \App\Support\SecurityEventLogger::record('auth.totp_enroll', 'success', $user->id);
 
         return redirect()->intended('/admin');
     }
@@ -126,12 +133,18 @@ class SecurityTotpController extends Controller
         if (! $this->totp->verifyChallenge($user, (string) $validated['code'])) {
             RateLimiter::hit($this->throttleKey($request), 60);
 
+            // Security-closeout-1 (Workstream A): failed TOTP challenge — a
+            // possible brute-force signal. The submitted code is never stored.
+            \App\Support\SecurityEventLogger::record('auth.totp_challenge', 'failure', $user->id);
+
             throw ValidationException::withMessages([
                 'code' => 'That code is not valid.',
             ]);
         }
 
         RateLimiter::clear($this->throttleKey($request));
+
+        \App\Support\SecurityEventLogger::record('auth.totp_challenge', 'success', $user->id);
 
         return redirect()->intended('/admin');
     }
