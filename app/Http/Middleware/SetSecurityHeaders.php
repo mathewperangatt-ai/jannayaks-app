@@ -36,6 +36,19 @@ class SetSecurityHeaders
 
         header_remove('X-Powered-By');
 
+        // Security-closeout-1 (Workstream A): a 403 on the admin/staff
+        // surface is a denied access attempt, whether produced by a policy
+        // exception, abort() or a direct response. Filament answers panel
+        // denials with a plain 403 response, so the record is taken here at
+        // the response level — the one point every denial passes through.
+        // Member/public-surface 403s are deliberately not recorded.
+        if ($response->getStatusCode() === 403
+            && ($request->is('admin') || $request->is('admin/*') || $request->is('staff') || $request->is('staff/*'))) {
+            \App\Support\SecurityEventLogger::record('security.access_denied', 'blocked', $request->user()?->getAuthIdentifier(), [
+                'path' => mb_substr($request->path(), 0, 120),
+            ]);
+        }
+
         $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');

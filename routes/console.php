@@ -42,6 +42,19 @@ Schedule::command(\App\Console\Commands\ProcessIntakeExpiryCommand::class, ['--e
     ->name('intake-expiry');
 
 /*
+| Security-closeout-1 (Workstream B): the owner's minimum retention
+| requirement for IP-bearing security-event records is 90 days; implemented
+| as 100 days. The command evaluates the cutoff in UTC. Preserved rows
+| (incident/legal hold) and --keep-ids are never deleted. staff_action_logs
+| are deliberately not pruned here.
+*/
+Schedule::command(\App\Console\Commands\PruneSecurityEventsCommand::class)
+    ->dailyAt('02:05')
+    ->timezone('UTC')
+    ->withoutOverlapping(30)
+    ->name('prune-security-events');
+
+/*
 | AI editorial generation runs synchronously in the HTTP request. If the process
 | dies mid-run (proxy timeout, OOM, redeploy), the ai_editorial_runs row stays
 | "running" forever and the per-application partial unique index blocks every

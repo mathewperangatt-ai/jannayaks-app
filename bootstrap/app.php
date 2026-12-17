@@ -46,4 +46,25 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return response()->view('errors.405', [], 405);
         });
+
+        // Security-closeout-1 (Workstream A): durable record of rate-limit
+        // trips on sensitive authentication/abuse-prone routes — the brute-
+        // force evidence that previously vanished with the rate-limiter's
+        // cache entry. Deliberately limited to these routes so harmless
+        // public bursts (e.g. QR images, served via edge cache) do not
+        // flood the table. Recording only; the response continues unchanged.
+        // Admin/staff 403 access denials are recorded at the response level
+        // in SetSecurityHeaders (Filament answers denials with a plain 403
+        // response, which never reaches an exception renderable).
+        $exceptions->render(function (Illuminate\Http\Exceptions\ThrottleRequestsException $e, Request $request) {
+            $routeName = (string) optional($request->route())->getName();
+
+            if (in_array($routeName, ['login.attempt', 'register.store', 'password.email'], true)) {
+                \App\Support\SecurityEventLogger::record('security.rate_limited', 'blocked', $request->user()?->getAuthIdentifier(), [
+                    'route' => $routeName,
+                ]);
+            }
+
+            return null;
+        });
     })->create();

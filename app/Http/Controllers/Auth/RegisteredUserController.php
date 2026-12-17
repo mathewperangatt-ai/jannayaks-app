@@ -23,8 +23,16 @@ class RegisteredUserController extends Controller
 {
     public function create(Request $request): View
     {
-        $return = $request->query('return');
-        if (is_string($return) && $return !== '') {
+        // P2-03 (security-closeout-1, Workstream C): the register form used to
+        // store the raw ?return= value as the post-authentication intended
+        // URL, so an attacker-crafted registration link could redirect a new
+        // member to an attacker-controlled destination after sign-in. The
+        // login and Google flows already sanitise via SafeInternalUrl; the
+        // register surface now does too — only same-origin destinations
+        // survive; anything else is dropped and the flow uses its default.
+        $rawReturn = $request->query('return');
+        $return = is_string($rawReturn) ? \App\Support\SafeInternalUrl::intended($rawReturn) : null;
+        if ($return !== null) {
             session()->put('url.intended', $return);
         }
 

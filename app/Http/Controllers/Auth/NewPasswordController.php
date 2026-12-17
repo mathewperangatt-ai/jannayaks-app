@@ -47,6 +47,15 @@ class NewPasswordController extends Controller
             ->first();
 
         if ($target !== null && $target->account_status !== 'active') {
+            // Security-closeout-1 (Workstream A): a suspended account cannot
+            // reset its way back in — record the blocked attempt.
+            \App\Support\SecurityEventLogger::record(
+                'auth.password_reset_complete',
+                'blocked_suspended',
+                $target->id,
+                ['reason' => 'account_not_active'],
+            );
+
             throw ValidationException::withMessages([
                 'email' => trans(Password::INVALID_USER),
             ]);
@@ -84,6 +93,15 @@ class NewPasswordController extends Controller
 
             return redirect()->route('login')->with('status', __($status));
         }
+
+        // Security-closeout-1 (Workstream A): an invalid, expired or consumed
+        // reset token — recorded without exposing the token itself.
+        \App\Support\SecurityEventLogger::record(
+            'auth.password_reset_complete',
+            'failure',
+            $target?->id,
+            ['reason' => 'invalid_or_expired_token'],
+        );
 
         throw ValidationException::withMessages([
             'email' => trans($status),
