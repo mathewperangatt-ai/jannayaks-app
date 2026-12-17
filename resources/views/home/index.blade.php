@@ -347,7 +347,6 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
   .step-num{margin-bottom:14px;}
 }
 </style>
-@include('partials.ga4')
 </head>
 <body>
 {{-- Google Translate control temporarily omitted from the homepage only.

@@ -33,7 +33,7 @@ The policy was derived from what the templates actually load:
   — Google Fonts stylesheets, genuine inline `<style>` blocks (auth pages,
   public layout), and the Google Translate bar stylesheet (`www.gstatic.com`).
 - `font-src 'self' https://fonts.gstatic.com` — Google Fonts font files.
-- `script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://challenges.cloudflare.com`
+- `script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com https://challenges.cloudflare.com`
   — five templates ship real inline `<script>` blocks (home ×2, tier-select,
   upload, interview, profile-url) and the public pages load the Google Translate
   widget (`partials/google-translate`); no template uses `eval`/`new Function`,
@@ -43,7 +43,7 @@ The policy was derived from what the templates actually load:
   `challenges.cloudflare.com` is required by the Cloudflare Turnstile widget on
   the Online Interview page (`api.js` + widget iframe + widget fetches); without
   it the widget silently never renders and every submission fails verification.
-- `connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://challenges.cloudflare.com`
+- `connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://cloudflareinsights.com https://challenges.cloudflare.com`
   — Translate widget fetches; the translated text itself comes from
   `translate-pa.googleapis.com/v1/translateHtml`; `challenges.cloudflare.com`
   serves Turnstile widget requests.

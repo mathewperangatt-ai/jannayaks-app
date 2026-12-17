@@ -89,13 +89,17 @@ class SecurityHeadersTest extends TestCase
 
         $this->assertContains('https://translate-pa.googleapis.com', $directives['script-src']);
         $this->assertContains('https://translate-pa.googleapis.com', $directives['connect-src']);
-        $this->assertContains('https://www.googletagmanager.com', $directives['script-src']);
-        $this->assertContains('https://www.google-analytics.com', $directives['connect-src']);
-        $this->assertContains('https://analytics.google.com', $directives['connect-src']);
-        $this->assertContains('https://region1.google-analytics.com', $directives['connect-src']);
-        $this->assertContains('https://www.googletagmanager.com', $directives['connect-src']);
-        $this->assertContains('https://www.googletagmanager.com', $directives['img-src']);
-        $this->assertContains('https://www.google-analytics.com', $directives['img-src']);
+        // GA4 retirement (owner decision): the analytics hosts must be GONE
+        // from every member-policy directive.
+        foreach (['script-src', 'connect-src', 'img-src'] as $gaDirective) {
+            foreach (['googletagmanager.com', 'google-analytics.com', 'analytics.google.com'] as $gaHost) {
+                $this->assertNotContains(
+                    "https://{$gaHost}",
+                    $directives[$gaDirective],
+                    "GA4 host must no longer appear in {$gaDirective}",
+                );
+            }
+        }
         $this->assertContains('https://www.gstatic.com', $directives['style-src']);
         $this->assertContains('https://www.gstatic.com', $directives['img-src']);
         // B07 (Phase 1 QA): the Cloudflare edge injects the Web Insights beacon
@@ -103,7 +107,7 @@ class SecurityHeadersTest extends TestCase
         $this->assertContains('https://static.cloudflareinsights.com', $directives['script-src']);
         $this->assertContains('https://cloudflareinsights.com', $directives['connect-src']);
         $this->assertSame(["'self'"], $directives['default-src']);
-        $this->assertSame(['https://translate.googleapis.com'], $directives['frame-src']);
+        $this->assertSame(['https://translate.googleapis.com', 'https://challenges.cloudflare.com'], $directives['frame-src']);
         $this->assertSame(["'none'"], $directives['frame-ancestors']);
         $this->assertNotContains("'unsafe-eval'", $directives['script-src']);
         foreach ($directives as $sources) {

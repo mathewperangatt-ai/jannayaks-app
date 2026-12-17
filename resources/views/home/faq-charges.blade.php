@@ -62,7 +62,6 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
 .back{margin-top:28px;font-size:13px;}
 .back a{color:var(--navy);font-weight:600;}
 </style>
-@include('partials.ga4')
 </head>
 <body>
 <style>
