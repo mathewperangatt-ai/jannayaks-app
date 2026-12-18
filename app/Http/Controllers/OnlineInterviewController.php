@@ -255,6 +255,37 @@ class OnlineInterviewController extends Controller
                 ]);
         }
 
+        // Owner decision (photograph workflow, 18 December 2026): the primary
+        // profile photograph is MANDATORY before submission. The applicant is
+        // redirected to the Photographs page where the upload belongs; the
+        // saved interview answers are retained. Placed with the other
+        // pre-rate-limiter validations so a missing photograph never consumes
+        // the duplicate-suppression budget.
+        $primaryPhotoMissing = true;
+        if ($application->profile instanceof \App\Models\Profile) {
+            $primaryPhotoMissing = ! \App\Models\MediaItem::query()
+                ->where('mediable_type', $application->profile->getMorphClass())
+                ->where('mediable_id', $application->profile->id)
+                ->where('media_type', \App\Models\MediaItem::TYPE_PROFILE_PHOTO)
+                ->where('is_primary', true)
+                ->where('review_status', '!=', \App\Models\MediaItem::REVIEW_REJECTED)
+                ->exists();
+        }
+
+        if ($primaryPhotoMissing) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'error' => 'A primary profile photograph is required before submission. Upload it in the Photographs section — your answers are saved. സമർപ്പിക്കുന്നതിന് മുൻപ് പ്രധാന ഫോട്ടോ ആവശ്യമാണ്; ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്.',
+                    'redirect_to' => route('applications.media', $application),
+                ], 422);
+            }
+
+            return redirect()
+                ->route('applications.media', $application)
+                ->with('error', 'A primary profile photograph is required before your application can be submitted. Upload it below — your interview answers are saved. സമർപ്പിക്കുന്നതിന് മുൻപ് പ്രധാന ഫോട്ടോ ആവശ്യമാണ്; ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്.');
+        }
+
         if (! $request->boolean('questionnaire_confirmed')) {
             if ($request->expectsJson()) {
                 return response()->json([

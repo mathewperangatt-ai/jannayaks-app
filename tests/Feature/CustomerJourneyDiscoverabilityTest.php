@@ -8,6 +8,7 @@ use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -60,16 +61,22 @@ class CustomerJourneyDiscoverabilityTest extends TestCase
         [$member, $application] = $this->application('Photo Customer');
         $this->assertNull($application->profile_id);
 
+        // Owner decision (18 December 2026): the action is "Photographs"
+        // (no video) and it is offered BEFORE payment, for every applicant.
         $this->actingAs($member)->get(route('applications.show', $application))
             ->assertOk()
-            ->assertSee('Photographs &amp; video', false)
-            ->assertSee('Upload up to 3 photographs for your profile', false)
-            ->assertSee(route('applications.media', $application), false);
+            ->assertSee('Photographs', false)
+            ->assertSee('Primary photograph required before submission', false)
+            ->assertSee(route('applications.media', $application), false)
+            ->assertDontSee('Photographs &amp; video', false);
 
         $this->actingAs($member)->get(route('applications.media', $application))
             ->assertOk()
-            ->assertSee('You may upload up to 3 photographs for your profile, separately from the Online Interview.', false)
-            ->assertSee('any enhanced version stays private unless JanNayaks approves it', false);
+            // Applicant-UX: the stage is pre-payment now; the primary portrait
+            // designation and pending-review wording reflect the current page.
+            ->assertSee('Photographs are resized server-side and stay', false)
+            ->assertSee('pending review', false)
+            ->assertSee('Make the first of these the primary portrait', false);
 
         $application->refresh();
         $this->assertNotNull($application->profile_id);
@@ -85,8 +92,10 @@ class CustomerJourneyDiscoverabilityTest extends TestCase
         $this->assertSame(MediaItem::PRIVACY_PRIVATE, $photo->privacy);
     }
 
-    public function test_locked_application_does_not_offer_photographs(): void
+    public function test_unpaid_application_still_offers_photographs(): void
     {
+        // Owner decision (18 December 2026): photographs are part of the
+        // application itself — reachable BEFORE payment for every applicant.
         $member = User::factory()->create(['email_verified_at' => now()]);
         $application = Application::factory()->for($member)->create([
             'package_tier' => 'distinguished',
@@ -95,10 +104,47 @@ class CustomerJourneyDiscoverabilityTest extends TestCase
 
         $this->actingAs($member)->get(route('applications.show', $application))
             ->assertOk()
-            ->assertDontSee('Upload up to 3 photographs', false);
+            ->assertSee('Primary photograph required before submission', false);
         $this->actingAs($member)->get(route('applications.media', $application))
-            ->assertRedirect(route('applications.payment', $application));
-        $this->assertNull($application->fresh()->profile_id);
+            ->assertOk();
+        $this->assertNotNull($application->fresh()->profile_id, 'opening photographs creates the draft profile');
+    }
+
+    public function test_submission_without_a_primary_photograph_is_rejected(): void
+    {
+        $member = User::factory()->create(['email_verified_at' => now()]);
+        $application = Application::factory()->for($member)->paid()->create([
+            'package_tier' => 'distinguished',
+            'source_method' => 'online_interview',
+        ]);
+
+        // All 22 questionnaire answers saved, but NO photograph uploaded.
+        $rows = [];
+        for ($q = 1; $q <= 22; $q++) {
+            $rows[] = [
+                'application_id' => $application->id,
+                'user_id' => $member->id,
+                'question_id' => 'q' . $q,
+                'original_answer' => 'E2E answer ' . $q,
+                'answered_at' => now(),
+            ];
+        }
+        DB::table('interview_answers')->insert($rows);
+
+        $response = $this->actingAs($member)
+            ->post(route('online-interview.submit', $application), [
+                'questionnaire_confirmed' => true,
+                'accuracy_confirmed' => true,
+            ]);
+
+        $response->assertRedirect(route('applications.media', $application));
+        $response->assertSessionHas('error', function (string $message) {
+            return str_contains($message, 'primary profile photograph is required');
+        });
+        // A paid application rests at payment_complete_awaiting_interview;
+        // the essential assertion is that it never reached the SUBMITTED state.
+        $this->assertNotSame('interview_submitted', $application->fresh()->status, 'the application must NOT reach the submitted state without the primary photograph');
+        $this->assertNull($application->fresh()->online_interview_completed_at, 'no submission timestamp may be recorded');
     }
 
     /**
