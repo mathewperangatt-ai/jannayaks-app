@@ -72,8 +72,8 @@ class Phase6PaymentSecurityTest extends TestCase
         }
 
         $standard = PricingAmounts::forStandardProfile();
-        $this->assertSame(500000, $standard['amount_incl_paise']);
-        $this->assertSame(76271, $standard['gst_paise']);
+        $this->assertSame(495600, $standard['amount_incl_paise']);
+        $this->assertSame(75600, $standard['gst_paise']);
         $this->assertSame('unclassified', $standard['gst_classification']);
     }
 
@@ -98,7 +98,7 @@ class Phase6PaymentSecurityTest extends TestCase
         );
         $res->assertStatus(201);
         $payment = Payment::query()->latest('id')->firstOrFail();
-        $this->assertSame(500000, $payment->totalPaise());
+        $this->assertSame(495600, $payment->totalPaise());
         $this->assertSame('INR', strtoupper((string) $payment->currency));
         $this->assertSame(Payment::STATUS_INITIATED, $payment->status);
         $this->assertSame('distinguished', (string) $app->fresh()->package_tier);
@@ -181,7 +181,7 @@ class Phase6PaymentSecurityTest extends TestCase
                     'entity' => [
                         'id' => 'pay_test9999',
                         'order_id' => null,
-                        'amount' => 500000,
+                        'amount' => 495600,
                         'currency' => 'INR',
                         'status' => 'captured',
                         'notes' => [
@@ -292,7 +292,7 @@ class Phase6PaymentSecurityTest extends TestCase
                 'payment' => [
                     'entity' => [
                         'id' => 'pay_usd',
-                        'amount' => 500000,
+                        'amount' => 495600,
                         'currency' => 'USD',
                         'status' => 'captured',
                         'notes' => ['payment_id' => (string) $payment->id, 'application_id' => (string) $app->id],
@@ -332,7 +332,7 @@ class Phase6PaymentSecurityTest extends TestCase
                 'payment' => [
                     'entity' => [
                         'id' => 'pay_stale1',
-                        'amount' => 500000,
+                        'amount' => 495600,
                         'currency' => 'INR',
                         'status' => 'captured',
                         'notes' => ['payment_id' => (string) $payment->id, 'application_id' => (string) $app->id],
@@ -372,7 +372,7 @@ class Phase6PaymentSecurityTest extends TestCase
                 'payment' => [
                     'entity' => [
                         'id' => 'pay_idem1',
-                        'amount' => 500000,
+                        'amount' => 495600,
                         'currency' => 'INR',
                         'status' => 'captured',
                         'notes' => ['payment_id' => (string) $payment->id, 'application_id' => (string) $app->id],
@@ -424,7 +424,7 @@ class Phase6PaymentSecurityTest extends TestCase
                 'payment' => [
                     'entity' => [
                         'id' => 'pay_already',
-                        'amount' => 500000,
+                        'amount' => 495600,
                         'currency' => 'INR',
                         'status' => 'captured',
                         'notes' => [
@@ -469,7 +469,7 @@ class Phase6PaymentSecurityTest extends TestCase
                 'payment' => [
                     'entity' => [
                         'id' => 'pay_downstream_fail',
-                        'amount' => 500000,
+                        'amount' => 495600,
                         'currency' => 'INR',
                         'status' => 'captured',
                         'notes' => [

@@ -153,7 +153,7 @@ class ApplicationIntakeLanguageTest extends TestCase
             ->assertDontSee('ദയവായി ഒരു അംഗത്വ ശ്രേണി തിരഞ്ഞെടുക്കുക.')
             ->assertSee('Arun Kumar', false)
             ->assertSee('>Profile<', false)
-            ->assertSee('₹5,000.00', false);
+            ->assertSee('₹4,956.00', false);
 
         $this->assertSame(
             'distinguished',

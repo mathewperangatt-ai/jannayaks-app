@@ -68,8 +68,12 @@ return [
         /*
         | One public Standard Profile. Living charges are GST-INCLUSIVE: the
         | advertised Indian amount is the exact checkout total (base_amount
-        | = 5000 with gst_inclusive=true). Subject to confirmation with the
-        | owner's chartered accountant before the live gateway is enabled.
+        | = 4956 with gst_inclusive=true). The published first-year
+        | composition is a one-time profile creation & setup of ₹3,000
+        | (GST ₹540) plus first-year hosting of ₹1,200 (GST ₹216), which
+        | together make the ₹4,956 checkout total. Subject to confirmation
+        | with the owner's chartered accountant before the live gateway is
+        | enabled.
         | New applications: pricing_generation=standard_profile, internal
         | package_tier=distinguished (editorial depth key only).
         | Historical emerging/accomplished/distinguished rows keep null
@@ -85,9 +89,9 @@ return [
         'standard_profile' => [
             'internal_tier' => 'distinguished',
             'label' => 'Profile',
-            'base_amount' => 5000,
+            'base_amount' => 4956,
             'gst_inclusive' => true,
-            'description' => 'One GST-inclusive price of ₹5,000 (India) covering profile preparation, editorial presentation, publication and first-year hosting.',
+            'description' => 'One GST-inclusive price of ₹4,956 (India) covering profile preparation, editorial presentation, publication and first-year hosting.',
             'photo_slots' => 3,
             'includes_video_link' => false,
         ],
@@ -151,9 +155,9 @@ return [
         ],
         'renewal' => [
             'label' => 'Annual renewal',
-            'base_amount' => 1500,
+            'base_amount' => 1416,
             'gst_inclusive' => true,
-            'description' => 'Annual renewal of publication and hosting — one GST-inclusive price of ₹1,500 (India).',
+            'description' => 'Annual renewal of publication and hosting — one GST-inclusive price of ₹1,416 (India).',
         ],
         /*
         | Display-only international reference prices. The gateway is INR-only;

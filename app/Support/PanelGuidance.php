@@ -137,11 +137,11 @@ class PanelGuidance
                 'title_en' => 'Annual renewal',
                 'title_ml' => 'വാർഷിക പുതുക്കൽ',
                 'en' => [
-                    'Keeping a profile published is a yearly renewal: ₹1,500 in India or US$15 for other countries. Your profile and its permanent URL stay published while the renewal is active.',
+                    'Keeping a profile published is a yearly renewal: ₹1,416 in India or US$15 for other countries. Your profile and its permanent URL stay published while the renewal is active.',
                     'Renewal never happens automatically — you start it here when it is due.',
                 ],
                 'ml' => [
-                    'പ്രൊഫൈൽ പ്രസിദ്ധീകരിച്ച് തുടരാൻ വാർഷിക പുതുക്കലാണ്: ഇന്ത്യയിൽ ₹1,500, മറ്റ് രാജ്യങ്ങളിൽ US$15. പുതുക്കൽ സജീവമായിരിക്കുമ്പോൾ പ്രൊഫൈലും സ്ഥിരം URL ഉം പ്രസിദ്ധീകരിച്ച് തുടരും.',
+                    'പ്രൊഫൈൽ പ്രസിദ്ധീകരിച്ച് തുടരാൻ വാർഷിക പുതുക്കലാണ്: ഇന്ത്യയിൽ ₹1,416, മറ്റ് രാജ്യങ്ങളിൽ US$15. പുതുക്കൽ സജീവമായിരിക്കുമ്പോൾ പ്രൊഫൈലും സ്ഥിരം URL ഉം പ്രസിദ്ധീകരിച്ച് തുടരും.',
                     'പുതുക്കൽ ഒരിക്കലും സ്വയമായി നടക്കില്ല — അവസാന തീയതിയിൽ താങ്കൾ ഇവിടെ നിന്ന് ആരംഭിക്കുക.',
                 ],
             ],

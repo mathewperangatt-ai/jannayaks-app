@@ -87,10 +87,11 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
             <div class="price">{{ $profile['amount_incl_formatted'] }}</div>
             <div class="price-note">GST-inclusive</div>
             <ul class="price-breakup">
-                <li><span>Profile preparation, editorial work &amp; creation (before GST)</span><span>₹2,966.10</span></li>
-                <li><span>First-year hosting &amp; publication (before GST)</span><span>₹1,271.19</span></li>
-                <li><span>GST @ 18%</span><span>₹762.71</span></li>
-                <li class="breakup-total"><span>Total payable</span><span>₹5,000.00</span></li>
+                <li><span>One-time profile creation &amp; setup (before GST)</span><span>₹3,000.00</span></li>
+                <li><span>GST @ 18% on setup</span><span>₹540.00</span></li>
+                <li><span>First-year hosting &amp; publication (before GST)</span><span>₹1,200.00</span></li>
+                <li><span>GST @ 18% on hosting</span><span>₹216.00</span></li>
+                <li class="breakup-total"><span>Total payable</span><span>₹4,956.00</span></li>
             </ul>
         </div>
         <div class="price-cell">
@@ -106,11 +107,11 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
             <div class="price">{{ $renewal['amount_incl_formatted'] }}</div>
             <div class="price-note">GST-inclusive</div>
             <ul class="price-breakup">
-                <li><span>Annual hosting &amp; publication (before GST)</span><span>₹1,271.19</span></li>
-                <li><span>GST @ 18%</span><span>₹228.81</span></li>
-                <li class="breakup-total"><span>Total annual renewal</span><span>₹1,500.00</span></li>
+                <li><span>Annual hosting &amp; publication (before GST)</span><span>₹1,200.00</span></li>
+                <li><span>GST @ 18%</span><span>₹216.00</span></li>
+                <li class="breakup-total"><span>Total annual renewal</span><span>₹1,416.00</span></li>
             </ul>
-            <div class="price-breakup-note">Equivalent to approximately ₹106 per month before GST.</div>
+            <div class="price-breakup-note">Equivalent to approximately ₹100 per month before GST.</div>
         </div>
         <div class="price-cell">
             <div class="price-region">International</div>
@@ -202,9 +203,9 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   </div>
   <div class="faq">
     <strong>What does the Profile cost?</strong>
-    <p>JanNayaks Profile: ₹5,000 in India (GST-inclusive) or US$50 international. It includes profile preparation, editorial presentation, publication and first-year hosting. Annual renewal from the second year is ₹1,500 in India (GST-inclusive) or US$15 international. Typographical and factual corrections are free.</p>
+    <p>JanNayaks Profile: ₹4,956 in India (GST-inclusive) or US$50 international. It includes profile preparation, editorial presentation, publication and first-year hosting. Annual renewal from the second year is ₹1,416 in India (GST-inclusive) or US$15 international. Typographical and factual corrections are free.</p>
     <p lang="ml"><strong>പ്രൊഫൈലിന്റെ നിരക്ക് എത്രയാണ്?</strong></p>
-    <p lang="ml">JanNayaks Profile: ഇന്ത്യയിൽ ₹5,000 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$50. പ്രൊഫൈൽ തയ്യാറാക്കൽ, എഡിറ്റോറിയൽ അവതരണം, പ്രസിദ്ധീകരണം, ആദ്യ വർഷ ഹോസ്റ്റിംഗ് എന്നിവ ഉൾപ്പെടുന്നു. രണ്ടാം വർഷം മുതൽ വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,500 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ US$15 അന്തർദേശീയമാണ്. അക്ഷരത്തെറ്റും വസ്തുതാപരമായ തിരുത്തലുകൾക്കും നിരക്കില്ല.</p>
+    <p lang="ml">JanNayaks Profile: ഇന്ത്യയിൽ ₹4,956 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$50. പ്രൊഫൈൽ തയ്യാറാക്കൽ, എഡിറ്റോറിയൽ അവതരണം, പ്രസിദ്ധീകരണം, ആദ്യ വർഷ ഹോസ്റ്റിംഗ് എന്നിവ ഉൾപ്പെടുന്നു. രണ്ടാം വർഷം മുതൽ വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,416 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ US$15 അന്തർദേശീയമാണ്. അക്ഷരത്തെറ്റും വസ്തുതാപരമായ തിരുത്തലുകൾക്കും നിരക്കില്ല.</p>
   </div>
   <div class="faq">
     <strong>What if JanNayaks declines my application?</strong>
@@ -250,9 +251,9 @@ h2{font-family:var(--fd);font-size:22px;color:var(--navy);margin:36px 0 14px;}
   </div>
   <div class="faq">
     <strong>What is annual hosting renewal?</strong>
-    <p>After the first publication period, annual renewal is ₹1,500 in India (GST-inclusive) or US$15 international for every profile. This renewal keeps the profile and its permanent URL published and is separate from the initial Profile fee.</p>
+    <p>After the first publication period, annual renewal is ₹1,416 in India (GST-inclusive) or US$15 international for every profile. This renewal keeps the profile and its permanent URL published and is separate from the initial Profile fee.</p>
     <p lang="ml"><strong>വാർഷിക ഹോസ്റ്റിംഗ് പുതുക്കൽ എന്താണ്?</strong></p>
-    <p lang="ml">ആദ്യ പ്രസിദ്ധീകരണ കാലയളവിനുശേഷം, ഓരോ പ്രൊഫൈലിനും വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,500 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$15 ആണ്. ഈ പുതുക്കൽ പ്രൊഫൈലും അതിന്റെ സ്ഥിരം URL-ഉം പ്രസിദ്ധീകരിച്ച് നിൽക്കാൻ സഹായിക്കുന്നു; ഇത് ആദ്യ പ്രൊഫൈൽ ഫീസിൽ നിന്ന് വേറിട്ടതാണ്.</p>
+    <p lang="ml">ആദ്യ പ്രസിദ്ധീകരണ കാലയളവിനുശേഷം, ഓരോ പ്രൊഫൈലിനും വാർഷിക പുതുക്കൽ ഇന്ത്യയിൽ ₹1,416 (GST ഉൾപ്പെടെ) അല്ലെങ്കിൽ അന്തർദേശീയമായി US$15 ആണ്. ഈ പുതുക്കൽ പ്രൊഫൈലും അതിന്റെ സ്ഥിരം URL-ഉം പ്രസിദ്ധീകരിച്ച് നിൽക്കാൻ സഹായിക്കുന്നു; ഇത് ആദ്യ പ്രൊഫൈൽ ഫീസിൽ നിന്ന് വേറിട്ടതാണ്.</p>
   </div>
   <div class="faq">
     <strong>What about profile revisions after publication?</strong>

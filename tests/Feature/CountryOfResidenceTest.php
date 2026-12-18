@@ -180,7 +180,7 @@ class CountryOfResidenceTest extends TestCase
         ]);
         Config::set('services.razorpay.enabled', false);
 
-        $this->assertSame(500000, PricingAmounts::forApplication($application->fresh())['amount_incl_paise']);
+        $this->assertSame(495600, PricingAmounts::forApplication($application->fresh())['amount_incl_paise']);
         $this->assertSame('INR', PricingAmounts::forApplication($application->fresh())['currency']);
 
         // A country hint posted at payment time must not reprice anything:

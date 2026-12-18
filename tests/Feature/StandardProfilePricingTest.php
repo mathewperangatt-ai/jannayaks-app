@@ -10,17 +10,17 @@ class StandardProfilePricingTest extends TestCase
 {
     public function test_standard_profile_and_renewal_use_the_approved_gst_inclusive_prices(): void
     {
-        // Approved final prices: ₹5,000 creation / ₹1,500 renewal, India,
+        // Approved final prices: ₹4,956 creation / ₹1,416 renewal, India,
         // GST-INCLUSIVE — the advertised amount is the exact checkout total.
         $profile = PricingAmounts::forStandardProfile();
         $this->assertSame('Profile', $profile['label']);
         $this->assertSame('standard_profile', $profile['tier_key']);
         $this->assertTrue($profile['gst_inclusive']);
-        $this->assertSame(500000, $profile['amount_incl_paise']);
-        $this->assertSame(423729, $profile['base_paise']);
-        $this->assertSame(76271, $profile['gst_paise']);
-        $this->assertSame('₹5,000.00', $profile['amount_incl_formatted']);
-        $this->assertSame('₹4,237.29', $profile['base_formatted']);
+        $this->assertSame(495600, $profile['amount_incl_paise']);
+        $this->assertSame(420000, $profile['base_paise']);
+        $this->assertSame(75600, $profile['gst_paise']);
+        $this->assertSame('₹4,956.00', $profile['amount_incl_formatted']);
+        $this->assertSame('₹4,200.00', $profile['base_formatted']);
         $this->assertSame('unclassified', $profile['gst_classification']);
         $this->assertNull($profile['cgst_formatted']);
         $this->assertNull($profile['sgst_formatted']);
@@ -31,17 +31,17 @@ class StandardProfilePricingTest extends TestCase
             'package_tier' => 'distinguished',
             'pricing_generation' => Application::PRICING_GENERATION_STANDARD,
         ]);
-        $this->assertSame(500000, PricingAmounts::forApplication($standardApp)['amount_incl_paise']);
+        $this->assertSame(495600, PricingAmounts::forApplication($standardApp)['amount_incl_paise']);
 
         foreach (PricingAmounts::livingTierKeys() as $tier) {
             $renewal = PricingAmounts::forTierRenewal($tier);
             $this->assertSame('membership_renewal', $renewal['tier_key']);
             $this->assertTrue($renewal['gst_inclusive']);
-            $this->assertSame(150000, $renewal['amount_incl_paise']);
-            $this->assertSame(127119, $renewal['base_paise']);
-            $this->assertSame(22881, $renewal['gst_paise']);
-            $this->assertSame('₹1,500.00', $renewal['amount_incl_formatted']);
-            $this->assertSame('₹1,271.19', $renewal['base_formatted']);
+            $this->assertSame(141600, $renewal['amount_incl_paise']);
+            $this->assertSame(120000, $renewal['base_paise']);
+            $this->assertSame(21600, $renewal['gst_paise']);
+            $this->assertSame('₹1,416.00', $renewal['amount_incl_formatted']);
+            $this->assertSame('₹1,200.00', $renewal['base_formatted']);
         }
     }
 

@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 /**
  * Phase 2 approved pricing presentation:
- * - ₹5,000 creation / ₹1,500 renewal (India, GST-inclusive), US$50/US$15 international reference.
+ * - ₹4,956 creation / ₹1,416 renewal (India, GST-inclusive), US$50/US$15 international reference.
  * - No fixed full-profile-rewrite price: substantial rewriting is assessed and quoted individually.
  * - Typographical and factual corrections are free; minor updates stay in the customer panel.
  * - No crossed-out prices, no premium/founding tiers.
@@ -22,8 +22,8 @@ class Phase2PricingConsistencyTest extends TestCase
         $response = $this->get(route('faq-charges'))->assertOk();
 
         $response->assertSee('GST-inclusive', false);
-        $response->assertSee('₹5,000.00', false);
-        $response->assertSee('₹1,500.00', false);
+        $response->assertSee('₹4,956.00', false);
+        $response->assertSee('₹1,416.00', false);
         $response->assertDontSee('₹3,000', false);
         $response->assertDontSee('full profile rewrite costs', false);
         $response->assertDontSee('priced at', false);
@@ -40,8 +40,8 @@ class Phase2PricingConsistencyTest extends TestCase
         // the language-consistent GST-inclusive suffix.
         $content = $this->actingAs($user)->get(route('apply'))
             ->assertOk()
-            ->assertSee('₹5,000.00', false)
-            ->assertSee('₹1,500.00', false)
+            ->assertSee('₹4,956.00', false)
+            ->assertSee('₹1,416.00', false)
             ->assertSee('(ഇന്ത്യ, GST ഉൾപ്പെടെ)', false)
             ->assertDontSee('+ GST', false)
             ->getContent();

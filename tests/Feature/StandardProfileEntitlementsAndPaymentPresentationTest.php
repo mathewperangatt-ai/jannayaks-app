@@ -124,13 +124,13 @@ class StandardProfileEntitlementsAndPaymentPresentationTest extends TestCase
 
         Config::set('jannayaks.tier_pricing.billing.state', 'Kerala');
         $quote = PricingAmounts::forApplication($app, 'Kerala');
-        // GST-inclusive: the advertised ₹5,000 IS the checkout total; the
+        // GST-inclusive: the advertised ₹4,956 IS the checkout total; the
         // taxable value and GST are split out of it for the documents.
-        $this->assertSame(500000, $quote['amount_incl_paise']);
-        $this->assertSame(423729, $quote['base_paise']);
-        $this->assertSame(76271, $quote['gst_paise']);
-        $this->assertSame(38135, $quote['cgst_paise']);
-        $this->assertSame(38136, $quote['sgst_paise']);
+        $this->assertSame(495600, $quote['amount_incl_paise']);
+        $this->assertSame(420000, $quote['base_paise']);
+        $this->assertSame(75600, $quote['gst_paise']);
+        $this->assertSame(37800, $quote['cgst_paise']);
+        $this->assertSame(37800, $quote['sgst_paise']);
         $this->assertSame('intra_state', $quote['gst_classification']);
         $this->assertTrue($quote['gst_inclusive']);
         $this->assertSame(
@@ -144,17 +144,17 @@ class StandardProfileEntitlementsAndPaymentPresentationTest extends TestCase
             ->assertOk()
             ->assertSee('Package Price Breakdown', false)
             ->assertSee('GST-inclusive price', false)
-            ->assertSee('₹4,237.29', false)
+            ->assertSee('₹4,200.00', false)
             ->assertSee('GST (included)', false)
-            ->assertSee('₹762.71', false)
+            ->assertSee('₹756.00', false)
             ->assertSee('Total (incl. GST)', false)
-            ->assertSee('₹5,000.00', false)
+            ->assertSee('₹4,956.00', false)
             ->assertDontSee('GST (added)', false)
             ->assertDontSee('CGST (included)', false)
             ->getContent();
 
-        $this->assertSame(1, substr_count($html, '₹5,000.00'));
-        $this->assertGreaterThanOrEqual(1, substr_count($html, '₹4,237.29'));
+        $this->assertSame(1, substr_count($html, '₹4,956.00'));
+        $this->assertGreaterThanOrEqual(1, substr_count($html, '₹4,200.00'));
     }
 
     public function test_new_standard_profile_payment_initiation_uses_standard_amount(): void
@@ -168,8 +168,8 @@ class StandardProfileEntitlementsAndPaymentPresentationTest extends TestCase
 
         $payment = app(RazorpayPaymentService::class)->createApplicationPaymentLink($app);
 
-        $this->assertSame(500000, $payment->totalPaise());
-        // Inclusive pricing stores the split-out taxable value; the collected total stays ₹5,000.00.
+        $this->assertSame(495600, $payment->totalPaise());
+        // Inclusive pricing stores the split-out taxable value; the collected total stays ₹4,956.00.
         $this->assertSame('4237.29', (string) $payment->base_amount);
         // Place of supply is not collected yet — tax is stored unclassified (total GST only).
         $this->assertNull($payment->cgst_amount);

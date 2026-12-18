@@ -346,7 +346,7 @@ class ApplicationInfolist
                         ->columnSpanFull(),
                     TextEntry::make('guidance_updates')
                         ->label('7· Post-publication updates / 8· Payments, waivers & renewals / 9· Queues')
-                        ->state('Maintenance updates need customer approval before publication completes. Waivers are admin-only with a written reason. Renewal pricing follows the recorded country (India ₹1,500 / other countries US$15); issued obligations are never repriced. Reconciliation and stale-run commands run on schedule. / മെയിന്റനൻസ് അപ്ഡേറ്റിന് കസ്റ്റമർ അംഗീകാരം ആവശ്യമാണ്. ഒഴിവാക്കൽ അഡ്മിൻ മാത്രം; കാരണം രേഖപ്പെടുത്തണം. പുതുക്കൽ നിരക്ക് രാജ്യം അനുസരിച്ചാണ് (ഇന്ത്യ ₹1,500 / മറ്റ് രാജ്യങ്ങൾ US$15); നൽകിയ തുകകൾ മാറ്റില്ല.')
+                        ->state('Maintenance updates need customer approval before publication completes. Waivers are admin-only with a written reason. Renewal pricing follows the recorded country (India ₹1,416 / other countries US$15); issued obligations are never repriced. Reconciliation and stale-run commands run on schedule. / മെയിന്റനൻസ് അപ്ഡേറ്റിന് കസ്റ്റമർ അംഗീകാരം ആവശ്യമാണ്. ഒഴിവാക്കൽ അഡ്മിൻ മാത്രം; കാരണം രേഖപ്പെടുത്തണം. പുതുക്കൽ നിരക്ക് രാജ്യം അനുസരിച്ചാണ് (ഇന്ത്യ ₹1,416 / മറ്റ് രാജ്യങ്ങൾ US$15); നൽകിയ തുകകൾ മാറ്റില്ല.')
                         ->columnSpanFull(),
                 ]),
             Section::make('Customer revision requests')

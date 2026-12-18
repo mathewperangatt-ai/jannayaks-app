@@ -15,7 +15,7 @@ use Tests\TestCase;
 
 /**
  * Phase 3 approved pricing policy:
- * - India residents: ₹5,000 creation / ₹1,500 renewal, charged in INR.
+ * - India residents: ₹4,956 creation / ₹1,416 renewal, charged in INR.
  * - Every other country: US$50 creation / US$15 renewal, charged in USD.
  * The recorded country of residence is authoritative; exchange rates never
  * recalculate the tariff; no silent INR substitution for international
@@ -29,13 +29,13 @@ class InternationalPricingTest extends TestCase
     {
         $quote = PricingAmounts::forStandardProfile(null, 'IN');
         $this->assertSame('INR', $quote['currency']);
-        $this->assertSame(500000, $quote['amount_incl_paise']);
-        $this->assertSame('₹5,000.00', $quote['amount_incl_formatted']);
+        $this->assertSame(495600, $quote['amount_incl_paise']);
+        $this->assertSame('₹4,956.00', $quote['amount_incl_formatted']);
 
         $renewal = PricingAmounts::forTierRenewal('distinguished', null, 'IN');
         $this->assertSame('INR', $renewal['currency']);
-        $this->assertSame(150000, $renewal['amount_incl_paise']);
-        $this->assertSame('₹1,500.00', $renewal['amount_incl_formatted']);
+        $this->assertSame(141600, $renewal['amount_incl_paise']);
+        $this->assertSame('₹1,416.00', $renewal['amount_incl_formatted']);
     }
 
     public function test_international_residents_receive_the_flat_usd_tariff(): void
@@ -63,7 +63,7 @@ class InternationalPricingTest extends TestCase
         // as international; they keep the legacy INR behaviour.
         $quote = PricingAmounts::forStandardProfile(null, null);
         $this->assertSame('INR', $quote['currency']);
-        $this->assertSame(500000, $quote['amount_incl_paise']);
+        $this->assertSame(495600, $quote['amount_incl_paise']);
 
         // Historical pricing-generation rows always stay INR at their stored amounts.
         $historical = new Application([
@@ -145,7 +145,7 @@ class InternationalPricingTest extends TestCase
             'https://api.razorpay.com/v1/payment_links' => Http::response([
                 'id' => 'plink_inr_1',
                 'short_url' => 'https://rzp.io/i/plink_inr_1',
-                'amount' => 500000,
+                'amount' => 495600,
                 'currency' => 'INR',
                 'status' => 'created',
             ], 201),
@@ -154,13 +154,13 @@ class InternationalPricingTest extends TestCase
         $payment = app(\App\Services\RazorpayPaymentService::class)->createApplicationPaymentLink($application);
 
         $this->assertSame('INR', $payment->currency);
-        $this->assertSame(500000, $payment->totalPaise());
+        $this->assertSame(495600, $payment->totalPaise());
 
         Http::assertSent(function ($request): bool {
             $data = $request->data();
 
             return ($data['currency'] ?? null) === 'INR'
-                && ($data['amount'] ?? null) === 500000;
+                && ($data['amount'] ?? null) === 495600;
         });
     }
 
@@ -255,14 +255,14 @@ class InternationalPricingTest extends TestCase
                     'id' => 'pay_inr_for_usd',
                     'status' => 'captured',
                     // An INR capture of an equal numeric amount must never settle USD.
-                    'amount' => 500000,
+                    'amount' => 495600,
                     'currency' => 'INR',
                     'order_id' => null,
                     'notes' => ['payment_id' => (string) $payment->id],
                 ]],
                 'payment_link' => ['entity' => [
                     'id' => 'plink_usd_mismatch',
-                    'amount' => 500000,
+                    'amount' => 495600,
                     'currency' => 'INR',
                     'reference_id' => $payment->transaction_reference,
                     'notes' => ['payment_id' => (string) $payment->id],
@@ -341,7 +341,7 @@ class InternationalPricingTest extends TestCase
         $this->assertNull(PricingAmounts::countryForMembership($membership));
         $renewal = PricingAmounts::forTierRenewal('distinguished', null, PricingAmounts::countryForMembership($membership));
         $this->assertSame('INR', $renewal['currency'], 'Legacy renewals keep the INR category until a country is recorded.');
-        $this->assertSame(150000, $renewal['amount_incl_paise']);
+        $this->assertSame(141600, $renewal['amount_incl_paise']);
     }
 
     public function test_existing_issued_amounts_are_never_repriced(): void

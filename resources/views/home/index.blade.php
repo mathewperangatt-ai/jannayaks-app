@@ -638,8 +638,8 @@ body{background:var(--off);color:var(--charcoal);font-family:var(--fb);-webkit-f
 <!-- PRICING SUMMARY -->
 <section class="home-pricing" aria-labelledby="home-pricing-hd">
   <h2 id="home-pricing-hd" class="home-pricing-hd">JanNayaks Pricing</h2>
-  <p class="home-pricing-line">One-time Profile Preparation &amp; Platform Setup — <strong>&#8377;5,000 (including taxes)</strong></p>
-  <p class="home-pricing-line">Annual Platform Subscription — <strong>&#8377;1,500 (including taxes)</strong></p>
+  <p class="home-pricing-line">First year — one-time Profile Preparation &amp; Platform Setup plus first-year hosting — <strong>&#8377;4,956 (including GST)</strong></p>
+  <p class="home-pricing-line">Annual renewal — Platform hosting — <strong>&#8377;1,416 (including GST)</strong></p>
   <p class="home-pricing-line">For details, please visit our <a class="home-pricing-faq" href="{{ route('faq-charges') }}">FAQ &amp; Charges</a> page.</p>
 </section>
 <!-- FOOTER -->

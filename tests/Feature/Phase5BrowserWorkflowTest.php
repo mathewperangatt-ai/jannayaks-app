@@ -32,7 +32,7 @@ class Phase5BrowserWorkflowTest extends TestCase
         $res = $this->actingAs($user)->get(route('apply'));
         $res->assertOk();
         $res->assertSee('Jannayaks Profile', false);
-        $res->assertSee('₹5,000.00', false);
+        $res->assertSee('₹4,956.00', false);
         $res->assertDontSee('Recognised', false);
         $res->assertSee(route('apply.intent'), false);
     }
@@ -43,7 +43,7 @@ class Phase5BrowserWorkflowTest extends TestCase
         foreach (['emerging', 'accomplished', 'distinguished'] as $tier) {
             $user = User::factory()->create(['email_verified_at' => now()]);
             $create = $this->actingAs($user)->get(route('apply'));
-            $create->assertSee('₹5,000.00', false);
+            $create->assertSee('₹4,956.00', false);
 
             $res = $this->actingAs($user)->postJson(route('applications.store'), [
                 'country_of_residence' => 'IN',
