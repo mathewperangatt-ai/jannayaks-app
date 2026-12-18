@@ -49,7 +49,7 @@
                  in the browser. The pattern mirrors RegisteredUserController's
                  regex exactly: starts/ends alphanumeric, may contain . _ - inside. --}}
             <input id="username" type="text" name="username" value="{{ old('username') }}" required autocomplete="username"
-                   minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]*[A-Za-z0-9]|[A-Za-z0-9]"
+                   minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._\-]*[A-Za-z0-9]|[A-Za-z0-9]"
                    title="3–32 characters: letters and numbers, with dots, dashes or underscores allowed inside.">
             <p class="hint">3–32 characters. Letters, numbers, dots, dashes and underscores.</p>
             <label for="email">Email</label>

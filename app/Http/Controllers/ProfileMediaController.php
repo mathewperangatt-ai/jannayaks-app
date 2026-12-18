@@ -27,10 +27,11 @@ class ProfileMediaController extends Controller
             abort(403);
         }
 
-        if (! app(ApplicationPaymentStateService::class)->unlocksInterviewOrUploads($application)) {
-            return redirect()->route('applications.payment', $application);
-        }
-
+        // Owner decision (photograph workflow, 18 December 2026): photographs
+        // are part of the APPLICATION itself — the mandatory primary portrait
+        // must be uploaded before interview submission, so this stage is
+        // reachable BEFORE payment. Source-material uploads remain
+        // payment-gated on the application page.
         $profile = $this->draftProfileFor($application);
         if (! $profile) {
             return redirect()
@@ -66,10 +67,8 @@ class ProfileMediaController extends Controller
             abort(403);
         }
 
-        if (! app(ApplicationPaymentStateService::class)->unlocksInterviewOrUploads($application)) {
-            return redirect()->route('applications.payment', $application);
-        }
-
+        // Photographs are pre-payment (see show()). Ownership is enforced
+        // above; the draft profile is created on first open.
         $profile = $this->draftProfileFor($application);
         if (! $profile) {
             return redirect()

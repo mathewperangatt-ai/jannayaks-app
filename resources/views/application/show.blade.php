@@ -247,37 +247,37 @@
             || ($linkedProfile && filled($linkedProfile->slug))
             || $application->status === \App\Models\Application::STATUS_PUBLISHED;
     @endphp
-    @if($showProfileUrl || $application->status === \App\Models\Application::STATUS_PUBLISHED || $linkedProfile || $unlocked)
-        <div class="dash-section">
-            <p class="dash-label">Manage</p>
-            <div class="dash-manage">
-                @if($showProfileUrl || $application->status === \App\Models\Application::STATUS_PUBLISHED)
-                    <a class="dash-manage-card" href="{{ route('applications.profile-url', $application) }}">
-                        <span class="dmc-label">Profile URL <span class="dmc-arrow">→</span></span>
-                        <span class="dmc-sub">Your public profile address</span>
-                    </a>
-                @endif
-                @if($application->status === \App\Models\Application::STATUS_PUBLISHED && $linkedProfile?->membership)
-                    <a class="dash-manage-card" href="{{ route('membership.show', $linkedProfile) }}">
-                        <span class="dmc-label">Annual hosting renewal <span class="dmc-arrow">→</span></span>
-                        <span class="dmc-sub">Annual hosting, status and renewal</span>
-                    </a>
-                @endif
-                @if($linkedProfile || $unlocked)
-                    <a class="dash-manage-card" href="{{ route('applications.media', $application) }}">
-                        <span class="dmc-label">Photographs &amp; video <span class="dmc-arrow">→</span></span>
-                        <span class="dmc-sub">Upload up to {{ \App\Support\ProfileEntitlements::photoLimit() }} photographs for your profile</span>
-                    </a>
-                @endif
-                @if($application->status === \App\Models\Application::STATUS_PUBLISHED && $linkedProfile)
-                    <a class="dash-manage-card" href="{{ route('applications.maintenance.show', $application) }}">
-                        <span class="dmc-label">Request profile update <span class="dmc-arrow">→</span></span>
-                        <span class="dmc-sub">One complimentary maintenance every 3 months · photograph replacement included</span>
-                    </a>
-                @endif
-            </div>
+    {{-- Owner decision (18 December 2026): the Photographs action is part of
+         the application itself — the mandatory primary portrait is uploaded
+         BEFORE submission, so the card renders for every applicant. Videos
+         are not permitted; the action is labelled "Photographs". --}}
+    <div class="dash-section">
+        <p class="dash-label">Manage</p>
+        <div class="dash-manage">
+            <a class="dash-manage-card" href="{{ route('applications.media', $application) }}">
+                <span class="dmc-label">Photographs <span class="dmc-arrow">→</span></span>
+                <span class="dmc-sub">Primary photograph required before submission · up to {{ \App\Support\ProfileEntitlements::photoLimit() }} photographs, the rest optional</span>
+            </a>
+            @if($showProfileUrl || $application->status === \App\Models\Application::STATUS_PUBLISHED)
+                <a class="dash-manage-card" href="{{ route('applications.profile-url', $application) }}">
+                    <span class="dmc-label">Profile URL <span class="dmc-arrow">→</span></span>
+                    <span class="dmc-sub">Your public profile address</span>
+                </a>
+            @endif
+            @if($application->status === \App\Models\Application::STATUS_PUBLISHED && $linkedProfile?->membership)
+                <a class="dash-manage-card" href="{{ route('membership.show', $linkedProfile) }}">
+                    <span class="dmc-label">Annual hosting renewal <span class="dmc-arrow">→</span></span>
+                    <span class="dmc-sub">Annual hosting, status and renewal</span>
+                </a>
+            @endif
+            @if($application->status === \App\Models\Application::STATUS_PUBLISHED && $linkedProfile)
+                <a class="dash-manage-card" href="{{ route('applications.maintenance.show', $application) }}">
+                    <span class="dmc-label">Request profile update <span class="dmc-arrow">→</span></span>
+                    <span class="dmc-sub">One complimentary maintenance every 3 months · photograph replacement included</span>
+                </a>
+            @endif
         </div>
-    @endif
+    </div>
 </section>
 
 <section class="card stack dash-support">

@@ -5,7 +5,7 @@
     <div class="row" style="justify-content:space-between;align-items:flex-start">
         <div>
             <span class="tag">PROFILE MEDIA</span>
-            <h1 style="margin-top:8px">Photographs &amp; video</h1>
+            <h1 style="margin-top:8px">Photographs</h1>
             <p class="lead" style="margin:0">
                 {{ \App\Support\PricingAmounts::isLivingTier((string) $tier) ? 'JanNayaks Profile' : ucfirst((string) $tier) }} —
                 {{ $count }} of {{ $limit }} photograph{{ $limit === 1 ? '' : 's' }} used.
@@ -42,15 +42,17 @@
     @if ($count < $limit)
         <form method="post" action="{{ route('applications.media.store', $application) }}" enctype="multipart/form-data" class="stack">
             @csrf
-            <label for="photo">Photograph{{ $remaining === 1 ? '' : 's' }} <span class="req">*</span></label>
+            {{-- Owner decision: the FIRST photograph is the mandatory primary
+                 portrait for submission; later uploads are optional. --}}
+            <label for="photo">Photograph{{ $remaining === 1 ? '' : 's' }} @if($profile->media()->where('media_type', \App\Models\MediaItem::TYPE_PROFILE_PHOTO)->count() === 0)<span class="req">— the first one is the mandatory primary portrait for submission</span>@else <span class="sub">(optional)</span>@endif</label>
             <input id="photo" name="photo[]" type="file" accept="image/jpeg,image/png,image/webp" multiple data-remaining="{{ $remaining }}">
             <div id="photo-preview" class="stack" style="gap:6px;margin-top:6px" aria-live="polite"></div>
             <p id="photo-preview-note" class="sub" style="margin:0;color:var(--bad)" hidden></p>
             <label for="alt_text">Alt text (optional — applies to all photographs in this upload)</label>
             <input id="alt_text" name="alt_text" type="text" maxlength="255" value="{{ old('alt_text') }}" placeholder="Short description for accessibility">
             <label class="row" style="gap:8px;align-items:center">
-                <input type="checkbox" name="make_primary" value="1" @checked(old('make_primary'))>
-                Make the first of these the primary portrait
+                <input type="checkbox" name="make_primary" value="1" @checked(old('make_primary') ?? $profile->media()->where('media_type', \App\Models\MediaItem::TYPE_PROFILE_PHOTO)->count() === 0)>
+                Make the first of these the primary portrait (used for AI enhancement and your public profile)
             </label>
             <button class="btn primary" type="submit">Upload photograph{{ $remaining === 1 ? '' : 's' }}</button>
         </form>
