@@ -86,7 +86,9 @@ class Phase1CloseoutCorrectionsTest extends TestCase
 
         $this->assertStringContainsString('minlength="10"', $content);
         $this->assertStringContainsString('At least 10 characters, including letters and numbers.', $content);
-        $this->assertStringContainsString('pattern="[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?"', $content);
+        // Applicant-UX fix: the browser-rejected non-capturing-group pattern
+        // was replaced with a compilable equivalent (B12 follow-up).
+        $this->assertStringContainsString('pattern="[A-Za-z0-9][A-Za-z0-9._\-]*[A-Za-z0-9]|[A-Za-z0-9]"', $content);
         $this->assertStringContainsString('minlength="3"', $content);
         $this->assertStringContainsString('maxlength="32"', $content);
     }
