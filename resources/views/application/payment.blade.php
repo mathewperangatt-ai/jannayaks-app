@@ -226,6 +226,9 @@
                 <button class="btn primary block" type="submit" disabled aria-disabled="true">{{ $ml ? 'നിലവിലെ തുകയിൽ പുതിയ ലിങ്ക്' : 'Start a link at the current amount' }}</button>
             </form>
             <div class="sub" style="flex:1 1 100%">
+                {{ $ml ? 'ഓൺലൈൻ പേയ്‌മെൻ്റ് ഇപ്പോൾ ലഭ്യമല്ല. ഈ ഘട്ടത്തിൽ ഒന്നും അടയ്ക്കേണ്ടതില്ല — അപേക്ഷയും ഫോട്ടോഗ്രാഫുകളും സാധാരണ പോലെ തുടരും. ചോദ്യങ്ങളുണ്ടെങ്കിൽ hello@jannayaks.in എന്ന വിലാസത്തിൽ എഴുതുക.' : 'Online payment is temporarily unavailable and nothing is payable at this stage — your application and photographs continue as normal. If you have questions, write to hello@jannayaks.in.' }}
+            </div>
+            <div class="sub" style="flex:1 1 100%">
                 {{ $ml ? 'ഓൺലൈൻ പേയ്‌മെൻ്റ് ഉടൻ ലഭ്യമാകും. പഴയ ലിങ്ക് ഉപയോഗിക്കരുത്.' : 'Online payment will be available shortly. Do not use the earlier link.' }}
             </div>
         </div>

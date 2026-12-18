@@ -75,6 +75,18 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\EditorialContent::observe(\App\Observers\EditorialContentIntegrityObserver::class);
         \App\Models\MediaItem::observe(\App\Observers\MediaItemIntegrityObserver::class);
 
+        // Applicant-UX fix: a User without a name crashes Filament's
+        // dashboard (getUserName() requires a non-null string). No in-app
+        // path creates a nameless user, but any future import/console path
+        // must never produce one either.
+        \App\Models\User::creating(function (\App\Models\User $user): void {
+            if (trim((string) $user->name) === '') {
+                $user->name = trim((string) $user->username) !== ''
+                    ? (string) $user->username
+                    : 'JanNayaks Member';
+            }
+        });
+
         // Security-closeout-1 (Workstream A): durable security-event records
         // for authentication outcomes. See app/Listeners/RecordSecurityEvents.php.
         \Illuminate\Support\Facades\Event::listen(

@@ -64,9 +64,13 @@ class PhotoEnhancementService
      */
     public function sourceEligible(?MediaItem $source): bool
     {
+        // Owner decision (security close-out): AI enhancement applies
+        // EXCLUSIVELY to the primary profile photograph. Optional
+        // photographs are never enhanced.
         return $source instanceof MediaItem
             && $source->exists
             && $source->media_type === MediaItem::TYPE_PROFILE_PHOTO
+            && $source->is_primary
             && $source->review_status !== MediaItem::REVIEW_REJECTED
             && filled($source->storage_path_key);
     }
