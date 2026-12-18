@@ -38,7 +38,7 @@ class ApplicantUxFixesTest extends TestCase
 
         // The replacement must still be present on the username input.
         $this->assertMatchesRegularExpression(
-            '/pattern="\[A-Za-z0-9\]\[A-Za-z0-9\._\-\]\*\[A-Za-z0-9\]\|\[A-Za-z0-9\]"/',
+            '/pattern="\[A-Za-z0-9\]\[A-Za-z0-9\._\\\\\-\]\*\[A-Za-z0-9\]\|\[A-Za-z0-9\]"/',
             $html,
         );
     }
